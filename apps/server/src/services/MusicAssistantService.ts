@@ -3,12 +3,27 @@ import { BadGatewayError, BadRequestError } from "../errors";
 
 const MA_REQUEST_TIMEOUT_MS = 5000;
 
+// Mirrors Caddy's `{env.NAME}` placeholder convention (see CaddyProxyService's
+// caddyQuote, security.md) for maApiToken specifically — the first TS-side
+// resolver of this syntax, since this token is consumed directly by our own
+// fetch() and never spliced into a Caddyfile for Caddy to expand itself.
+const ENV_PLACEHOLDER_PATTERN = /^\{env\.([A-Za-z_][A-Za-z0-9_]*)\}$/;
+
+// Never returns the literal placeholder string — an unresolvable reference
+// must not leak out as if it were a real bearer token.
+function resolveToken(token: string): string | null {
+  const match = token.match(ENV_PLACEHOLDER_PATTERN);
+  if (!match) return token;
+  return process.env[match[1] as string] ?? null;
+}
+
 export class MusicAssistantService {
   constructor(private readonly repo: ConfigRepository) {}
 
   async getGuestUrl(): Promise<string> {
     const config = await this.repo.get();
-    if (!config.maApiBaseUrl || !config.maApiToken) {
+    const token = config.maApiToken ? resolveToken(config.maApiToken) : null;
+    if (!config.maApiBaseUrl || !token) {
       throw new BadRequestError("Music Assistant is not configured");
     }
 
@@ -16,7 +31,7 @@ export class MusicAssistantService {
       const response = await fetch(`${config.maApiBaseUrl}/api`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${config.maApiToken}`,
+          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ command: "party/url", args: {} }),
@@ -45,6 +60,7 @@ export class MusicAssistantService {
   // all, without ever exposing maApiToken itself to the browser.
   async isConfigured(): Promise<boolean> {
     const config = await this.repo.get();
-    return Boolean(config.maApiBaseUrl && config.maApiToken);
+    const token = config.maApiToken ? resolveToken(config.maApiToken) : null;
+    return Boolean(config.maApiBaseUrl && token);
   }
 }

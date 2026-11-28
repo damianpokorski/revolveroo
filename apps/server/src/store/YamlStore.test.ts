@@ -338,6 +338,83 @@ describe("mutations", () => {
   });
 });
 
+describe("backup import", () => {
+  test("replaceAllEntities wipes existing entities and preserves exact ids", async () => {
+    // Arrange
+    const store = new YamlStore(filePath);
+    await store.load();
+    await store.createTab({ title: "Old Tab", ...sampleTabData });
+
+    // Act
+    await store.replaceAllEntities({
+      tabs: [{ id: "imported-tab", title: "Imported Tab", ...sampleTabData }],
+      windows: [
+        {
+          id: "imported-window",
+          name: "Imported Window",
+          startTime: "09:00",
+          endTime: "17:00",
+        },
+      ],
+      displays: [
+        {
+          id: "imported-display",
+          name: "Imported Display",
+          match: { kind: "hostname", value: "tablet.local" },
+        },
+      ],
+    });
+
+    // Assert
+    expect(store.listTabs()).toEqual([
+      { id: "imported-tab", title: "Imported Tab", ...sampleTabData },
+    ]);
+    expect(store.getWindow("imported-window")?.name).toBe("Imported Window");
+    expect(store.getDisplay("imported-display")?.name).toBe("Imported Display");
+    const onDisk = await readFile(filePath, "utf8");
+    expect(onDisk).not.toContain("Old Tab");
+    expect(onDisk).toContain("imported-tab:");
+  });
+
+  test("mergeEntities skips ids that already exist and counts imported/skipped", async () => {
+    // Arrange
+    const store = new YamlStore(filePath);
+    await store.load();
+    const existing = await store.createTab({
+      title: "Existing",
+      ...sampleTabData,
+    });
+
+    // Act
+    const counts = await store.mergeEntities({
+      tabs: [
+        { id: existing.id, title: "Should Not Overwrite", ...sampleTabData },
+        { id: "new-tab", title: "New Tab", ...sampleTabData },
+      ],
+      windows: [],
+      displays: [],
+    });
+
+    // Assert
+    expect(counts.tabs).toEqual({ imported: 1, skipped: 1 });
+    expect(store.getTab(existing.id)?.title).toBe("Existing");
+    expect(store.getTab("new-tab")?.title).toBe("New Tab");
+  });
+
+  test("mergeEntities never touches config", async () => {
+    // Arrange
+    const store = new YamlStore(filePath);
+    await store.load();
+    const originalConfig = store.getConfig();
+
+    // Act
+    await store.mergeEntities({ tabs: [], windows: [], displays: [] });
+
+    // Assert
+    expect(store.getConfig()).toEqual(originalConfig);
+  });
+});
+
 describe("concurrency", () => {
   test("serializes concurrent createTab calls, assigning every one a unique id", async () => {
     // Arrange

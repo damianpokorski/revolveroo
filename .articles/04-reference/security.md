@@ -14,6 +14,7 @@ Revolveroo is built for a trusted home or office network. **Its API has no login
 - If you put Revolveroo behind a front proxy that rewrites the `Host` header, have it send `X-Forwarded-Host` too.
 - **Not covered:** DNS-rebinding attacks against the API.
 - The [Home Assistant integration](/revolveroo/guides/home-assistant/)'s notification and forced-tab endpoints are unauthenticated like the rest of the API — anyone who can reach it can push a toast or force a tab on any display.
+- [Backup](/revolveroo/guides/backup/) import's **replace** mode is unauthenticated like the rest of the API too — anyone who can reach it can wipe and replace all tabs, time windows, displays, and config in one call.
 
 ## How proxied tabs are protected
 
@@ -30,6 +31,7 @@ Proxying puts an internal service behind a name your network can resolve, so it 
 A proxied tab can [inject headers, cookies, query params and `localStorage` values](/revolveroo/guides/embedding-blocked-services/#inject-headers-cookies-and-storage).
 
 - **Stored as plaintext.** Values sit in the data file as written, and the API returns them to anyone who can reach it. For a secret, such as an access token in a header, put it in an environment variable and reference it as `{env.NAME}`. Caddy fills it in, and only the reference is stored.
+- **The same `{env.NAME}` placeholder works for the [Music Assistant API token](/revolveroo/guides/music-assistant/#guest-access-qr-code)**, resolved by Revolveroo itself rather than Caddy — there's no proxy involved in that request. Set it to `{env.NAME}` in Settings or directly in the data file and the named environment variable is read fresh on every use; an unresolvable reference is treated the same as an empty token (Music Assistant reports as "not configured"), never leaked as a literal value.
 - **No config or header injection.** A key or value containing a line break is refused, since values are written into the proxy's configuration and into HTTP headers. Header and cookie names must be valid HTTP names, and the `Host` request header can't be overridden, because the proxy relies on it to reach the service.
 - **The seed page can't be used as a redirect.** `/__revolveroo/seed` only sends the browser on to a path on the same proxied address. Anything else, including tricks like `//other.host` or `/\other.host`, lands on `/`. It only answers on the tab's own proxied address, never on Revolveroo's, and sits behind the same direct-browsing block as the rest of the tab.
 

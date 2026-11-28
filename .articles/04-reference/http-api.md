@@ -38,6 +38,8 @@ curl http://localhost/api/health
 
 The main resources are `/api/tabs`, `/api/windows`, `/api/displays` and `/api/config`, plus a read-only overview feed. They mirror the sections of the [data file](/revolveroo/reference/data-file-schema/).
 
+`/api/music-assistant` (guest join URL, API token, configured status — see the [Music Assistant guide](/revolveroo/guides/music-assistant/)) and `/api/backup` (export/import — see the [backup guide](/revolveroo/guides/backup/)) are cross-cutting rather than one-per-section, so they're not listed above.
+
 ## Proxy
 
 These only matter when `PROXY_DOMAIN` is set. See [Embedding services that block iframing](/revolveroo/guides/embedding-blocked-services/).

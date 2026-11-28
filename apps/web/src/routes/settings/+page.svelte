@@ -6,6 +6,8 @@ import {
 	createApi,
 	type DisplayBody,
 	type DisplayData,
+	type ImportSummaryData,
+	resolveServerUrl,
 	type TabBody,
 	type TabData,
 	type WindowBody,
@@ -316,6 +318,64 @@ async function saveMaApiToken() {
 	}
 	markSaved();
 	maApiToken = "";
+}
+
+// --- Backup (export/import) ---
+
+let includeSecretsOnExport = $state(false);
+let importFileInputEl: HTMLInputElement | null = $state(null);
+let importFile = $state<File | null>(null);
+let importMode = $state<"replace" | "merge">("merge");
+let confirmingImport = $state(false);
+let importResult = $state<ImportSummaryData | null>(null);
+let importError = $state<string | null>(null);
+
+async function downloadBackup() {
+	const response = await fetch(
+		`${resolveServerUrl()}/api/backup/export?includeSecrets=${includeSecretsOnExport}`,
+	);
+	const blob = await response.blob();
+	const url = URL.createObjectURL(blob);
+	const a = document.createElement("a");
+	a.href = url;
+	a.download = `revolveroo-backup-${new Date().toISOString().slice(0, 10)}.yaml`;
+	a.click();
+	URL.revokeObjectURL(url);
+}
+
+function handleImportFileChange(e: Event) {
+	importFile = (e.currentTarget as HTMLInputElement).files?.[0] ?? null;
+	importResult = null;
+	importError = null;
+}
+
+function requestImport() {
+	if (!importFile) return;
+	if (importMode === "replace") {
+		confirmingImport = true;
+		return;
+	}
+	void performImport();
+}
+
+async function performImport() {
+	if (!importFile) return;
+	confirmingImport = false;
+	const fileContents = await importFile.text();
+	const { data, error } = await api.api.backup.import.post({
+		fileContents,
+		mode: importMode,
+	});
+	if (error) {
+		importError = error.value.message ?? "Import failed.";
+		importResult = null;
+		return;
+	}
+	importError = null;
+	importResult = data;
+	importFile = null;
+	if (importFileInputEl) importFileInputEl.value = "";
+	await loadAll();
 }
 </script>
 
@@ -761,6 +821,124 @@ async function saveMaApiToken() {
 							Write-only — leave blank to keep the existing token saved on the server.
 						</span>
 					</label>
+				</div>
+			</section>
+
+			<!-- Backup -->
+			<section>
+				<h2 class="rv-section-label">Backup</h2>
+				<div class="rv-card playback-fields">
+					<label>
+						<span class="rv-section-label">Export</span>
+						<div class="token-row">
+							<button
+								type="button"
+								class="rv-btn rv-btn-secondary"
+								data-testid="backup-export-btn"
+								onclick={downloadBackup}
+							>
+								Download backup
+							</button>
+							<label class="inline-checkbox">
+								<input
+									class="rv-checkbox"
+									type="checkbox"
+									data-testid="backup-include-secrets-checkbox"
+									checked={includeSecretsOnExport}
+									onchange={(e) => (includeSecretsOnExport = e.currentTarget.checked)}
+								/>
+								Include secrets
+							</label>
+						</div>
+						{#if includeSecretsOnExport}
+							<span class="rv-field-error">
+								The downloaded file will contain your real Music Assistant API token in
+								plain text. Treat it like a password.
+							</span>
+						{/if}
+					</label>
+					<label>
+						<span class="rv-section-label">Import</span>
+						<div class="token-row">
+							<input
+								bind:this={importFileInputEl}
+								type="file"
+								accept=".yaml,.yml"
+								data-testid="backup-import-file-input"
+								onchange={handleImportFileChange}
+							/>
+							<div class="segmented" data-testid="backup-import-mode-segmented">
+								<button
+									type="button"
+									class="rv-btn rv-btn-secondary"
+									class:active={importMode === "merge"}
+									data-testid="backup-import-mode-merge"
+									onclick={() => (importMode = "merge")}
+								>
+									Merge
+								</button>
+								<button
+									type="button"
+									class="rv-btn rv-btn-secondary"
+									class:active={importMode === "replace"}
+									data-testid="backup-import-mode-replace"
+									onclick={() => (importMode = "replace")}
+								>
+									Replace
+								</button>
+							</div>
+							<button
+								type="button"
+								class="rv-btn rv-btn-secondary"
+								data-testid="backup-import-btn"
+								disabled={!importFile}
+								onclick={requestImport}
+							>
+								Import
+							</button>
+						</div>
+						<span class="rv-field-error" style="color: var(--rv-text-dim);">
+							Merge only adds tabs/windows/displays that don't already exist and never
+							touches your settings. Replace wipes and replaces everything, including
+							settings.
+						</span>
+					</label>
+					{#if confirmingImport}
+						<div class="rv-row confirm-strip">
+							<span>
+								Replace {tabs.length} tabs, {windows.length} windows and {displays.length}
+								displays (and all settings) with the contents of this file?
+							</span>
+							<div class="spacer"></div>
+							<button
+								type="button"
+								class="rv-btn rv-btn-secondary"
+								onclick={() => (confirmingImport = false)}
+							>
+								Cancel
+							</button>
+							<button
+								type="button"
+								class="rv-btn rv-btn-danger"
+								data-testid="backup-confirm-replace-btn"
+								onclick={performImport}
+							>
+								Replace
+							</button>
+						</div>
+					{/if}
+					{#if importResult}
+						<p class="hint" data-testid="backup-import-result">
+							Imported {importResult.tabs.imported} tabs ({importResult.tabs.skipped} skipped),
+							{importResult.windows.imported} windows ({importResult.windows.skipped} skipped),
+							{importResult.displays.imported} displays ({importResult.displays.skipped} skipped).
+						</p>
+					{/if}
+					{#if importError}
+						<p class="hint" style="color: var(--rv-fail-text);" data-testid="backup-import-error">
+							{importError}
+						</p>
+					{/if}
 				</div>
 			</section>
 		{/if}

@@ -2,6 +2,7 @@ import { openapi } from "@elysia/openapi";
 import { env } from "@revolver/env/server";
 import { Elysia, t } from "elysia";
 import { z } from "zod";
+import { backupController } from "./controllers/backup";
 import { commandsController } from "./controllers/commands";
 import { configController } from "./controllers/config";
 import { displaysController } from "./controllers/displays";
@@ -64,4 +65,5 @@ export const router = new Elysia({ prefix: "/api" })
   .use(eventsController)
   .use(commandsController)
   .use(notificationsController)
-  .use(musicAssistantController);
+  .use(musicAssistantController)
+  .use(backupController);

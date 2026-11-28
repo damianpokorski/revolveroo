@@ -55,7 +55,7 @@ This is separate from Sendspin above — it talks to Music Assistant's regular H
 2. In Music Assistant, create a long-lived API token (**Settings → Profile** in Music Assistant's own UI). A token scoped to just `providers.read` is enough — this feature only ever calls one read-only command.
 3. In Revolveroo's **Settings → Music Assistant**, fill in:
    - **Guest access — API base URL**: Music Assistant's main HTTP address, for example `http://192.168.1.50:8095`.
-   - **Guest access — API token**: paste the token, then click **Save token**.
+   - **Guest access — API token**: paste the token, then click **Save token**. You can paste `{env.NAME}` instead of a literal token to have Revolveroo read it from that environment variable on every request, rather than storing the real value — see the [security model](/revolveroo/reference/security/#injected-values).
 
 :::note
 The token field is write-only. Revolveroo's API never returns it once saved — not even to the kiosk's own browser — so the field always starts blank. Leaving it blank and not clicking **Save token** keeps whatever token is already stored; it does not clear it.

@@ -42,3 +42,7 @@ export type HealthData = NonNullable<
 export type ProxyFramesData = NonNullable<
   Awaited<ReturnType<ApiClient["api"]["proxy"]["frames"]["get"]>>["data"]
 >;
+
+export type ImportSummaryData = NonNullable<
+  Awaited<ReturnType<ApiClient["api"]["backup"]["import"]["post"]>>["data"]
+>;

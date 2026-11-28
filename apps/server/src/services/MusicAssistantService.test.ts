@@ -20,6 +20,8 @@ const configuredConfig = {
 };
 
 const originalFetch = globalThis.fetch;
+const ENV_VAR_NAME = "TEST_MA_TOKEN";
+const originalEnvValue = process.env[ENV_VAR_NAME];
 
 beforeEach(() => {
   for (const m of allRepoMocks) m.mockReset();
@@ -27,6 +29,8 @@ beforeEach(() => {
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  if (originalEnvValue === undefined) delete process.env[ENV_VAR_NAME];
+  else process.env[ENV_VAR_NAME] = originalEnvValue;
 });
 
 describe("getGuestUrl", () => {
@@ -41,6 +45,43 @@ describe("getGuestUrl", () => {
   test("throws BadRequestError when maApiToken is empty", async () => {
     // Arrange
     getMock.mockResolvedValue({ ...configuredConfig, maApiToken: "" });
+
+    // Act & Assert
+    await expect(service.getGuestUrl()).rejects.toThrow(BadRequestError);
+  });
+
+  test("resolves a {env.NAME} placeholder token from the environment", async () => {
+    // Arrange
+    process.env[ENV_VAR_NAME] = "resolved-secret";
+    getMock.mockResolvedValue({
+      ...configuredConfig,
+      maApiToken: `{env.${ENV_VAR_NAME}}`,
+    });
+    const fetchMock = mock(
+      async () =>
+        new Response(JSON.stringify("http://example.com/?join=XYZ"), {
+          status: 200,
+        }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    // Act
+    await service.getGuestUrl();
+
+    // Assert
+    const [, calledInit] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect((calledInit.headers as Record<string, string>).Authorization).toBe(
+      "Bearer resolved-secret",
+    );
+  });
+
+  test("throws BadRequestError when a {env.NAME} placeholder's variable is unset", async () => {
+    // Arrange
+    delete process.env[ENV_VAR_NAME];
+    getMock.mockResolvedValue({
+      ...configuredConfig,
+      maApiToken: `{env.${ENV_VAR_NAME}}`,
+    });
 
     // Act & Assert
     await expect(service.getGuestUrl()).rejects.toThrow(BadRequestError);
@@ -143,6 +184,36 @@ describe("isConfigured", () => {
   test("returns false when maApiBaseUrl is empty", async () => {
     // Arrange
     getMock.mockResolvedValue({ ...configuredConfig, maApiBaseUrl: "" });
+
+    // Act
+    const result = await service.isConfigured();
+
+    // Assert
+    expect(result).toBe(false);
+  });
+
+  test("returns true when a {env.NAME} placeholder token resolves", async () => {
+    // Arrange
+    process.env[ENV_VAR_NAME] = "resolved-secret";
+    getMock.mockResolvedValue({
+      ...configuredConfig,
+      maApiToken: `{env.${ENV_VAR_NAME}}`,
+    });
+
+    // Act
+    const result = await service.isConfigured();
+
+    // Assert
+    expect(result).toBe(true);
+  });
+
+  test("returns false when a {env.NAME} placeholder's variable is unset", async () => {
+    // Arrange
+    delete process.env[ENV_VAR_NAME];
+    getMock.mockResolvedValue({
+      ...configuredConfig,
+      maApiToken: `{env.${ENV_VAR_NAME}}`,
+    });
 
     // Act
     const result = await service.isConfigured();

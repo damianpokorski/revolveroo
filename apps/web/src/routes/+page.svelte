@@ -144,6 +144,40 @@ onMount(() => {
 });
 onDestroy(() => clearInterval(pollTimer));
 
+// Keeps the screen on while this kiosk tab is open. Feature-detected and never
+// throws/toasts on failure — the Wake Lock API also requires a secure context
+// (HTTPS or localhost), so on a plain-HTTP LAN deployment (this app's default)
+// this silently never activates; see the "Add to home screen" guide.
+let wakeLock: WakeLockSentinel | null = null;
+
+async function requestWakeLock() {
+	if (!("wakeLock" in navigator)) return;
+	try {
+		wakeLock = await navigator.wakeLock.request("screen");
+		wakeLock.addEventListener("release", () => {
+			wakeLock = null;
+		});
+	} catch {
+		wakeLock = null;
+	}
+}
+
+function handleVisibilityChange() {
+	// Wake Lock auto-releases whenever the page is hidden; re-acquire on return.
+	if (document.visibilityState === "visible" && wakeLock === null) {
+		void requestWakeLock();
+	}
+}
+
+onMount(() => {
+	void requestWakeLock();
+	document.addEventListener("visibilitychange", handleVisibilityChange);
+});
+onDestroy(() => {
+	document.removeEventListener("visibilitychange", handleVisibilityChange);
+	wakeLock?.release();
+});
+
 // Re-fetch tabs/config/displays/windows the instant they change on the server
 // (e.g. an edit made from another device's Settings page). "heartbeat" events
 // are a distinct SSE event this listener never subscribes to — reacting to them
