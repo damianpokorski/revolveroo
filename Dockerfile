@@ -40,6 +40,9 @@ COPY --from=caddy-bin /usr/bin/caddy /usr/local/bin/caddy
 COPY --from=deps /app/node_modules                  ./node_modules
 COPY --from=deps /app/apps/server/node_modules      ./apps/server/node_modules
 COPY --from=deps /app/packages/env/node_modules     ./packages/env/node_modules
+# packages/config ships no runtime deps (just a shared tsconfig), so it has no
+# node_modules to copy here — left commented rather than removed as a reminder
+# in case that ever changes.
 # COPY --from=deps /app/packages/config/node_modules  ./packages/config/node_modules
 
 # Server source — Bun runs TypeScript natively, avoiding external module resolution issues with compiled dist

@@ -25,12 +25,12 @@ Bun workspaces monorepo: a SvelteKit static SPA (`apps/web`) talks to a Bun-nati
 
 **Web separation of concerns (`apps/web`)**:
 
-- Form components (`TabForm`, `TimeRangeForm`, `ConditionsEditor`) are pure/controlled: props in, callback props out (`onsave`/`oncancel`), no internal fetch calls. The parent route page owns all state and API orchestration.
-- Domain logic lives in `src/lib/` (e.g. `tabs.ts`'s `TabCondition` classes and `evaluator()` methods), not inside components.
+- Form components (`TabForm`, `TimeWindowForm`, `DisplayForm`) are pure/controlled: props in, callback props out (`onsave`/`oncancel`), no internal fetch calls. The parent route page owns all state and API orchestration.
+- Domain logic lives in `src/lib/` (e.g. `visibility.ts`'s `visible()` function, which implements display/window matching and is deliberately duplicated server-side — see its own in-file comment — rather than shared via a new workspace package), not inside components.
 - Wire types (`src/lib/api.ts`, derived from the Eden Treaty client via `Awaited<ReturnType<...>>`) are kept separate from edit-model types (`src/lib/types.ts`); forms bind to edit models, save handlers convert between the two.
 - API calls follow a `{ data, error }` destructure-and-guard pattern (`if (error) { console.error(...); return; }`). This is ad hoc today (no centralized error/toast handling) — a reasonable future improvement, but not required for new features.
 
-**Svelte version** — new components should use Svelte 5 runes (`$props()`, `$state()`, `{@render}`), not legacy syntax (`export let`, `on:click`). Existing legacy-syntax files (`TabForm.svelte`, `TimeRangeForm.svelte`, `ConditionsEditor.svelte`, `+page.svelte`) don't need to be migrated as part of unrelated work, but migrate opportunistically if you're touching one substantially anyway.
+**Svelte version** — Svelte 5 runes (`$props()`, `$state()`, `{@render}`) throughout; the codebase has fully migrated off legacy syntax (`export let`, `on:click`). Keep new components on runes.
 
 **Styling** — a mix of Tailwind utility classes and hand-rolled scoped `<style>` blocks using Catppuccin `--ctp-*` custom properties (`app.css`). There's duplicated button/input CSS across form components — worth consolidating eventually, but don't fix it incidentally as part of unrelated work.
 
@@ -72,10 +72,13 @@ Biome is the only linter/formatter (`biome.json`) — no ESLint, no Prettier. Do
 
 **Playwright** (`@playwright/test`) in `apps/web/e2e/`, implemented as a small, deliberately scoped set of critical-path specs rather than exhaustive UI coverage:
 
-- `settings-tabs.spec.ts` — Settings CRUD: create/edit/reorder/delete a tab.
-- `conditions.spec.ts` — Time-range and query-param conditions: create one, verify it persists and evaluates correctly.
-- `kiosk-rotation.spec.ts` — Kiosk root view: tabs rotate on the configured interval, hidden tabs are excluded from autoplay but reachable manually.
-- `playback-controls.spec.ts` — autoplay toggle, prev/next, tab picker.
+- `settings-tabs.spec.ts` — Settings CRUD: create/edit/delete a tab, inline URL validation.
+- `displays-and-windows.spec.ts` — a Display's query-param matching, and a time window's day/window selection persisting through Settings.
+- `kiosk-rotation.spec.ts` — Kiosk root view: tabs rotate on the configured interval, HUD-only tabs are excluded from autoplay but reachable manually.
+- `playback-controls.spec.ts` — autoplay toggle, tap-to-pause, tab picker, `kioskControls`-forced HUD mode.
+- `kiosk-reload.spec.ts` — outage-recovery full reload, periodic tab refresh without blanking, and the configured daily full reload (and its unreachable-server skip).
+- `overview.spec.ts` — the read-only `/overview` page's on-screen/`—` status per display.
+- `proxy.spec.ts` — the optional Caddy reverse-proxy, its header/cookie/`localStorage` injection, and framing/host isolation.
 
 `apps/web/playwright.config.ts`'s `webServer` config starts real server + web dev processes against a disposable YAML data file (`apps/web/e2e/.e2e.yaml`, path from `e2e/data-file-path.ts`); the server command wipes that file before calling `.listen()`, and the server's own boot sequence re-creates it with default data — Playwright's readiness check polls `/api/health` so specs never race server startup. Specs run serially (`workers: 1`) since they share one data file. Run via `bun run test:e2e` (`bun run test:e2e:install` once, to fetch Chromium). Reserve e2e coverage for flows that would be costly to break silently (data loss, broken rotation, broken persistence) — don't expand it to every UI state.
 
@@ -83,7 +86,7 @@ Biome is the only linter/formatter (`biome.json`) — no ESLint, no Prettier. Do
 
 Playwright's built-in `toHaveScreenshot()` rather than a separate service (Chromatic, Percy, etc.) — no external/paid dependency for a personal project. Baselines are PNGs committed to the repo, generated/updated locally via `bun run test:e2e:visual:update` and reviewed by hand before committing.
 
-- **Specs**: `apps/web/e2e/visual-kiosk.spec.ts` (kiosk default state, and one non-default state — mid-rotation or a query-param condition applied) and `apps/web/e2e/visual-settings.spec.ts` (Settings empty state, populated state, and one form-open state, to catch styling regressions in the hand-rolled CSS). Matched by the `*visual*.spec.ts` glob.
+- **Specs**: `apps/web/e2e/visual-kiosk.spec.ts` (default, empty, non-default/HUD-cell-selected, and forced-slimline states), `apps/web/e2e/visual-settings.spec.ts` (Settings empty state, populated state, and one form-open state), and `apps/web/e2e/visual-overview.spec.ts` (Overview default state) — together catching styling regressions in the hand-rolled CSS. Matched by the `*visual*.spec.ts` glob.
 - **Flakiness mitigations**: `page.emulateMedia({ reducedMotion: "reduce" })` (relevant given the rotation progress bar); wait on `document.fonts.ready` before snapshotting; `maxDiffPixelRatio: 0.02` tolerance rather than pixel-perfect matching; only commit Linux baselines since CI always runs Linux — regenerate locally in a Linux environment (or CI) if your machine renders differently.
 - **Gated at commit time**: `.vite-hooks/pre-commit` runs `bun run test:e2e:visual` whenever a staged file is under `apps/web/` or `packages/`, and blocks the commit on any diff or missing baseline. To accept an intentional UI change: `bun run test:e2e:visual:update`, review the new PNGs, `git add` them, and commit again.
 - **CI**: no separate job — the visual specs run as part of the existing `bun run test:e2e` step in `ci.yml`, as a redundant check against the pre-commit gate.
