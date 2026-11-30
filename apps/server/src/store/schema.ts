@@ -33,6 +33,11 @@ export const DisplayEntrySchema = z.object({
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
+// `""` is the "not configured" sentinel for both sendspinUrl and maApiBaseUrl
+// (see MusicAssistantService/ConfigService), so the pattern has to allow it
+// alongside an actual http(s) URL rather than requiring one unconditionally.
+const OPTIONAL_HTTP_URL_PATTERN = /^(https?:\/\/\S+)?$/;
+
 export const TimeWindowEntrySchema = z.object({
   name: z.string().min(1),
   startTime: z.string().regex(TIME_PATTERN),
@@ -84,9 +89,9 @@ export const ConfigSchema = z.object({
   kioskControls: z.enum(KIOSK_CONTROLS).default("auto"),
   kioskControlsSize: z.enum(KIOSK_CONTROLS_SIZES).default("s"),
   dailyReloadTime: z.string().regex(TIME_PATTERN).nullable().default(null),
-  sendspinUrl: z.string().default(""),
+  sendspinUrl: z.string().regex(OPTIONAL_HTTP_URL_PATTERN).default(""),
   nowPlayingPopupCorner: z.enum(POPUP_CORNERS).default("top-left"),
   audioUnlockPromptEnabled: z.boolean().default(true),
-  maApiBaseUrl: z.string().default(""),
+  maApiBaseUrl: z.string().regex(OPTIONAL_HTTP_URL_PATTERN).default(""),
   maApiToken: z.string().default(""),
 });

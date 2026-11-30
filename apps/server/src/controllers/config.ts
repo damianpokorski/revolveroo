@@ -23,7 +23,9 @@ const ConfigModel = t.Object({
   kioskControls: t.Union([t.Literal("auto"), t.Literal("slim"), t.Literal("expanded")]),
   kioskControlsSize: t.Union([t.Literal("s"), t.Literal("m"), t.Literal("l")]),
   dailyReloadTime: t.Nullable(t.String({ pattern: "^([01]\\d|2[0-3]):[0-5]\\d$" })),
-  sendspinUrl: t.String(),
+  // "" is the "not configured" sentinel (see store/schema.ts's matching zod
+  // pattern) — this has to allow it alongside an actual http(s) URL.
+  sendspinUrl: t.String({ pattern: "^(https?://\\S+)?$" }),
   nowPlayingPopupCorner: t.Union([
     t.Literal("top-left"),
     t.Literal("top-right"),
@@ -33,7 +35,7 @@ const ConfigModel = t.Object({
   audioUnlockPromptEnabled: t.Boolean(),
   // maApiToken is deliberately NOT declared here — it must never round-trip
   // through GET/PUT /config. See MusicAssistantService/controllers/musicAssistant.ts.
-  maApiBaseUrl: t.String(),
+  maApiBaseUrl: t.String({ pattern: "^(https?://\\S+)?$" }),
 });
 
 const service = new ConfigService(new ConfigRepository());

@@ -37,6 +37,11 @@ export const musicAssistantController = new Elysia({
       return { ok: true };
     },
     {
+      // An empty string is accepted deliberately — it's the only way to clear
+      // a configured token via the API (the Settings UI never sends one; it
+      // disables the save button on an empty field instead). Clearing this way
+      // makes isConfigured()/getGuestUrl() treat Music Assistant as unconfigured
+      // again, same as if maApiToken had never been set.
       body: t.Object({ token: t.String() }),
       response: { 200: t.Object({ ok: t.Boolean() }) },
       detail: {

@@ -35,7 +35,7 @@ if (!isProduction) {
 fullstack = fullstack.use(router) as unknown as typeof fullstack;
 
 // Conditionally load static assets from public dir if defined
-const publicDir = process.env.PUBLIC_DIR;
+const publicDir = env.PUBLIC_DIR;
 if (publicDir) {
   console.log("Loading public dir");
   console.log(publicDir);
@@ -44,7 +44,7 @@ if (publicDir) {
     .get("/*", () => Bun.file(`${publicDir}/index.html`)) as unknown as typeof fullstack;
 }
 
-const port = Number(process.env.PORT) || 3000;
+const port = env.PORT;
 
 const tabsRepository = new TabsRepository();
 const frameAncestors = resolveFrameAncestors(env.PROXY_DOMAIN, env.PROXY_APP_ORIGINS);
