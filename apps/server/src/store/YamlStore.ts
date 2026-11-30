@@ -28,6 +28,11 @@ export interface ImportCounts {
   displays: { imported: number; skipped: number };
 }
 
+export interface StoreHealth {
+  loadedAt: string | undefined;
+  lastExternalEditError: { message: string; at: string } | null;
+}
+
 // Serializes every mutation to the store — both API-triggered writes and
 // watcher-triggered reloads — since they all touch the same in-memory Document
 // and the same file on disk. Sufficient for a single-process deployment (Bun is
@@ -69,8 +74,22 @@ export class YamlStore {
   private lastWrittenHash = "";
   private watcher: FSWatcher | undefined;
   private debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  private loadedAt: string | undefined;
+  // Surfaced via /api/health so a persistently-failing hand-edit (the file on
+  // disk parses but never takes effect) is visible from the outside instead of
+  // only ever showing up in server logs. Doesn't flip /api/health's own status —
+  // the in-memory store is still serving its last-good state, so there's nothing
+  // for Docker's HEALTHCHECK to usefully restart over.
+  private lastExternalEditError: { message: string; at: string } | null = null;
 
   constructor(private readonly filePath: string) {}
+
+  getHealth(): StoreHealth {
+    return {
+      loadedAt: this.loadedAt,
+      lastExternalEditError: this.lastExternalEditError,
+    };
+  }
 
   async load(): Promise<void> {
     await this.mutex.run(async () => {
@@ -89,6 +108,7 @@ export class YamlStore {
         });
         await this.persist();
         console.log(`Created default data file at ${this.filePath}`);
+        this.loadedAt = new Date().toISOString();
         return;
       }
 
@@ -104,6 +124,7 @@ export class YamlStore {
       this.displays = new Map();
       this.applyRawData(parsedDoc.toJS());
       if (this.migrateIfNeeded()) await this.persist();
+      this.loadedAt = new Date().toISOString();
     });
   }
 
@@ -406,10 +427,12 @@ export class YamlStore {
 
       const parsedDoc = parseDocument(text, { strict: false });
       if (parsedDoc.errors.length > 0) {
+        const message = String(parsedDoc.errors[0]?.message ?? "Unknown parse error");
         console.error(
           `Failed to parse ${this.filePath} after an external edit, keeping previous state:`,
           parsedDoc.errors[0],
         );
+        this.lastExternalEditError = { message, at: new Date().toISOString() };
         return;
       }
       this.doc = parsedDoc;
@@ -420,6 +443,7 @@ export class YamlStore {
       } else {
         this.lastWrittenHash = hash;
       }
+      this.lastExternalEditError = null;
       notifyDataChanged();
     });
   }

@@ -14,9 +14,12 @@ import { proxyController } from "./controllers/proxy";
 import { tabsController } from "./controllers/tabs";
 import { windowsController } from "./controllers/windows";
 import { errorPlugin } from "./errors";
+import { loggingPlugin } from "./logging";
+import { store } from "./store/YamlStore";
 
 export const router = new Elysia({ prefix: "/api" })
   .use(errorPlugin)
+  .use(loggingPlugin)
   .use(
     openapi({
       documentation: {
@@ -48,11 +51,23 @@ export const router = new Elysia({ prefix: "/api" })
       // Deployment-level, not a user-editable Settings field — see CaddyProxyService.
       // Only a flag: the actual (per-boot, secret) frame URLs come from /api/proxy/frames.
       proxyEnabled: Boolean(env.PROXY_DOMAIN),
+      // Diagnostic only — a failing hand-edit doesn't flip `status`, since the
+      // store keeps serving its last-good in-memory state either way (see
+      // YamlStore.handleExternalChange). This just makes that failure mode
+      // visible from the outside instead of only ever showing up in logs.
+      dataStore: store.getHealth(),
     }),
     {
       response: t.Object({
         status: t.String(),
         proxyEnabled: t.Boolean(),
+        dataStore: t.Object({
+          loadedAt: t.Optional(t.String()),
+          lastExternalEditError: t.Union([
+            t.Null(),
+            t.Object({ message: t.String(), at: t.String() }),
+          ]),
+        }),
       }),
     },
   )

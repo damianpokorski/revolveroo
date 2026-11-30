@@ -82,6 +82,8 @@ describe("load", () => {
     });
     const written = await readFile(filePath, "utf8");
     expect(written).toContain("dashboard");
+    expect(store.getHealth().loadedAt).toBeString();
+    expect(store.getHealth().lastExternalEditError).toBeNull();
   });
 
   test("loads an existing valid file without modifying its content", async () => {
@@ -558,5 +560,8 @@ describe("external changes (watcher)", () => {
     // Assert
     expect(store.listTabs()).toEqual(before);
     expect(notifyDataChangedMock).not.toHaveBeenCalled();
+    expect(store.getHealth().lastExternalEditError?.message).toContain(
+      "Block collections are not allowed within flow collections",
+    );
   });
 });

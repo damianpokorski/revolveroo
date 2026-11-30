@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/.zed", "!**/.vscode", "!bts.jsonc"]
+    "includes": [
+      "**",
+      "!**/.zed",
+      "!**/.vscode",
+      "!bts.jsonc",
+      "!.articles",
+      "!apps/docs/src/content/docs"
+    ]
   },
   "formatter": {
     "enabled": true,

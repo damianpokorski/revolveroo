@@ -111,7 +111,7 @@ Third-party actions are pinned to full commit SHAs (with a version comment) rath
 
 The existing multi-stage `Dockerfile` (base → deps → builder → runtime) is solid: per-workspace layer caching for prod deps, isolated-linker `node_modules`, no compile step needed for the Bun-native server, static SvelteKit output served from Elysia, `VOLUME /data` for YAML data-file persistence. Keep this structure.
 
-The Dockerfile has a `HEALTHCHECK` instruction that polls the server's `/api/health` route (`router.ts`), which also backs the CI smoke test above — keep both pointed at the same endpoint if either changes.
+The Dockerfile has a `HEALTHCHECK` instruction that polls the server's `/api/health` route (`router.ts`), which also backs the CI smoke test above — keep both pointed at the same endpoint if either changes. `/api/health`'s `dataStore` field (`YamlStore.getHealth()`) is diagnostic only, not a healthiness signal — a failing hand-edit doesn't flip `status`, since the store keeps serving its last-good in-memory state regardless (restarting wouldn't fix a bad file on disk). Every request is also logged (method/path/status/duration) by `loggingPlugin` (`apps/server/src/logging.ts`), mounted globally in `router.ts` — this is the extent of this project's logging/observability by design (see TODO.md), not a placeholder for more.
 
 A couple of notes:
 
