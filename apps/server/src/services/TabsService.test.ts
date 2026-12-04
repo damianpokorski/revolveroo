@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, mock, test } from "bun:test";
 import type { DisplaysRepository } from "../db/DisplaysRepository";
 import type { Tab, TabsRepository } from "../db/TabsRepository";
 import type { WindowsRepository } from "../db/WindowsRepository";
-import { BadRequestError, NotFoundError, UnprocessableEntityError } from "../errors";
+import {
+  BadRequestError,
+  NotFoundError,
+  UnprocessableEntityError,
+} from "../errors";
 import { TabsService } from "./TabsService";
 
 const findAllMock = mock();
@@ -11,7 +15,14 @@ const createMock = mock();
 const updateMock = mock();
 const deleteMock = mock();
 const reorderMock = mock();
-const allRepoMocks = [findAllMock, findByIdMock, createMock, updateMock, deleteMock, reorderMock];
+const allRepoMocks = [
+  findAllMock,
+  findByIdMock,
+  createMock,
+  updateMock,
+  deleteMock,
+  reorderMock,
+];
 
 const fakeRepo = {
   findAll: findAllMock,
@@ -184,9 +195,9 @@ describe("update", () => {
     findByIdMock.mockResolvedValue({ ...sampleTab, useProxy: true });
 
     // Act & Assert
-    await expect(service.update("example", { title: "X", url: "not a url" })).rejects.toThrow(
-      BadRequestError,
-    );
+    await expect(
+      service.update("example", { title: "X", url: "not a url" }),
+    ).rejects.toThrow(BadRequestError);
     expect(updateMock).not.toHaveBeenCalled();
   });
 
@@ -356,7 +367,9 @@ describe("injections", () => {
     // Arrange
     findByIdMock.mockResolvedValue({ ...sampleTab, useProxy: true });
     updateMock.mockResolvedValue(sampleTab);
-    const inject = [{ kind: "cookie" as const, key: "session", value: "abc; HttpOnly" }];
+    const inject = [
+      { kind: "cookie" as const, key: "session", value: "abc; HttpOnly" },
+    ];
 
     // Act
     await service.update("example", {

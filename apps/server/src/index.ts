@@ -8,7 +8,10 @@ import { router } from "./router";
 import { proxyKeyring } from "./runtime/ProxyKeyring";
 import { runtimeState } from "./runtime/RuntimeState";
 import { crossSiteWriteGuard, LOCAL_ORIGIN } from "./security";
-import { CaddyProxyService, resolveFrameAncestors } from "./services/CaddyProxyService";
+import {
+  CaddyProxyService,
+  resolveFrameAncestors,
+} from "./services/CaddyProxyService";
 import { store } from "./store/YamlStore";
 
 // Fatal on failure: unlike the old SQLite `db:push` setup, there's no "limp along
@@ -28,9 +31,13 @@ const isProduction = env.NODE_ENV === "production";
 // CORS at all — and reflecting every origin would let any website in a LAN
 // browser call this (unauthenticated) API. Dev is the only cross-origin setup
 // (web :5173 → API :3000), and only localhost is allowed there.
-let fullstack = new Elysia({}).use(crossSiteWriteGuard({ allowLocalOrigins: !isProduction }));
+let fullstack = new Elysia({}).use(
+  crossSiteWriteGuard({ allowLocalOrigins: !isProduction }),
+);
 if (!isProduction) {
-  fullstack = fullstack.use(cors({ origin: LOCAL_ORIGIN, methods: "*" })) as typeof fullstack;
+  fullstack = fullstack.use(
+    cors({ origin: LOCAL_ORIGIN, methods: "*" }),
+  ) as typeof fullstack;
 }
 fullstack = fullstack.use(router) as unknown as typeof fullstack;
 
@@ -41,13 +48,18 @@ if (publicDir) {
   console.log(publicDir);
   fullstack = fullstack
     .use(staticPlugin({ assets: publicDir, prefix: "/" }))
-    .get("/*", () => Bun.file(`${publicDir}/index.html`)) as unknown as typeof fullstack;
+    .get("/*", () =>
+      Bun.file(`${publicDir}/index.html`),
+    ) as unknown as typeof fullstack;
 }
 
 const port = env.PORT;
 
 const tabsRepository = new TabsRepository();
-const frameAncestors = resolveFrameAncestors(env.PROXY_DOMAIN, env.PROXY_APP_ORIGINS);
+const frameAncestors = resolveFrameAncestors(
+  env.PROXY_DOMAIN,
+  env.PROXY_APP_ORIGINS,
+);
 if (env.PROXY_DOMAIN) {
   // Kiosks that open Revolveroo under a hostname/IP outside this list get blank
   // proxied frames (the browser blocks them silently), so surface it at boot.

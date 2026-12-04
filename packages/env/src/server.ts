@@ -5,7 +5,9 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     DATA_FILE: z.string().optional().default("../../local.yaml"),
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+    NODE_ENV: z
+      .enum(["development", "production", "test"])
+      .default("development"),
     // The app's own HTTP port — loopback-only in production (Caddy is the real
     // entrypoint there). Dev also binds this directly, with no Caddy in front
     // unless PROXY_DOMAIN is set.

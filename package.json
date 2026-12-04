@@ -29,7 +29,7 @@
     "test:e2e:visual:update": "vp run --filter web test:e2e:visual:update",
     "check": "biome check --write .",
     "lint": "vp lint",
-    "format": "vp fmt",
+    "format": "biome format --write .",
     "staged": "scripts/biome-staged.sh",
     "hooks:setup": "vp config",
     "docs:dev": "vp run --filter docs docs:dev",

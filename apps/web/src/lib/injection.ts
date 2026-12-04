@@ -31,6 +31,8 @@ export const INJECTION_PRESETS: readonly InjectionPreset[] = [
     label: "Home Assistant: hide sidebar",
     // HA stores its frontend prefs JSON-encoded in localStorage, so the value
     // carries its own quotes.
-    rows: [{ kind: "localStorage", key: "dockedSidebar", value: '"always_hidden"' }],
+    rows: [
+      { kind: "localStorage", key: "dockedSidebar", value: '"always_hidden"' },
+    ],
   },
 ];

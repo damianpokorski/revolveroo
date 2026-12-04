@@ -31,13 +31,19 @@ function setCookieValue({ key, value }: Injection): string {
   return /;\s*path=/i.test(value) ? cookie : `${cookie}; Path=/`;
 }
 
-export function renderSeedPage(injections: Injection[], next: string | undefined): Response {
+export function renderSeedPage(
+  injections: Injection[],
+  next: string | undefined,
+): Response {
   const storage = injections
     .filter((injection) => injection.kind === "localStorage")
     .map((injection) => [injection.key, injection.value]);
   // JSON is a valid JS expression; escaping "<" keeps a value like "</script>"
   // from closing the inline script early.
-  const payload = JSON.stringify({ storage, next: sanitizeNext(next) }).replace(/</g, "\\u003c");
+  const payload = JSON.stringify({ storage, next: sanitizeNext(next) }).replace(
+    /</g,
+    "\\u003c",
+  );
   const html = `<!doctype html>
 <meta charset="utf-8">
 <title>Loading</title>
@@ -58,7 +64,8 @@ export function renderSeedPage(injections: Injection[], next: string | undefined
     "Cache-Control": "no-store",
   });
   for (const injection of injections) {
-    if (injection.kind === "cookie") headers.append("Set-Cookie", setCookieValue(injection));
+    if (injection.kind === "cookie")
+      headers.append("Set-Cookie", setCookieValue(injection));
   }
   return new Response(html, { headers });
 }

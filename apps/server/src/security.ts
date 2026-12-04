@@ -2,7 +2,8 @@ import { Elysia } from "elysia";
 
 // Dev-only: the web dev server (:5173) and the API (:3000) are different origins.
 // Matches localhost/127.0.0.1/[::1] on any port and nothing else.
-export const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+export const LOCAL_ORIGIN =
+  /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 

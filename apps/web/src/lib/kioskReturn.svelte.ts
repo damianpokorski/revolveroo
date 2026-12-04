@@ -8,11 +8,11 @@
 let lastKioskUrl = $state<string | null>(null);
 
 export function recordNavigationFrom(fromPath: string | null): void {
-	if (fromPath === null) return;
-	const [pathname] = fromPath.split("?");
-	if (pathname === "/") lastKioskUrl = fromPath;
+  if (fromPath === null) return;
+  const [pathname] = fromPath.split("?");
+  if (pathname === "/") lastKioskUrl = fromPath;
 }
 
 export function getLastKioskUrl(): string | null {
-	return lastKioskUrl;
+  return lastKioskUrl;
 }

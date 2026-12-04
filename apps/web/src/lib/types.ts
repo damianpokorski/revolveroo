@@ -6,6 +6,6 @@
 export type ShowsOnMode = "every" | "specific";
 
 export interface EditTabWindow {
-	windowId: string;
-	days: number[];
+  windowId: string;
+  days: number[];
 }

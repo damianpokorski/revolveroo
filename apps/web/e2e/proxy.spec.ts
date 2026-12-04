@@ -14,7 +14,10 @@ const API = "http://localhost:3000/api";
 // shape only, not the trailing path, which varies per tab.
 const FRAME_URL = /^http:\/\/[0-9a-f]{24}\.localtest\.me:8080(\/.*)?$/;
 
-async function frameUrlFor(request: APIRequestContext, tabId: string): Promise<string> {
+async function frameUrlFor(
+  request: APIRequestContext,
+  tabId: string,
+): Promise<string> {
   const res = await request.get(`${API}/proxy/frames`);
   const body = (await res.json()) as { frames: Record<string, string> };
   const url = body.frames[tabId];
@@ -27,7 +30,9 @@ async function frameUrlFor(request: APIRequestContext, tabId: string): Promise<s
 // Upgrade-Insecure-Requests nor a Referer, so it passes the navigation gate and
 // gets 200 once the route is live (404 from the wildcard block until then).
 async function waitForRoute(request: APIRequestContext, url: string) {
-  await expect.poll(async () => (await request.get(url)).status(), { timeout: 15_000 }).toBe(200);
+  await expect
+    .poll(async () => (await request.get(url)).status(), { timeout: 15_000 })
+    .toBe(200);
 }
 
 test.describe("Tab proxy (Caddy)", () => {
@@ -43,7 +48,9 @@ test.describe("Tab proxy (Caddy)", () => {
     });
 
     try {
-      const cell = page.locator(`[data-testid="hud-cell"][data-tab-id="${created.id}"]`);
+      const cell = page.locator(
+        `[data-testid="hud-cell"][data-tab-id="${created.id}"]`,
+      );
       const live = page.locator(
         `[data-testid="kiosk-iframe"][data-tab-id="${created.id}"][data-frame-role="live"]`,
       );
@@ -61,9 +68,12 @@ test.describe("Tab proxy (Caddy)", () => {
       await expect(async () => {
         await page.reload();
         await cell.click();
-        await expect(frame.getByTestId("fixture-marker")).toHaveText("e2e hostile fixture", {
-          timeout: 2000,
-        });
+        await expect(frame.getByTestId("fixture-marker")).toHaveText(
+          "e2e hostile fixture",
+          {
+            timeout: 2000,
+          },
+        );
       }).toPass({ timeout: 15_000 });
     } finally {
       await deleteTab(request, created.id);
@@ -93,13 +103,20 @@ test.describe("Tab proxy (Caddy)", () => {
     }
   });
 
-  test("an unknown host under the proxy domain is a 404, not the app", async ({ request }) => {
-    const response = await request.get("http://deadbeefdeadbeefdeadbeef.localtest.me:8080/");
+  test("an unknown host under the proxy domain is a 404, not the app", async ({
+    request,
+  }) => {
+    const response = await request.get(
+      "http://deadbeefdeadbeefdeadbeef.localtest.me:8080/",
+    );
 
     expect(response.status()).toBe(404);
   });
 
-  test("a page on another origin cannot frame a proxied tab", async ({ page, request }) => {
+  test("a page on another origin cannot frame a proxied tab", async ({
+    page,
+    request,
+  }) => {
     const created = await createTab(request, {
       title: "Framing guard",
       url: "http://localhost:4310/hostile.html",
@@ -111,11 +128,15 @@ test.describe("Tab proxy (Caddy)", () => {
       const url = await frameUrlFor(request, created.id);
       await waitForRoute(request, url);
 
-      await page.goto(`http://localhost:4310/embed?src=${encodeURIComponent(url)}`);
+      await page.goto(
+        `http://localhost:4310/embed?src=${encodeURIComponent(url)}`,
+      );
       await expect(page).toHaveTitle("frame-loaded");
 
       // frame-ancestors only allows http://localhost:5173, not this :4310 origin.
-      await expect(page.frameLocator("iframe").getByTestId("fixture-marker")).toHaveCount(0);
+      await expect(
+        page.frameLocator("iframe").getByTestId("fixture-marker"),
+      ).toHaveCount(0);
     } finally {
       await deleteTab(request, created.id);
     }
@@ -133,7 +154,9 @@ test.describe("Tab proxy (Caddy)", () => {
     });
 
     try {
-      const frames = page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${created.id}"]`);
+      const frames = page.locator(
+        `[data-testid="kiosk-iframe"][data-tab-id="${created.id}"]`,
+      );
       const live = page.locator(
         `[data-testid="kiosk-iframe"][data-tab-id="${created.id}"][data-frame-role="live"]`,
       );
@@ -158,7 +181,10 @@ test.describe("Tab proxy (Caddy)", () => {
         const w = window as unknown as { __minFrames: number };
         w.__minFrames = Number.POSITIVE_INFINITY;
         const tick = () => {
-          w.__minFrames = Math.min(w.__minFrames, document.querySelectorAll(selector).length);
+          w.__minFrames = Math.min(
+            w.__minFrames,
+            document.querySelectorAll(selector).length,
+          );
           requestAnimationFrame(tick);
         };
         tick();
@@ -272,7 +298,9 @@ test.describe("Tab proxy injection (Caddy)", () => {
 
     try {
       await waitForRoute(request, await frameUrlFor(request, created.id));
-      const cell = page.locator(`[data-testid="hud-cell"][data-tab-id="${created.id}"]`);
+      const cell = page.locator(
+        `[data-testid="hud-cell"][data-tab-id="${created.id}"]`,
+      );
       const frame = page.frameLocator(
         `[data-testid="kiosk-iframe"][data-tab-id="${created.id}"][data-frame-role="live"]`,
       );

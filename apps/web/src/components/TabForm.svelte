@@ -7,23 +7,23 @@ import IconPicker from "./IconPicker.svelte";
 import InjectionList from "./InjectionList.svelte";
 
 interface Props {
-	tab?: TabData;
-	displays: DisplayData[];
-	windows: WindowData[];
-	proxyEnabled: boolean;
-	onsave: (body: TabBody) => void;
-	oncancel: () => void;
-	ondelete?: () => void;
+  tab?: TabData;
+  displays: DisplayData[];
+  windows: WindowData[];
+  proxyEnabled: boolean;
+  onsave: (body: TabBody) => void;
+  oncancel: () => void;
+  ondelete?: () => void;
 }
 
 const {
-	tab,
-	displays,
-	windows,
-	proxyEnabled,
-	onsave,
-	oncancel,
-	ondelete,
+  tab,
+  displays,
+  windows,
+  proxyEnabled,
+  onsave,
+  oncancel,
+  ondelete,
 }: Props = $props();
 
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -37,26 +37,26 @@ let customDuration = $state(tab?.customDuration ?? 5000);
 let refreshEnabled = $state(tab?.refreshInterval != null);
 // Edited in minutes; stored in ms like customDuration.
 let refreshMinutes = $state(
-	tab?.refreshInterval != null ? Math.round(tab.refreshInterval / 60_000) : 15,
+  tab?.refreshInterval != null ? Math.round(tab.refreshInterval / 60_000) : 15,
 );
 let useProxy = $state(tab?.useProxy ?? false);
 // Deep-copied so editing a row never mutates the tab prop before Save.
 let inject = $state((tab?.inject ?? []).map((row) => ({ ...row })));
 
 let showsOnMode = $state<ShowsOnMode>(
-	!tab?.displays || tab.displays.length === 0 ? "every" : "specific",
+  !tab?.displays || tab.displays.length === 0 ? "every" : "specific",
 );
 let selectedDisplays = $state<string[]>([...(tab?.displays ?? [])]);
 let addDisplayValue = $state("");
 
 let whenMode = $state<"any" | "windows">(
-	!tab?.windows || tab.windows.length === 0 ? "any" : "windows",
+  !tab?.windows || tab.windows.length === 0 ? "any" : "windows",
 );
 let tabWindows = $state<EditTabWindow[]>(
-	(tab?.windows ?? []).map((w) => ({
-		windowId: w.windowId,
-		days: [...w.days],
-	})),
+  (tab?.windows ?? []).map((w) => ({
+    windowId: w.windowId,
+    days: [...w.days],
+  })),
 );
 
 let saveAttempted = $state(false);
@@ -64,129 +64,129 @@ let urlTouched = $state(false);
 
 const windowsById = $derived(new Map(windows.map((w) => [w.id, w])));
 const availableDisplays = $derived(
-	displays.filter((d) => !selectedDisplays.includes(d.id)),
+  displays.filter((d) => !selectedDisplays.includes(d.id)),
 );
 
 function isValidUrl(value: string): boolean {
-	try {
-		const parsed = new URL(value);
-		return parsed.protocol === "http:" || parsed.protocol === "https:";
-	} catch {
-		return false;
-	}
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
 }
 
 const urlError = $derived.by(() => {
-	if (!url.trim()) return "URL is required";
-	if (!isValidUrl(url)) return "Add a scheme (e.g. http://) to this URL";
-	return null;
+  if (!url.trim()) return "URL is required";
+  if (!isValidUrl(url)) return "Add a scheme (e.g. http://) to this URL";
+  return null;
 });
 const showUrlError = $derived(
-	(urlTouched || saveAttempted) && urlError !== null,
+  (urlTouched || saveAttempted) && urlError !== null,
 );
 
 function fixUrlScheme() {
-	url = `http://${url}`;
-	urlTouched = true;
+  url = `http://${url}`;
+  urlTouched = true;
 }
 
 function addDisplay() {
-	if (!addDisplayValue) return;
-	selectedDisplays = [...selectedDisplays, addDisplayValue];
-	addDisplayValue = "";
+  if (!addDisplayValue) return;
+  selectedDisplays = [...selectedDisplays, addDisplayValue];
+  addDisplayValue = "";
 }
 function removeDisplay(id: string) {
-	selectedDisplays = selectedDisplays.filter((d) => d !== id);
+  selectedDisplays = selectedDisplays.filter((d) => d !== id);
 }
 
 function addWindowRow() {
-	tabWindows = [...tabWindows, { windowId: "", days: [] }];
+  tabWindows = [...tabWindows, { windowId: "", days: [] }];
 }
 function removeWindowRow(i: number) {
-	tabWindows = tabWindows.filter((_, idx) => idx !== i);
+  tabWindows = tabWindows.filter((_, idx) => idx !== i);
 }
 function setWindowId(i: number, id: string) {
-	tabWindows = tabWindows.map((w, idx) =>
-		idx === i ? { ...w, windowId: id } : w,
-	);
+  tabWindows = tabWindows.map((w, idx) =>
+    idx === i ? { ...w, windowId: id } : w,
+  );
 }
 function toggleDay(i: number, day: number) {
-	tabWindows = tabWindows.map((w, idx) => {
-		if (idx !== i) return w;
-		const days = w.days.includes(day)
-			? w.days.filter((d) => d !== day)
-			: [...w.days, day].sort();
-		return { ...w, days };
-	});
+  tabWindows = tabWindows.map((w, idx) => {
+    if (idx !== i) return w;
+    const days = w.days.includes(day)
+      ? w.days.filter((d) => d !== day)
+      : [...w.days, day].sort();
+    return { ...w, days };
+  });
 }
 
 const showsOnWarning = $derived(
-	showsOnMode === "specific" && selectedDisplays.length === 0,
+  showsOnMode === "specific" && selectedDisplays.length === 0,
 );
 
 const readsAs = $derived.by(() => {
-	const displayPart =
-		showsOnMode === "every"
-			? "every display"
-			: selectedDisplays.length === 0
-				? "no display (never appears)"
-				: selectedDisplays
-						.map((id) => displays.find((d) => d.id === id)?.name ?? id)
-						.join(", ");
-	const windowPart =
-		whenMode === "any"
-			? "any time"
-			: tabWindows
-					.filter((w) => w.windowId)
-					.map((w) => {
-						const window = windowsById.get(w.windowId);
-						const name = window?.name ?? "unknown window";
-						const dayPart =
-							w.days.length === 0
-								? ""
-								: ` on ${w.days.map((d) => DAY_LABELS[d]).join("/")}`;
-						return `${name}${dayPart}`;
-					})
-					.join(" or ") || "no windows selected";
-	return `Plays on ${displayPart}, ${windowPart}`;
+  const displayPart =
+    showsOnMode === "every"
+      ? "every display"
+      : selectedDisplays.length === 0
+        ? "no display (never appears)"
+        : selectedDisplays
+            .map((id) => displays.find((d) => d.id === id)?.name ?? id)
+            .join(", ");
+  const windowPart =
+    whenMode === "any"
+      ? "any time"
+      : tabWindows
+          .filter((w) => w.windowId)
+          .map((w) => {
+            const window = windowsById.get(w.windowId);
+            const name = window?.name ?? "unknown window";
+            const dayPart =
+              w.days.length === 0
+                ? ""
+                : ` on ${w.days.map((d) => DAY_LABELS[d]).join("/")}`;
+            return `${name}${dayPart}`;
+          })
+          .join(" or ") || "no windows selected";
+  return `Plays on ${displayPart}, ${windowPart}`;
 });
 
 const liveVisibility = $derived.by(() => {
-	if (!tab) return null;
-	const now = new Date();
-	const draftTab = {
-		displays: showsOnMode === "every" ? null : selectedDisplays,
-		windows: whenMode === "any" ? null : tabWindows,
-	};
-	const isVisible = visible(draftTab, null, now, windowsById);
-	const time = now.toLocaleTimeString([], {
-		hour: "2-digit",
-		minute: "2-digit",
-	});
-	const day = DAY_LABELS[now.getDay()];
-	return isVisible
-		? `right now · ${time} ${day}`
-		: `not right now · ${time} ${day}`;
+  if (!tab) return null;
+  const now = new Date();
+  const draftTab = {
+    displays: showsOnMode === "every" ? null : selectedDisplays,
+    windows: whenMode === "any" ? null : tabWindows,
+  };
+  const isVisible = visible(draftTab, null, now, windowsById);
+  const time = now.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const day = DAY_LABELS[now.getDay()];
+  return isVisible
+    ? `right now · ${time} ${day}`
+    : `not right now · ${time} ${day}`;
 });
 
 const canSave = $derived(urlError === null && !showsOnWarning);
 
 function handleSave() {
-	saveAttempted = true;
-	if (!canSave) return;
-	onsave({
-		title,
-		url,
-		icon,
-		inLoop,
-		customDuration: customDurationEnabled ? customDuration : null,
-		refreshInterval: refreshEnabled ? refreshMinutes * 60_000 : null,
-		displays: showsOnMode === "every" ? null : selectedDisplays,
-		windows: whenMode === "any" ? null : tabWindows,
-		useProxy,
-		// Rows left without a key are unfinished — drop them rather than 422.
-		inject: inject.filter((row) => row.key.trim() !== ""),
-	});
+  saveAttempted = true;
+  if (!canSave) return;
+  onsave({
+    title,
+    url,
+    icon,
+    inLoop,
+    customDuration: customDurationEnabled ? customDuration : null,
+    refreshInterval: refreshEnabled ? refreshMinutes * 60_000 : null,
+    displays: showsOnMode === "every" ? null : selectedDisplays,
+    windows: whenMode === "any" ? null : tabWindows,
+    useProxy,
+    // Rows left without a key are unfinished — drop them rather than 422.
+    inject: inject.filter((row) => row.key.trim() !== ""),
+  });
 }
 </script>
 

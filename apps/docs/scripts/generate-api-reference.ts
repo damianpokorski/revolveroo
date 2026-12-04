@@ -14,8 +14,12 @@ import { fileURLToPath } from "node:url";
 const SCALAR_CDN =
   "https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.85.0/dist/browser/standalone.min.js";
 
-const SPEC_PATH = fileURLToPath(new URL("../public/openapi.json", import.meta.url));
-const OUT_PATH = fileURLToPath(new URL("../public/api-reference/index.html", import.meta.url));
+const SPEC_PATH = fileURLToPath(
+  new URL("../public/openapi.json", import.meta.url),
+);
+const OUT_PATH = fileURLToPath(
+  new URL("../public/api-reference/index.html", import.meta.url),
+);
 
 const spec = await Bun.file(SPEC_PATH).json();
 

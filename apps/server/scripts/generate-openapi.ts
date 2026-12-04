@@ -8,11 +8,17 @@ import { router } from "../src/router";
 //
 // `router.handle()` answers in-process — no `.listen()`, no data file, no Caddy — exactly
 // the same pattern the controller tests use to exercise routes without a real server.
-const OUT_PATH = fileURLToPath(new URL("../../docs/public/openapi.json", import.meta.url));
+const OUT_PATH = fileURLToPath(
+  new URL("../../docs/public/openapi.json", import.meta.url),
+);
 
-const response = await router.handle(new Request("http://localhost/api/openapi/json"));
+const response = await router.handle(
+  new Request("http://localhost/api/openapi/json"),
+);
 if (!response.ok) {
-  throw new Error(`Fetching the generated OpenAPI spec failed: ${response.status}`);
+  throw new Error(
+    `Fetching the generated OpenAPI spec failed: ${response.status}`,
+  );
 }
 const spec = await response.json();
 

@@ -37,7 +37,9 @@ export function resolveFrameAncestors(
     .filter(Boolean)
     .filter((origin) => {
       if (ORIGIN_PATTERN.test(origin)) return true;
-      console.warn(`Ignoring invalid PROXY_APP_ORIGINS entry: ${JSON.stringify(origin)}`);
+      console.warn(
+        `Ignoring invalid PROXY_APP_ORIGINS entry: ${JSON.stringify(origin)}`,
+      );
       return false;
     });
   if (explicit.length > 0) return explicit.join(" ");
@@ -52,7 +54,9 @@ function escapeRegex(value: string): string {
 // One CSP-style source (`http://host`, `http://host:5173`, `http://host:*`,
 // `http://*.host`) as a regex fragment matching a Referer's origin.
 function sourceToRegex(source: string): string | null {
-  const match = source.match(/^(https?):\/\/(\*\.)?([A-Za-z0-9.-]+)(?::(\d+|\*))?$/);
+  const match = source.match(
+    /^(https?):\/\/(\*\.)?([A-Za-z0-9.-]+)(?::(\d+|\*))?$/,
+  );
   if (!match) return null;
   const [, scheme, wildcard, host, port] = match;
   const portPart = port === "*" ? "(?::[0-9]+)?" : port ? `:${port}` : "";
@@ -63,7 +67,10 @@ function sourceToRegex(source: string): string | null {
 // itself (so the kiosk can frame it) or the proxied host (so links clicked
 // *inside* the framed page still work). Exported for tests. Written in the
 // RE2-compatible subset shared by Caddy (Go) and JS.
-export function buildRefererPattern(frameAncestors: string, selfHost: string): string {
+export function buildRefererPattern(
+  frameAncestors: string,
+  selfHost: string,
+): string {
   const origins = frameAncestors
     .split(/\s+/)
     .map(sourceToRegex)
@@ -140,15 +147,22 @@ export function buildCaddyfile({
       // its add/set ops and would strip our own frame-ancestors again, whereas
       // site-level ops are applied last, when the response is written.
       const host = `${hostLabel(tab)}.${domain}`;
-      const referer = buildRefererPattern(frameAncestors, host).replace(/"/g, '\\"');
+      const referer = buildRefererPattern(frameAncestors, host).replace(
+        /"/g,
+        '\\"',
+      );
       // A tab's injected header rows go after the built-in rules, so a row can
       // add headers but never undo the Host rewrite or the framing strips.
       const injectedHeaders = tab.inject.flatMap((injection) => {
         if (injection.kind === "requestHeader") {
-          return [`\t\theader_up ${injection.key} ${caddyQuote(injection.value)}\n`];
+          return [
+            `\t\theader_up ${injection.key} ${caddyQuote(injection.value)}\n`,
+          ];
         }
         if (injection.kind === "responseHeader") {
-          return [`\t\theader_down ${injection.key} ${caddyQuote(injection.value)}\n`];
+          return [
+            `\t\theader_down ${injection.key} ${caddyQuote(injection.value)}\n`,
+          ];
         }
         return [];
       });
@@ -234,7 +248,10 @@ export class CaddyProxyService {
     // general app traffic already works over the existing dev CORS setup.
     if (this.options.mode === "development" && !this.options.domain) return;
 
-    const bootstrapPath = join(tmpdir(), `revolveroo-caddy-bootstrap-${process.pid}.json`);
+    const bootstrapPath = join(
+      tmpdir(),
+      `revolveroo-caddy-bootstrap-${process.pid}.json`,
+    );
     await Bun.write(
       bootstrapPath,
       JSON.stringify({
@@ -258,7 +275,9 @@ export class CaddyProxyService {
           console.error("Failed to push initial Caddy config:", err);
           return;
         }
-        await new Promise((resolve) => setTimeout(resolve, INITIAL_LOAD_RETRY_DELAY_MS));
+        await new Promise((resolve) =>
+          setTimeout(resolve, INITIAL_LOAD_RETRY_DELAY_MS),
+        );
       }
     }
   }
@@ -288,14 +307,19 @@ export class CaddyProxyService {
       hostLabel: this.options.hostLabel,
       frameAncestors: this.options.frameAncestors,
     });
-    const response = await fetch(`http://localhost:${this.options.adminPort}/load`, {
-      method: "POST",
-      headers: { "Content-Type": "text/caddyfile" },
-      body: caddyfile,
-      signal: AbortSignal.timeout(ADMIN_REQUEST_TIMEOUT_MS),
-    });
+    const response = await fetch(
+      `http://localhost:${this.options.adminPort}/load`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "text/caddyfile" },
+        body: caddyfile,
+        signal: AbortSignal.timeout(ADMIN_REQUEST_TIMEOUT_MS),
+      },
+    );
     if (!response.ok) {
-      throw new Error(`Caddy /load failed: ${response.status} ${await response.text()}`);
+      throw new Error(
+        `Caddy /load failed: ${response.status} ${await response.text()}`,
+      );
     }
   }
 }

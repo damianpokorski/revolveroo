@@ -31,7 +31,9 @@ describe("GET /proxy/frames", () => {
     });
 
     // Act
-    const response = await proxyController.handle(new Request("http://localhost/proxy/frames"));
+    const response = await proxyController.handle(
+      new Request("http://localhost/proxy/frames"),
+    );
     const body = await response.json();
 
     // Assert
@@ -57,15 +59,23 @@ describe("GET /proxy/seed/:tabId", () => {
 
     // Act
     const response = await proxyController.handle(
-      new Request("http://abc.revolveroo.example/proxy/seed/grafana?next=%2Flovelace"),
+      new Request(
+        "http://abc.revolveroo.example/proxy/seed/grafana?next=%2Flovelace",
+      ),
     );
 
     // Assert
     expect(response.status).toBe(200);
-    expect(response.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
+    expect(response.headers.get("Content-Type")).toBe(
+      "text/html; charset=utf-8",
+    );
     expect(response.headers.get("Set-Cookie")).toBe("a=1; Path=/");
     expect(await response.text()).toBe("<!doctype html>");
-    expect(seedPageMock).toHaveBeenCalledWith("grafana", "/lovelace", "abc.revolveroo.example");
+    expect(seedPageMock).toHaveBeenCalledWith(
+      "grafana",
+      "/lovelace",
+      "abc.revolveroo.example",
+    );
   });
 
   test("maps NotFoundError to a 404", async () => {

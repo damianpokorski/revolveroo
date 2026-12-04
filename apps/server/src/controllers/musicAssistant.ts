@@ -45,7 +45,8 @@ export const musicAssistantController = new Elysia({
       body: t.Object({ token: t.String() }),
       response: { 200: t.Object({ ok: t.Boolean() }) },
       detail: {
-        summary: "Set the Music Assistant API bearer token (write-only, never echoed back)",
+        summary:
+          "Set the Music Assistant API bearer token (write-only, never echoed back)",
         tags: ["music-assistant"],
       },
     },

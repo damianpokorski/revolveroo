@@ -3,7 +3,9 @@ import { Elysia } from "elysia";
 import { crossSiteWriteGuard, isCrossSiteWrite } from "./security";
 
 function req(method: string, headers: Record<string, string> = {}) {
-  const lower = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
+  const lower = Object.fromEntries(
+    Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]),
+  );
   return {
     method,
     headers: { get: (name: string) => lower[name.toLowerCase()] ?? null },
@@ -140,7 +142,10 @@ describe("crossSiteWriteGuard mounted the way index.ts mounts it", () => {
           .get("/tabs", () => []),
       );
 
-  const post = (app: ReturnType<typeof buildApp>, headers: Record<string, string>) =>
+  const post = (
+    app: ReturnType<typeof buildApp>,
+    headers: Record<string, string>,
+  ) =>
     app.handle(
       new Request("http://revolveroo.lan/api/tabs", {
         method: "POST",

@@ -2,8 +2,8 @@
 import { ICON_PATHS, type IconName } from "./paths";
 
 interface Props {
-	name: IconName;
-	size?: number;
+  name: IconName;
+  size?: number;
 }
 
 const { name, size = 16 }: Props = $props();

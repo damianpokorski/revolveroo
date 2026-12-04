@@ -19,7 +19,11 @@ export async function probeServer(): Promise<boolean> {
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
       }),
     ]);
-    return root.ok && (root.headers.get("content-type") ?? "").includes("text/html") && health.ok;
+    return (
+      root.ok &&
+      (root.headers.get("content-type") ?? "").includes("text/html") &&
+      health.ok
+    );
   } catch {
     return false;
   }

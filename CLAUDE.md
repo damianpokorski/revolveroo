@@ -34,7 +34,7 @@ Bun workspaces monorepo: a SvelteKit static SPA (`apps/web`) talks to a Bun-nati
 
 **Styling** — a mix of Tailwind utility classes and hand-rolled scoped `<style>` blocks using Catppuccin `--ctp-*` custom properties (`app.css`). There's duplicated button/input CSS across form components — worth consolidating eventually, but don't fix it incidentally as part of unrelated work.
 
-**General conventions** — tabs for indentation, double quotes, `workspace:*` for internal package deps, `catalog:` in root `package.json` for deps shared across 2+ workspaces (currently `dotenv`, `zod`, `typescript`, `@types/bun`).
+**General conventions** — 2-space indentation, double quotes, `workspace:*` for internal package deps, `catalog:` in root `package.json` for deps shared across 2+ workspaces (currently `dotenv`, `zod`, `typescript`, `@types/bun`).
 
 ## Docs site
 
@@ -51,7 +51,11 @@ User-facing docs are an Astro + Starlight site in `apps/docs`, deployed to GitHu
 
 ## Linting & formatting
 
-Biome is the only linter/formatter (`biome.json`) — no ESLint, no Prettier. Don't add them. Use `bun run check` (biome check --write), `bun run lint` (`vp lint`), `bun run format` (`vp fmt`), `bun run staged` (`biome check --write --staged`, Biome's native staged-file flag). A pre-commit hook already runs `bun run staged` over staged files (wired via `bun run hooks:setup`, which points `core.hooksPath` at the committed `.vite-hooks/` scripts); run that once after cloning if hooks aren't active. Svelte/Vue files intentionally disable a few rules (`useConst`, `useImportType`, unused-vars) since the Svelte compiler handles them differently — don't "fix" this by re-enabling them.
+**Biome is the only formatter** (`biome.json`, 2-space everywhere via `formatter.indentStyle`/`indentWidth`) — `bun run check` (`biome check --write .`, rules + format + assist) and `bun run format` (`biome format --write .`) both call Biome directly. This wasn't always true: a separate tool, `oxfmt` (run via `vp fmt`, bundled transitively through the `vite-plus` task runner), used to be what `bun run format` actually called, and it disagreed with `biome.json`'s formatter settings — not just stylistically, but the pre-commit hook used to run _both_ `biome check --write --staged` and then, via `vp staged`'s `vp check --fix` step, `oxfmt` again right after, reformatting every staged file twice on every commit. That had gone unapplied-but-configured since the repo's first commit, drifting the codebase into an actual ~50/50 tabs/space split file-by-file with no pattern by workspace or file type. Fixed by normalizing the whole repo to Biome's output and dropping `oxfmt` from every script that called it (`vp staged`'s `vp check --fix` now passes `--no-fmt`) — see TODO.md for the full story.
+
+**Linting is not fully consolidated onto Biome yet** — `bun run lint` (used by CI) and the pre-commit hook's remaining `vp check --fix --no-fmt` step both actually run **`oxlint`** (also via `vite-plus`/`vp`), not Biome, with no `.oxlintrc.json` in the repo — just oxlint's defaults. `biome.json`'s own `"linter"` section (the `recommended` preset, the style rules, the Svelte/Vue rule carve-outs below) only ever runs via `bun run check` or the pre-commit hook's `bun run staged` step — never via CI's `bun run lint`. This is a known inconsistency, not yet resolved; see TODO.md.
+
+Svelte/Vue files intentionally disable a few Biome lint rules (`useConst`, `useImportType`, unused-vars) since the Svelte compiler handles them differently — don't "fix" this by re-enabling them. A pre-commit hook already runs `bun run staged` over staged files (wired via `bun run hooks:setup`, which points `core.hooksPath` at the committed `.vite-hooks/` scripts); run that once after cloning if hooks aren't active.
 
 ## Unit testing
 

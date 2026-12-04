@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import type { Tab } from "../store/types";
-import { buildCaddyfile, buildRefererPattern, resolveFrameAncestors } from "./CaddyProxyService";
+import {
+  buildCaddyfile,
+  buildRefererPattern,
+  resolveFrameAncestors,
+} from "./CaddyProxyService";
 
 function tab(overrides: Partial<Tab> = {}): Tab {
   return {
@@ -21,7 +25,9 @@ function tab(overrides: Partial<Tab> = {}): Tab {
 
 const LABEL = "0123456789abcdef01234567";
 
-function options(overrides: Partial<Parameters<typeof buildCaddyfile>[0]> = {}) {
+function options(
+  overrides: Partial<Parameters<typeof buildCaddyfile>[0]> = {},
+) {
   return {
     tabs: [],
     mode: "production" as const,
@@ -115,7 +121,9 @@ describe("buildCaddyfile", () => {
     // Assert
     expect(result).not.toContain("rewrite");
     expect(result).toContain("reverse_proxy http://ha.internal:8123 {");
-    expect(result).toContain("header_up Host {http.reverse_proxy.upstream.hostport}");
+    expect(result).toContain(
+      "header_up Host {http.reverse_proxy.upstream.hostport}",
+    );
   });
 
   test("strips upstream framing headers and adds its own frame-ancestors allowlist", () => {
@@ -130,7 +138,9 @@ describe("buildCaddyfile", () => {
 
     // Assert
     expect(result).toContain("header_down -X-Frame-Options");
-    expect(result).toContain('header_down Content-Security-Policy "frame-ancestors[^;]*;?\\s*" ""');
+    expect(result).toContain(
+      'header_down Content-Security-Policy "frame-ancestors[^;]*;?\\s*" ""',
+    );
     expect(result).toContain(
       '+Content-Security-Policy "frame-ancestors http://revolveroo.example http://revolveroo.example:*"',
     );
@@ -161,7 +171,9 @@ describe("buildCaddyfile", () => {
 
     // Assert
     expect(result).toContain("header Upgrade-Insecure-Requests *");
-    expect(result).toContain('not header_regexp Referer "^(?:http://revolveroo\\.example|');
+    expect(result).toContain(
+      'not header_regexp Referer "^(?:http://revolveroo\\.example|',
+    );
     expect(result).toContain("respond @direct 403");
   });
 
@@ -173,7 +185,9 @@ describe("buildCaddyfile", () => {
     const result = buildCaddyfile(opts);
 
     // Assert
-    expect(result).toContain("http://*.revolveroo.example:80 {\n\trespond 404\n}");
+    expect(result).toContain(
+      "http://*.revolveroo.example:80 {\n\trespond 404\n}",
+    );
   });
 
   test("skips a tab with an unparseable URL instead of failing the whole config", () => {
@@ -183,7 +197,8 @@ describe("buildCaddyfile", () => {
         tab({ id: "broken", url: "not a url", useProxy: true }),
         tab({ id: "fine", url: "http://ok.internal/", useProxy: true }),
       ],
-      hostLabel: (t: Tab) => (t.id === "fine" ? LABEL : "ffffffffffffffffffffffff"),
+      hostLabel: (t: Tab) =>
+        t.id === "fine" ? LABEL : "ffffffffffffffffffffffff",
     });
 
     // Act
@@ -245,7 +260,9 @@ describe("resolveFrameAncestors", () => {
     const result = resolveFrameAncestors("revolveroo.example", undefined);
 
     // Assert
-    expect(result).toBe("http://revolveroo.example http://revolveroo.example:*");
+    expect(result).toBe(
+      "http://revolveroo.example http://revolveroo.example:*",
+    );
   });
 
   test("uses the configured origins verbatim, space-separated", () => {
@@ -276,7 +293,9 @@ describe("resolveFrameAncestors", () => {
     const result = resolveFrameAncestors("revolveroo.example", "nonsense");
 
     // Assert
-    expect(result).toBe("http://revolveroo.example http://revolveroo.example:*");
+    expect(result).toBe(
+      "http://revolveroo.example http://revolveroo.example:*",
+    );
   });
 });
 
@@ -291,26 +310,40 @@ describe("buildRefererPattern", () => {
 
     // Act / Assert
     expect(matches(allowed, "http://revolveroo.example/")).toBe(true);
-    expect(matches(allowed, "http://revolveroo.example/settings?x=1")).toBe(true);
+    expect(matches(allowed, "http://revolveroo.example/settings?x=1")).toBe(
+      true,
+    );
   });
 
   test("accepts the proxied host itself on any port, so in-frame link clicks work", () => {
     // Arrange / Act / Assert
     expect(matches("http://revolveroo.example", `http://${SELF}/`)).toBe(true);
-    expect(matches("http://revolveroo.example", `http://${SELF}:8080/page`)).toBe(true);
+    expect(
+      matches("http://revolveroo.example", `http://${SELF}:8080/page`),
+    ).toBe(true);
   });
 
   test("honours an explicit port and a wildcard port", () => {
     // Arrange / Act / Assert
-    expect(matches("http://localhost:5173", "http://localhost:5173/")).toBe(true);
-    expect(matches("http://localhost:5173", "http://localhost:3000/")).toBe(false);
-    expect(matches("http://revolveroo.example:*", "http://revolveroo.example:8123/")).toBe(true);
+    expect(matches("http://localhost:5173", "http://localhost:5173/")).toBe(
+      true,
+    );
+    expect(matches("http://localhost:5173", "http://localhost:3000/")).toBe(
+      false,
+    );
+    expect(
+      matches("http://revolveroo.example:*", "http://revolveroo.example:8123/"),
+    ).toBe(true);
   });
 
   test("honours a wildcard subdomain", () => {
     // Arrange / Act / Assert
-    expect(matches("http://*.kiosks.example", "http://tablet1.kiosks.example/")).toBe(true);
-    expect(matches("http://*.kiosks.example", "http://kiosks.example/")).toBe(false);
+    expect(
+      matches("http://*.kiosks.example", "http://tablet1.kiosks.example/"),
+    ).toBe(true);
+    expect(matches("http://*.kiosks.example", "http://kiosks.example/")).toBe(
+      false,
+    );
   });
 
   test("rejects other sites and look-alike origins", () => {
@@ -319,9 +352,13 @@ describe("buildRefererPattern", () => {
 
     // Act / Assert
     expect(matches(allowed, "http://evil.example/")).toBe(false);
-    expect(matches(allowed, "http://revolveroo.example.evil.example/")).toBe(false);
+    expect(matches(allowed, "http://revolveroo.example.evil.example/")).toBe(
+      false,
+    );
     expect(matches(allowed, "http://evilrevolveroo.example/")).toBe(false);
-    expect(matches(allowed, "http://revolveroo.example@evil.example/")).toBe(false);
+    expect(matches(allowed, "http://revolveroo.example@evil.example/")).toBe(
+      false,
+    );
     expect(matches(allowed, "https://revolveroo.example/")).toBe(false);
   });
 
@@ -371,7 +408,9 @@ describe("buildCaddyfile injections", () => {
     // Assert
     expect(result).toContain('\t\theader_up X-Q "a \\"b\\" c"\n');
     expect(result).toContain('\t\theader_down X-Frame-Note "{env.NOTE}"\n');
-    const stripAt = result.indexOf('header_down Content-Security-Policy "frame-ancestors');
+    const stripAt = result.indexOf(
+      'header_down Content-Security-Policy "frame-ancestors',
+    );
     const hostAt = result.indexOf("header_up Host");
     expect(result.indexOf("header_up X-Q")).toBeGreaterThan(stripAt);
     expect(result.indexOf("header_up X-Q")).toBeGreaterThan(hostAt);
@@ -427,12 +466,16 @@ describe("buildCaddyfile injections", () => {
     const routeAt = result.indexOf("\troute {");
     const forbiddenAt = result.indexOf("respond @direct 403");
     const seedAt = result.indexOf("handle /__revolveroo/seed {");
-    const upstreamAt = result.indexOf("reverse_proxy http://ha.internal:8123 {");
+    const upstreamAt = result.indexOf(
+      "reverse_proxy http://ha.internal:8123 {",
+    );
     expect(routeAt).toBeGreaterThan(-1);
     expect(forbiddenAt).toBeGreaterThan(routeAt);
     expect(seedAt).toBeGreaterThan(forbiddenAt);
     expect(upstreamAt).toBeGreaterThan(seedAt);
-    expect(result).toContain("rewrite * /api/proxy/seed/home-assistant?{query}");
+    expect(result).toContain(
+      "rewrite * /api/proxy/seed/home-assistant?{query}",
+    );
     expect(result.match(/respond @direct 403/g)).toHaveLength(1);
     // localStorage values are rendered by the app, never spliced into the config.
     expect(result).not.toContain("dockedSidebar");
@@ -456,8 +499,12 @@ describe("buildCaddyfile injections", () => {
     const result = buildCaddyfile(opts);
 
     // Assert
-    expect(result).toContain('\theader {\n\t\t+Content-Security-Policy "frame-ancestors');
-    expect(result).not.toMatch(/header_down \+?Content-Security-Policy "frame-ancestors http/);
+    expect(result).toContain(
+      '\theader {\n\t\t+Content-Security-Policy "frame-ancestors',
+    );
+    expect(result).not.toMatch(
+      /header_down \+?Content-Security-Policy "frame-ancestors http/,
+    );
     // The site-level block also deletes headers, which makes Caddy defer it until
     // the response is written — after header_down's CSP strip has run.
     expect(result).toMatch(/\theader {[^}]*-Server[^}]*}/);

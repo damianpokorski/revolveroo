@@ -1,17 +1,17 @@
 <script lang="ts">
 interface HaNotification {
-	id: string;
-	title?: string;
-	message: string;
-	dismiss: "manual" | { timeoutMs: number };
+  id: string;
+  title?: string;
+  message: string;
+  dismiss: "manual" | { timeoutMs: number };
 }
 
 let {
-	notifications,
-	ondismiss,
+  notifications,
+  ondismiss,
 }: {
-	notifications: HaNotification[];
-	ondismiss: (id: string) => void;
+  notifications: HaNotification[];
+  ondismiss: (id: string) => void;
 } = $props();
 </script>
 

@@ -2,26 +2,26 @@
 import { onMount } from "svelte";
 import { type DndEvent, dragHandle, dragHandleZone } from "svelte-dnd-action";
 import {
-	type ConfigData,
-	createApi,
-	type DisplayBody,
-	type DisplayData,
-	type ImportSummaryData,
-	resolveServerUrl,
-	type TabBody,
-	type TabData,
-	type WindowBody,
-	type WindowData,
+  type ConfigData,
+  createApi,
+  type DisplayBody,
+  type DisplayData,
+  type ImportSummaryData,
+  resolveServerUrl,
+  type TabBody,
+  type TabData,
+  type WindowBody,
+  type WindowData,
 } from "$lib/api";
 import { markSaved, markSaving } from "$lib/autosaveStatus.svelte";
 import Icon from "$lib/icons/Icon.svelte";
 import { POPUP_CORNER_LABELS, POPUP_CORNERS } from "$lib/popupCorner";
 import { TAB_TRANSITION_LABELS, TAB_TRANSITIONS } from "$lib/tabTransition";
 import {
-	applyTheme,
-	THEME_LABELS,
-	THEME_SHORT_LABELS,
-	THEMES,
+  applyTheme,
+  THEME_LABELS,
+  THEME_SHORT_LABELS,
+  THEMES,
 } from "$lib/theme";
 import DisplayForm from "../../components/DisplayForm.svelte";
 import TabForm from "../../components/TabForm.svelte";
@@ -30,15 +30,15 @@ import TimeWindowForm from "../../components/TimeWindowForm.svelte";
 const api = createApi();
 
 const KIOSK_CONTROLS_OPTIONS = [
-	{ value: "auto", label: "Auto" },
-	{ value: "slim", label: "Slimline" },
-	{ value: "expanded", label: "Expanded" },
+  { value: "auto", label: "Auto" },
+  { value: "slim", label: "Slimline" },
+  { value: "expanded", label: "Expanded" },
 ] as const;
 
 const KIOSK_CONTROLS_SIZE_OPTIONS = [
-	{ value: "s", label: "S" },
-	{ value: "m", label: "M" },
-	{ value: "l", label: "L" },
+  { value: "s", label: "S" },
+  { value: "m", label: "M" },
+  { value: "l", label: "L" },
 ] as const;
 
 let tabs = $state<TabData[]>([]);
@@ -67,38 +67,38 @@ let editingWindowId = $state<string | null>(null);
 let deletingWindowId = $state<string | null>(null);
 
 const anyFormOpen = $derived(
-	addingTab ||
-		editingTabId !== null ||
-		addingDisplay ||
-		editingDisplayId !== null ||
-		addingWindow ||
-		editingWindowId !== null,
+  addingTab ||
+    editingTabId !== null ||
+    addingDisplay ||
+    editingDisplayId !== null ||
+    addingWindow ||
+    editingWindowId !== null,
 );
 
 async function loadAll() {
-	const [tabsRes, displaysRes, windowsRes, configRes, healthRes] =
-		await Promise.all([
-			api.api.tabs.get(),
-			api.api.displays.get(),
-			api.api.windows.get(),
-			api.api.config.get(),
-			api.api.health.get(),
-		]);
-	if (tabsRes.error) console.error("Failed to load tabs", tabsRes.error);
-	else tabs = tabsRes.data;
-	if (displaysRes.error)
-		console.error("Failed to load displays", displaysRes.error);
-	else displays = displaysRes.data;
-	if (windowsRes.error)
-		console.error("Failed to load windows", windowsRes.error);
-	else windows = windowsRes.data;
-	if (configRes.error) console.error("Failed to load config", configRes.error);
-	else {
-		config = configRes.data;
-		applyTheme(config.theme);
-	}
-	if (!healthRes.error) proxyEnabled = healthRes.data.proxyEnabled;
-	loaded = true;
+  const [tabsRes, displaysRes, windowsRes, configRes, healthRes] =
+    await Promise.all([
+      api.api.tabs.get(),
+      api.api.displays.get(),
+      api.api.windows.get(),
+      api.api.config.get(),
+      api.api.health.get(),
+    ]);
+  if (tabsRes.error) console.error("Failed to load tabs", tabsRes.error);
+  else tabs = tabsRes.data;
+  if (displaysRes.error)
+    console.error("Failed to load displays", displaysRes.error);
+  else displays = displaysRes.data;
+  if (windowsRes.error)
+    console.error("Failed to load windows", windowsRes.error);
+  else windows = windowsRes.data;
+  if (configRes.error) console.error("Failed to load config", configRes.error);
+  else {
+    config = configRes.data;
+    applyTheme(config.theme);
+  }
+  if (!healthRes.error) proxyEnabled = healthRes.data.proxyEnabled;
+  loaded = true;
 }
 
 onMount(loadAll);
@@ -108,216 +108,216 @@ onMount(loadAll);
 const dragDisabled = () => anyFormOpen;
 
 function handleDndConsider(e: CustomEvent<DndEvent<TabData>>) {
-	tabs = e.detail.items;
+  tabs = e.detail.items;
 }
 
 async function handleDndFinalize(e: CustomEvent<DndEvent<TabData>>) {
-	tabs = e.detail.items;
-	const { error } = await api.api.tabs.reorder.patch({
-		ids: tabs.map((tab) => tab.id),
-	});
-	if (error) {
-		console.error("Failed to reorder tabs", error);
-		await loadAll();
-	}
+  tabs = e.detail.items;
+  const { error } = await api.api.tabs.reorder.patch({
+    ids: tabs.map((tab) => tab.id),
+  });
+  if (error) {
+    console.error("Failed to reorder tabs", error);
+    await loadAll();
+  }
 }
 
 function openAddTab() {
-	editingTabId = null;
-	addingTab = true;
+  editingTabId = null;
+  addingTab = true;
 }
 function openEditTab(id: string) {
-	addingTab = false;
-	editingTabId = id;
+  addingTab = false;
+  editingTabId = id;
 }
 function cancelTab() {
-	addingTab = false;
-	editingTabId = null;
+  addingTab = false;
+  editingTabId = null;
 }
 
 async function saveTab(body: TabBody) {
-	const { error } = addingTab
-		? await api.api.tabs.post(body)
-		: await api.api.tabs({ id: editingTabId ?? "" }).put(body);
-	if (error) {
-		console.error("Failed to save tab", error);
-		return;
-	}
-	cancelTab();
-	await loadAll();
+  const { error } = addingTab
+    ? await api.api.tabs.post(body)
+    : await api.api.tabs({ id: editingTabId ?? "" }).put(body);
+  if (error) {
+    console.error("Failed to save tab", error);
+    return;
+  }
+  cancelTab();
+  await loadAll();
 }
 
 async function confirmDeleteTab(id: string) {
-	const { error } = await api.api.tabs({ id }).delete();
-	if (error) {
-		console.error("Failed to delete tab", error);
-		return;
-	}
-	deletingTabId = null;
-	await loadAll();
+  const { error } = await api.api.tabs({ id }).delete();
+  if (error) {
+    console.error("Failed to delete tab", error);
+    return;
+  }
+  deletingTabId = null;
+  await loadAll();
 }
 
 function displayName(id: string): string {
-	return displays.find((d) => d.id === id)?.name ?? id;
+  return displays.find((d) => d.id === id)?.name ?? id;
 }
 function windowName(id: string): string {
-	return windows.find((w) => w.id === id)?.name ?? id;
+  return windows.find((w) => w.id === id)?.name ?? id;
 }
 
 function showsOnSummary(tab: TabData): { text: string; warn: boolean } {
-	if (!tab.displays || tab.displays.length === 0) {
-		return { text: "All displays", warn: false };
-	}
-	const knownAny = tab.displays.some((id) => displays.some((d) => d.id === id));
-	if (!knownAny) return { text: "No display chosen", warn: true };
-	return { text: tab.displays.map(displayName).join(", "), warn: false };
+  if (!tab.displays || tab.displays.length === 0) {
+    return { text: "All displays", warn: false };
+  }
+  const knownAny = tab.displays.some((id) => displays.some((d) => d.id === id));
+  if (!knownAny) return { text: "No display chosen", warn: true };
+  return { text: tab.displays.map(displayName).join(", "), warn: false };
 }
 
 function windowsSummary(tab: TabData): string {
-	if (!tab.windows || tab.windows.length === 0) return "any time";
-	return tab.windows.length === 1
-		? "1 window"
-		: `${tab.windows.length} windows`;
+  if (!tab.windows || tab.windows.length === 0) return "any time";
+  return tab.windows.length === 1
+    ? "1 window"
+    : `${tab.windows.length} windows`;
 }
 
 // --- Displays ---
 
 function openAddDisplay() {
-	editingDisplayId = null;
-	addingDisplay = true;
+  editingDisplayId = null;
+  addingDisplay = true;
 }
 function openEditDisplay(id: string) {
-	addingDisplay = false;
-	editingDisplayId = id;
+  addingDisplay = false;
+  editingDisplayId = id;
 }
 function cancelDisplay() {
-	addingDisplay = false;
-	editingDisplayId = null;
+  addingDisplay = false;
+  editingDisplayId = null;
 }
 
 async function saveDisplay(body: DisplayBody) {
-	const { error } = addingDisplay
-		? await api.api.displays.post(body)
-		: await api.api.displays({ id: editingDisplayId ?? "" }).put(body);
-	if (error) {
-		console.error("Failed to save display", error);
-		return;
-	}
-	cancelDisplay();
-	await loadAll();
+  const { error } = addingDisplay
+    ? await api.api.displays.post(body)
+    : await api.api.displays({ id: editingDisplayId ?? "" }).put(body);
+  if (error) {
+    console.error("Failed to save display", error);
+    return;
+  }
+  cancelDisplay();
+  await loadAll();
 }
 
 async function confirmDeleteDisplay(id: string) {
-	const { error } = await api.api.displays({ id }).delete();
-	if (error) {
-		console.error("Failed to delete display", error);
-		return;
-	}
-	deletingDisplayId = null;
-	await loadAll();
+  const { error } = await api.api.displays({ id }).delete();
+  if (error) {
+    console.error("Failed to delete display", error);
+    return;
+  }
+  deletingDisplayId = null;
+  await loadAll();
 }
 
 function tabsTargetingDisplay(id: string): TabData[] {
-	return tabs.filter((t) => t.displays?.includes(id));
+  return tabs.filter((t) => t.displays?.includes(id));
 }
 
 function displayDeleteConsequence(id: string): string {
-	const affected = tabsTargetingDisplay(id);
-	if (affected.length === 0) return "No tabs target this display.";
-	return affected
-		.map((tab) => {
-			const remaining = (tab.displays ?? []).filter((d) => d !== id);
-			return remaining.length === 0
-				? `${tab.title} loses its only display — it will then play on every display`
-				: `${tab.title} still plays on ${remaining.map(displayName).join(", ")}`;
-		})
-		.join("; ");
+  const affected = tabsTargetingDisplay(id);
+  if (affected.length === 0) return "No tabs target this display.";
+  return affected
+    .map((tab) => {
+      const remaining = (tab.displays ?? []).filter((d) => d !== id);
+      return remaining.length === 0
+        ? `${tab.title} loses its only display — it will then play on every display`
+        : `${tab.title} still plays on ${remaining.map(displayName).join(", ")}`;
+    })
+    .join("; ");
 }
 
 // --- Time windows ---
 
 function openAddWindow() {
-	editingWindowId = null;
-	addingWindow = true;
+  editingWindowId = null;
+  addingWindow = true;
 }
 function openEditWindow(id: string) {
-	addingWindow = false;
-	editingWindowId = id;
+  addingWindow = false;
+  editingWindowId = id;
 }
 function cancelWindow() {
-	addingWindow = false;
-	editingWindowId = null;
+  addingWindow = false;
+  editingWindowId = null;
 }
 
 async function saveWindow(body: WindowBody) {
-	const { error } = addingWindow
-		? await api.api.windows.post(body)
-		: await api.api.windows({ id: editingWindowId ?? "" }).put(body);
-	if (error) {
-		console.error("Failed to save window", error);
-		return;
-	}
-	cancelWindow();
-	await loadAll();
+  const { error } = addingWindow
+    ? await api.api.windows.post(body)
+    : await api.api.windows({ id: editingWindowId ?? "" }).put(body);
+  if (error) {
+    console.error("Failed to save window", error);
+    return;
+  }
+  cancelWindow();
+  await loadAll();
 }
 
 async function confirmDeleteWindow(id: string) {
-	const { error } = await api.api.windows({ id }).delete();
-	if (error) {
-		console.error("Failed to delete window", error);
-		return;
-	}
-	deletingWindowId = null;
-	await loadAll();
+  const { error } = await api.api.windows({ id }).delete();
+  if (error) {
+    console.error("Failed to delete window", error);
+    return;
+  }
+  deletingWindowId = null;
+  await loadAll();
 }
 
 function tabsUsingWindow(id: string): TabData[] {
-	return tabs.filter((t) => t.windows?.some((w) => w.windowId === id));
+  return tabs.filter((t) => t.windows?.some((w) => w.windowId === id));
 }
 
 function windowDeleteConsequence(id: string): string {
-	const affected = tabsUsingWindow(id);
-	if (affected.length === 0) return "No tabs use this window.";
-	return affected
-		.map((tab) => {
-			const remaining = (tab.windows ?? []).filter((w) => w.windowId !== id);
-			return remaining.length === 0
-				? `${tab.title} loses its only window — it will then play ${showsOnSummary(tab).text.toLowerCase()} at any time of day`
-				: `${tab.title} still has ${remaining.length} other window${remaining.length > 1 ? "s" : ""}`;
-		})
-		.join("; ");
+  const affected = tabsUsingWindow(id);
+  if (affected.length === 0) return "No tabs use this window.";
+  return affected
+    .map((tab) => {
+      const remaining = (tab.windows ?? []).filter((w) => w.windowId !== id);
+      return remaining.length === 0
+        ? `${tab.title} loses its only window — it will then play ${showsOnSummary(tab).text.toLowerCase()} at any time of day`
+        : `${tab.title} still has ${remaining.length} other window${remaining.length > 1 ? "s" : ""}`;
+    })
+    .join("; ");
 }
 
 // --- Playback (autosave) ---
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 function scheduleConfigSave() {
-	if (!config) return;
-	markSaving();
-	if (saveTimer) clearTimeout(saveTimer);
-	saveTimer = setTimeout(async () => {
-		if (!config) return;
-		const { error } = await api.api.config.put(config);
-		if (error) {
-			console.error("Failed to save config", error);
-			return;
-		}
-		markSaved();
-	}, 600);
+  if (!config) return;
+  markSaving();
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    if (!config) return;
+    const { error } = await api.api.config.put(config);
+    if (error) {
+      console.error("Failed to save config", error);
+      return;
+    }
+    markSaved();
+  }, 600);
 }
 
 async function saveMaApiToken() {
-	if (!maApiToken.trim()) return;
-	markSaving();
-	const { error } = await api.api["music-assistant"].token.put({
-		token: maApiToken,
-	});
-	if (error) {
-		console.error("Failed to save Music Assistant API token", error);
-		return;
-	}
-	markSaved();
-	maApiToken = "";
+  if (!maApiToken.trim()) return;
+  markSaving();
+  const { error } = await api.api["music-assistant"].token.put({
+    token: maApiToken,
+  });
+  if (error) {
+    console.error("Failed to save Music Assistant API token", error);
+    return;
+  }
+  markSaved();
+  maApiToken = "";
 }
 
 // --- Backup (export/import) ---
@@ -331,51 +331,51 @@ let importResult = $state<ImportSummaryData | null>(null);
 let importError = $state<string | null>(null);
 
 async function downloadBackup() {
-	const response = await fetch(
-		`${resolveServerUrl()}/api/backup/export?includeSecrets=${includeSecretsOnExport}`,
-	);
-	const blob = await response.blob();
-	const url = URL.createObjectURL(blob);
-	const a = document.createElement("a");
-	a.href = url;
-	a.download = `revolveroo-backup-${new Date().toISOString().slice(0, 10)}.yaml`;
-	a.click();
-	URL.revokeObjectURL(url);
+  const response = await fetch(
+    `${resolveServerUrl()}/api/backup/export?includeSecrets=${includeSecretsOnExport}`,
+  );
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `revolveroo-backup-${new Date().toISOString().slice(0, 10)}.yaml`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function handleImportFileChange(e: Event) {
-	importFile = (e.currentTarget as HTMLInputElement).files?.[0] ?? null;
-	importResult = null;
-	importError = null;
+  importFile = (e.currentTarget as HTMLInputElement).files?.[0] ?? null;
+  importResult = null;
+  importError = null;
 }
 
 function requestImport() {
-	if (!importFile) return;
-	if (importMode === "replace") {
-		confirmingImport = true;
-		return;
-	}
-	void performImport();
+  if (!importFile) return;
+  if (importMode === "replace") {
+    confirmingImport = true;
+    return;
+  }
+  void performImport();
 }
 
 async function performImport() {
-	if (!importFile) return;
-	confirmingImport = false;
-	const fileContents = await importFile.text();
-	const { data, error } = await api.api.backup.import.post({
-		fileContents,
-		mode: importMode,
-	});
-	if (error) {
-		importError = error.value.message ?? "Import failed.";
-		importResult = null;
-		return;
-	}
-	importError = null;
-	importResult = data;
-	importFile = null;
-	if (importFileInputEl) importFileInputEl.value = "";
-	await loadAll();
+  if (!importFile) return;
+  confirmingImport = false;
+  const fileContents = await importFile.text();
+  const { data, error } = await api.api.backup.import.post({
+    fileContents,
+    mode: importMode,
+  });
+  if (error) {
+    importError = error.value.message ?? "Import failed.";
+    importResult = null;
+    return;
+  }
+  importError = null;
+  importResult = data;
+  importFile = null;
+  if (importFileInputEl) importFileInputEl.value = "";
+  await loadAll();
 }
 </script>
 

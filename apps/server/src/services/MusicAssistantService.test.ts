@@ -69,7 +69,10 @@ describe("getGuestUrl", () => {
     await service.getGuestUrl();
 
     // Assert
-    const [, calledInit] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const [, calledInit] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect((calledInit.headers as Record<string, string>).Authorization).toBe(
       "Bearer resolved-secret",
     );
@@ -92,9 +95,12 @@ describe("getGuestUrl", () => {
     getMock.mockResolvedValue(configuredConfig);
     const fetchMock = mock(
       async () =>
-        new Response(JSON.stringify("http://music-assistant.media.server/?join=ABC"), {
-          status: 200,
-        }),
+        new Response(
+          JSON.stringify("http://music-assistant.media.server/?join=ABC"),
+          {
+            status: 200,
+          },
+        ),
     );
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
@@ -104,11 +110,18 @@ describe("getGuestUrl", () => {
     // Assert
     expect(url).toBe("http://music-assistant.media.server/?join=ABC");
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [calledUrl, calledInit] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const [calledUrl, calledInit] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect(calledUrl).toBe("http://ma.local:8095/api");
     expect(calledInit.method).toBe("POST");
-    expect((calledInit.headers as Record<string, string>).Authorization).toBe("Bearer test-token");
-    expect(calledInit.body).toBe(JSON.stringify({ command: "party/url", args: {} }));
+    expect((calledInit.headers as Record<string, string>).Authorization).toBe(
+      "Bearer test-token",
+    );
+    expect(calledInit.body).toBe(
+      JSON.stringify({ command: "party/url", args: {} }),
+    );
   });
 
   test("throws BadGatewayError when Music Assistant returns a non-2xx status", async () => {
@@ -137,7 +150,8 @@ describe("getGuestUrl", () => {
     // Arrange
     getMock.mockResolvedValue(configuredConfig);
     globalThis.fetch = mock(
-      async () => new Response(JSON.stringify({ not: "a string" }), { status: 200 }),
+      async () =>
+        new Response(JSON.stringify({ not: "a string" }), { status: 200 }),
     ) as unknown as typeof fetch;
 
     // Act & Assert

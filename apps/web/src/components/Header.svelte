@@ -14,31 +14,31 @@ const autosave = getAutosaveStatus();
 // kiosk. If this session never visited the kiosk (the laptop admin case),
 // fall back to opening it fresh in a new tab so Settings stays open too.
 function goBackToKiosk() {
-	const kioskUrl = getLastKioskUrl();
-	if (kioskUrl) {
-		goto(kioskUrl);
-	} else {
-		window.open("/", "_blank", "noreferrer");
-	}
+  const kioskUrl = getLastKioskUrl();
+  if (kioskUrl) {
+    goto(kioskUrl);
+  } else {
+    window.open("/", "_blank", "noreferrer");
+  }
 }
 
 // Ticks once a second purely to keep the "saved Ns ago" string live; the
 // actual save state lives in the autosaveStatus module store.
 let now = $state(Date.now());
 $effect(() => {
-	const interval = setInterval(() => {
-		now = Date.now();
-	}, 1000);
-	return () => clearInterval(interval);
+  const interval = setInterval(() => {
+    now = Date.now();
+  }, 1000);
+  return () => clearInterval(interval);
 });
 
 const statusText = $derived.by(() => {
-	if (autosave.state === "saving") return "saving…";
-	if (autosave.state === "saved" && autosave.savedAt !== null) {
-		const seconds = Math.max(0, Math.round((now - autosave.savedAt) / 1000));
-		return seconds < 1 ? "saved just now" : `saved ${seconds}s ago`;
-	}
-	return "";
+  if (autosave.state === "saving") return "saving…";
+  if (autosave.state === "saved" && autosave.savedAt !== null) {
+    const seconds = Math.max(0, Math.round((now - autosave.savedAt) / 1000));
+    return seconds < 1 ? "saved just now" : `saved ${seconds}s ago`;
+  }
+  return "";
 });
 </script>
 

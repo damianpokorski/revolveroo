@@ -70,7 +70,10 @@ describe("TabEntrySchema inject", () => {
     };
 
     // Act
-    const results = [TabEntrySchema.safeParse(hostOverride), TabEntrySchema.safeParse(unknownKind)];
+    const results = [
+      TabEntrySchema.safeParse(hostOverride),
+      TabEntrySchema.safeParse(unknownKind),
+    ];
 
     // Assert
     expect(results.map((result) => result.success)).toEqual([false, false]);

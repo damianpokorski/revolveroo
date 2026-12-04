@@ -1,17 +1,17 @@
 <script lang="ts">
 import {
-	type EmojiIcon,
-	loadEmojiIcons,
-	loadNerdFontIcons,
-	type NerdFontIcon,
+  type EmojiIcon,
+  loadEmojiIcons,
+  loadNerdFontIcons,
+  type NerdFontIcon,
 } from "$lib/iconData";
 
 const MAX_RESULTS = 150;
 const GRID_COLUMNS = 6;
 
 let {
-	value,
-	onchange,
+  value,
+  onchange,
 }: { value: string | null; onchange: (icon: string | null) => void } = $props();
 
 let open = $state(false);
@@ -24,76 +24,76 @@ let focusedIndex = $state(0);
 let panelEl: HTMLDivElement | undefined = $state();
 
 $effect(() => {
-	if (!open || (nerdFontData && emojiData)) return;
-	loading = true;
-	Promise.all([loadNerdFontIcons(), loadEmojiIcons()])
-		.then(([nf, em]) => {
-			nerdFontData = nf;
-			emojiData = em;
-		})
-		.finally(() => {
-			loading = false;
-		});
+  if (!open || (nerdFontData && emojiData)) return;
+  loading = true;
+  Promise.all([loadNerdFontIcons(), loadEmojiIcons()])
+    .then(([nf, em]) => {
+      nerdFontData = nf;
+      emojiData = em;
+    })
+    .finally(() => {
+      loading = false;
+    });
 });
 
 let filtered = $derived.by(() => {
-	const q = query.trim().toLowerCase();
-	if (!q) return [];
-	if (category === "nerdfont") {
-		return (nerdFontData ?? [])
-			.filter((icon) => icon.name.toLowerCase().includes(q))
-			.slice(0, MAX_RESULTS);
-	}
-	return (emojiData ?? [])
-		.filter(
-			(icon) =>
-				icon.label.toLowerCase().includes(q) ||
-				icon.keywords.some((k) => k.toLowerCase().includes(q)),
-		)
-		.slice(0, MAX_RESULTS);
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  if (category === "nerdfont") {
+    return (nerdFontData ?? [])
+      .filter((icon) => icon.name.toLowerCase().includes(q))
+      .slice(0, MAX_RESULTS);
+  }
+  return (emojiData ?? [])
+    .filter(
+      (icon) =>
+        icon.label.toLowerCase().includes(q) ||
+        icon.keywords.some((k) => k.toLowerCase().includes(q)),
+    )
+    .slice(0, MAX_RESULTS);
 });
 
 $effect(() => {
-	if (focusedIndex >= filtered.length) focusedIndex = 0;
+  if (focusedIndex >= filtered.length) focusedIndex = 0;
 });
 
 function select(char: string) {
-	onchange(char);
-	open = false;
-	query = "";
+  onchange(char);
+  open = false;
+  query = "";
 }
 
 function clear() {
-	onchange(null);
+  onchange(null);
 }
 
 function handleSearchKeydown(e: KeyboardEvent) {
-	if (e.key === "Escape") {
-		open = false;
-		return;
-	}
-	if (filtered.length === 0) return;
-	if (e.key === "ArrowDown") {
-		e.preventDefault();
-		focusedIndex = Math.min(focusedIndex + GRID_COLUMNS, filtered.length - 1);
-	} else if (e.key === "ArrowUp") {
-		e.preventDefault();
-		focusedIndex = Math.max(focusedIndex - GRID_COLUMNS, 0);
-	} else if (e.key === "ArrowRight") {
-		e.preventDefault();
-		focusedIndex = Math.min(focusedIndex + 1, filtered.length - 1);
-	} else if (e.key === "ArrowLeft") {
-		e.preventDefault();
-		focusedIndex = Math.max(focusedIndex - 1, 0);
-	} else if (e.key === "Enter") {
-		e.preventDefault();
-		const icon = filtered[focusedIndex];
-		if (icon) select(icon.char);
-	}
+  if (e.key === "Escape") {
+    open = false;
+    return;
+  }
+  if (filtered.length === 0) return;
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    focusedIndex = Math.min(focusedIndex + GRID_COLUMNS, filtered.length - 1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    focusedIndex = Math.max(focusedIndex - GRID_COLUMNS, 0);
+  } else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    focusedIndex = Math.min(focusedIndex + 1, filtered.length - 1);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    focusedIndex = Math.max(focusedIndex - 1, 0);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const icon = filtered[focusedIndex];
+    if (icon) select(icon.char);
+  }
 }
 
 function handlePanelKeydown(e: KeyboardEvent) {
-	if (e.key === "Escape") open = false;
+  if (e.key === "Escape") open = false;
 }
 </script>
 

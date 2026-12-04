@@ -3,7 +3,6 @@ bun = "1.3.14"
 caddy = "2.11.4"
 
 
-
 [tasks.dev]
 description = 'Runs backend and frontend side by side using tmux'
 

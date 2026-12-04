@@ -409,11 +409,7 @@ body {
   background: var(--rv-bg);
   color: var(--rv-text);
   font-family:
-    "Space Grotesk",
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+    "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
 }
 
@@ -448,5 +444,6 @@ body {
 /* Tab glyphs only — never used for UI chrome icons (spec 4.5). */
 .tab-icon-glyph {
   font-family:
-    "Symbols Nerd Font Mono", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    "Symbols Nerd Font Mono", "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji", sans-serif;
 }

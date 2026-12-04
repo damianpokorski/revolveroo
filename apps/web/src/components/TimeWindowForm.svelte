@@ -2,10 +2,10 @@
 import type { WindowBody, WindowData } from "$lib/api";
 
 interface Props {
-	window?: WindowData;
-	onsave: (body: WindowBody) => void;
-	oncancel: () => void;
-	ondelete?: () => void;
+  window?: WindowData;
+  onsave: (body: WindowBody) => void;
+  oncancel: () => void;
+  ondelete?: () => void;
 }
 
 const { window: timeWindow, onsave, oncancel, ondelete }: Props = $props();
@@ -18,24 +18,24 @@ const wraps = $derived(endTime < startTime);
 const canSave = $derived(name.trim().length > 0 && !!startTime && !!endTime);
 
 function toMinutes(time: string): number {
-	const [h = 0, m = 0] = time.split(":").map(Number);
-	return h * 60 + m;
+  const [h = 0, m = 0] = time.split(":").map(Number);
+  return h * 60 + m;
 }
 
 // Two segments when the window wraps past midnight: [start, 24:00] and [00:00, end].
 const previewSegments = $derived.by(() => {
-	const startPct = (toMinutes(startTime) / 1440) * 100;
-	const endPct = (toMinutes(endTime) / 1440) * 100;
-	if (!wraps) return [{ left: startPct, width: endPct - startPct }];
-	return [
-		{ left: startPct, width: 100 - startPct },
-		{ left: 0, width: endPct },
-	];
+  const startPct = (toMinutes(startTime) / 1440) * 100;
+  const endPct = (toMinutes(endTime) / 1440) * 100;
+  if (!wraps) return [{ left: startPct, width: endPct - startPct }];
+  return [
+    { left: startPct, width: 100 - startPct },
+    { left: 0, width: endPct },
+  ];
 });
 
 function handleSave() {
-	if (!canSave) return;
-	onsave({ name, startTime, endTime });
+  if (!canSave) return;
+  onsave({ name, startTime, endTime });
 }
 </script>
 

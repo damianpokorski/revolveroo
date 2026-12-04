@@ -2,7 +2,11 @@ import { describe, expect, test } from "bun:test";
 import type { Display, DisplaysRepository } from "../db/DisplaysRepository";
 import type { Tab, TabsRepository } from "../db/TabsRepository";
 import type { TimeWindow, WindowsRepository } from "../db/WindowsRepository";
-import type { DisplayRuntime, RuntimeState, TabHealth } from "../runtime/RuntimeState";
+import type {
+  DisplayRuntime,
+  RuntimeState,
+  TabHealth,
+} from "../runtime/RuntimeState";
 import { OverviewService } from "./OverviewService";
 
 const now = new Date("2026-01-05T12:00:00"); // Monday, noon

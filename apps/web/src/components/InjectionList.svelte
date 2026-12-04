@@ -1,32 +1,32 @@
 <script lang="ts">
 import Icon from "$lib/icons/Icon.svelte";
 import {
-	INJECTION_KIND_OPTIONS,
-	INJECTION_PRESETS,
-	type InjectionKind,
-	type InjectionRow,
+  INJECTION_KIND_OPTIONS,
+  INJECTION_PRESETS,
+  type InjectionKind,
+  type InjectionRow,
 } from "$lib/injection";
 
 let { rows = $bindable([]) }: { rows?: InjectionRow[] } = $props();
 
 function placeholderFor(kind: InjectionKind): string {
-	return (
-		INJECTION_KIND_OPTIONS.find((option) => option.kind === kind)
-			?.placeholder ?? "key"
-	);
+  return (
+    INJECTION_KIND_OPTIONS.find((option) => option.kind === kind)
+      ?.placeholder ?? "key"
+  );
 }
 
 function addRow() {
-	rows = [...rows, { kind: "requestHeader", key: "", value: "" }];
+  rows = [...rows, { kind: "requestHeader", key: "", value: "" }];
 }
 
 function removeRow(index: number) {
-	rows = rows.filter((_, i) => i !== index);
+  rows = rows.filter((_, i) => i !== index);
 }
 
 // Copies each row so later edits never write back into the shared preset.
 function applyPreset(presetRows: readonly InjectionRow[]) {
-	rows = [...rows, ...presetRows.map((row) => ({ ...row }))];
+  rows = [...rows, ...presetRows.map((row) => ({ ...row }))];
 }
 </script>
 

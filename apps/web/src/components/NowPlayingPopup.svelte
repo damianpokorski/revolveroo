@@ -2,14 +2,14 @@
 import Icon from "$lib/icons/Icon.svelte";
 import type { PopupCorner } from "$lib/popupCorner";
 import {
-	getSendspinState,
-	sendNext,
-	sendPause,
-	sendPlay,
+  getSendspinState,
+  sendNext,
+  sendPause,
+  sendPlay,
 } from "$lib/sendspinPlayer.svelte";
 
 interface Props {
-	corner: PopupCorner;
+  corner: PopupCorner;
 }
 
 const { corner }: Props = $props();
@@ -21,10 +21,10 @@ let artFailed = $state(false);
 // working art isn't stuck showing the placeholder from a previous failure.
 let lastArtUrl: string | null = null;
 $effect(() => {
-	if (sendspin.artUrl !== lastArtUrl) {
-		lastArtUrl = sendspin.artUrl;
-		artFailed = false;
-	}
+  if (sendspin.artUrl !== lastArtUrl) {
+    lastArtUrl = sendspin.artUrl;
+    artFailed = false;
+  }
 });
 </script>
 

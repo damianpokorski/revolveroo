@@ -2,7 +2,7 @@
 import { getSendspinState, unlockAudio } from "$lib/sendspinPlayer.svelte";
 
 interface Props {
-	enabled: boolean;
+  enabled: boolean;
 }
 
 const { enabled }: Props = $props();

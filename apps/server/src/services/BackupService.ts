@@ -52,7 +52,9 @@ export class BackupService {
       config: includeSecrets ? config : { ...config, maApiToken: "" },
       tabs: Object.fromEntries(tabs.map(({ id, ...rest }) => [id, rest])),
       windows: Object.fromEntries(windows.map(({ id, ...rest }) => [id, rest])),
-      displays: Object.fromEntries(displays.map(({ id, ...rest }) => [id, rest])),
+      displays: Object.fromEntries(
+        displays.map(({ id, ...rest }) => [id, rest]),
+      ),
     });
   }
 

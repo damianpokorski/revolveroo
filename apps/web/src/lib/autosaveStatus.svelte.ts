@@ -8,21 +8,21 @@ let state = $state<SaveState>("idle");
 let savedAt = $state<number | null>(null);
 
 export function markSaving(): void {
-	state = "saving";
+  state = "saving";
 }
 
 export function markSaved(): void {
-	state = "saved";
-	savedAt = Date.now();
+  state = "saved";
+  savedAt = Date.now();
 }
 
 export function getAutosaveStatus() {
-	return {
-		get state() {
-			return state;
-		},
-		get savedAt() {
-			return savedAt;
-		},
-	};
+  return {
+    get state() {
+      return state;
+    },
+    get savedAt() {
+      return savedAt;
+    },
+  };
 }

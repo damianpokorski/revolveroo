@@ -16,7 +16,9 @@ async function markPage(page: Page) {
 
 async function pageWasReloaded(page: Page) {
   return page.evaluate(
-    () => (window as unknown as { __beforeReload?: boolean }).__beforeReload !== true,
+    () =>
+      (window as unknown as { __beforeReload?: boolean }).__beforeReload !==
+      true,
   );
 }
 
@@ -26,7 +28,9 @@ async function openKiosk(page: Page) {
 }
 
 test.describe("Kiosk — outage recovery reload", () => {
-  test("fully reloads once the server comes back after being unreachable", async ({ page }) => {
+  test("fully reloads once the server comes back after being unreachable", async ({
+    page,
+  }) => {
     await page.clock.install();
     await openKiosk(page);
     await markPage(page);
@@ -34,7 +38,9 @@ test.describe("Kiosk — outage recovery reload", () => {
     // Take the API away until the kiosk declares the server unreachable.
     await page.route(API_ROUTE, (route) => route.abort());
     await page.clock.runFor(65_000);
-    await expect(page.locator('[data-testid="system-banner"]')).toHaveText(/Server unreachable/);
+    await expect(page.locator('[data-testid="system-banner"]')).toHaveText(
+      /Server unreachable/,
+    );
     expect(await pageWasReloaded(page)).toBe(false);
 
     // Bring it back: the next outage probe should trigger a full reload.
@@ -42,7 +48,9 @@ test.describe("Kiosk — outage recovery reload", () => {
     const reloaded = page.waitForEvent("load");
     await page.clock.runFor(10_000);
     await reloaded;
-    await expect(page.locator('[data-testid="hud-cell"]').first()).toBeVisible();
+    await expect(
+      page.locator('[data-testid="hud-cell"]').first(),
+    ).toBeVisible();
     expect(await pageWasReloaded(page)).toBe(true);
     await expect(page.locator('[data-testid="system-banner"]')).toHaveCount(0);
   });
@@ -67,7 +75,9 @@ test.describe("Kiosk — periodic tab refresh", () => {
   }) => {
     // Arrange — an always-visible tab (no display/window restrictions).
     const tabs = await fetchTabsRaw(request);
-    const tab = tabs.find((t) => t.displays === null && t.windows === null && t.inLoop === true);
+    const tab = tabs.find(
+      (t) => t.displays === null && t.windows === null && t.inLoop === true,
+    );
     if (!tab) throw new Error("No unrestricted seeded tab found");
     tabId = tab.id as string;
     original = tab;
@@ -76,7 +86,9 @@ test.describe("Kiosk — periodic tab refresh", () => {
 
     await page.clock.install();
     await openKiosk(page);
-    const live = page.locator(`iframe[data-tab-id="${tabId}"][data-frame-role="live"]`);
+    const live = page.locator(
+      `iframe[data-tab-id="${tabId}"][data-frame-role="live"]`,
+    );
     await expect(live).toHaveCount(1);
     await live.evaluate((el) => {
       el.setAttribute("data-original-frame", "");
@@ -99,7 +111,10 @@ test.describe("Kiosk — daily full reload", () => {
     await putConfig(request, { dailyReloadTime: null });
   });
 
-  test("reloads the page at the configured local time", async ({ page, request }) => {
+  test("reloads the page at the configured local time", async ({
+    page,
+    request,
+  }) => {
     await putConfig(request, { dailyReloadTime: "04:00" });
     await page.clock.install({ time: new Date(2026, 9, 5, 3, 59, 45) });
     await openKiosk(page);
@@ -109,7 +124,9 @@ test.describe("Kiosk — daily full reload", () => {
     await page.clock.runFor(40_000);
     await reloaded;
 
-    await expect(page.locator('[data-testid="hud-cell"]').first()).toBeVisible();
+    await expect(
+      page.locator('[data-testid="hud-cell"]').first(),
+    ).toBeVisible();
     expect(await pageWasReloaded(page)).toBe(true);
   });
 

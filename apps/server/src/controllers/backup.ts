@@ -11,7 +11,10 @@ const ImportSummaryModel = t.Object({
   displays: t.Object({ imported: t.Number(), skipped: t.Number() }),
 });
 
-const service = new BackupService(new BackupRepository(), new ConfigRepository());
+const service = new BackupService(
+  new BackupRepository(),
+  new ConfigRepository(),
+);
 
 export const backupController = new Elysia({ prefix: "/backup" })
   .use(errorPlugin)
@@ -26,7 +29,8 @@ export const backupController = new Elysia({ prefix: "/backup" })
       const yaml = await service.export(query.includeSecrets === "true");
       const date = new Date().toISOString().slice(0, 10);
       set.headers["Content-Type"] = "application/yaml; charset=utf-8";
-      set.headers["Content-Disposition"] = `attachment; filename="revolveroo-backup-${date}.yaml"`;
+      set.headers["Content-Disposition"] =
+        `attachment; filename="revolveroo-backup-${date}.yaml"`;
       return yaml;
     },
     {
@@ -38,14 +42,19 @@ export const backupController = new Elysia({ prefix: "/backup" })
       },
     },
   )
-  .post("/import", async ({ body }) => service.import(body.fileContents, body.mode), {
-    body: t.Object({
-      fileContents: t.String(),
-      mode: t.Union([t.Literal("replace"), t.Literal("merge")]),
-    }),
-    response: { 200: "ImportSummary", 400: "BadRequestError" },
-    detail: {
-      summary: "Import tabs/windows/displays (and config, replace mode only) from a YAML backup",
-      tags: ["backup"],
+  .post(
+    "/import",
+    async ({ body }) => service.import(body.fileContents, body.mode),
+    {
+      body: t.Object({
+        fileContents: t.String(),
+        mode: t.Union([t.Literal("replace"), t.Literal("merge")]),
+      }),
+      response: { 200: "ImportSummary", 400: "BadRequestError" },
+      detail: {
+        summary:
+          "Import tabs/windows/displays (and config, replace mode only) from a YAML backup",
+        tags: ["backup"],
+      },
     },
-  });
+  );

@@ -1,7 +1,11 @@
 import type { DisplaysRepository } from "../db/DisplaysRepository";
 import type { Tab, TabsRepository } from "../db/TabsRepository";
 import type { WindowsRepository } from "../db/WindowsRepository";
-import { BadRequestError, NotFoundError, UnprocessableEntityError } from "../errors";
+import {
+  BadRequestError,
+  NotFoundError,
+  UnprocessableEntityError,
+} from "../errors";
 import { notifyDataChanged } from "../events";
 import { type Injection, injectionError } from "../injection";
 import { isProxyableUrl } from "../proxyUrl";
@@ -80,9 +84,12 @@ export class TabsService {
   async reorder(ids: string[]): Promise<Tab[]> {
     const current = await this.repo.findAll();
     const currentIds = new Set(current.map((tab) => tab.id));
-    const sameSet = ids.length === currentIds.size && ids.every((id) => currentIds.has(id));
+    const sameSet =
+      ids.length === currentIds.size && ids.every((id) => currentIds.has(id));
     if (!sameSet) {
-      throw new BadRequestError("ids must be exactly the set of existing tab ids");
+      throw new BadRequestError(
+        "ids must be exactly the set of existing tab ids",
+      );
     }
     const tabs = await this.repo.reorder(ids);
     notifyDataChanged();
@@ -105,7 +112,9 @@ export class TabsService {
     for (const [index, injection] of (data.inject ?? []).entries()) {
       const issue = injectionError(injection);
       if (issue) {
-        throw new UnprocessableEntityError(`inject[${index}].${issue.field} ${issue.message}`);
+        throw new UnprocessableEntityError(
+          `inject[${index}].${issue.field} ${issue.message}`,
+        );
       }
     }
   }
@@ -123,7 +132,9 @@ export class TabsService {
     for (const tabWindow of data.windows ?? []) {
       const window = await this.windowsRepo.findById(tabWindow.windowId);
       if (!window) {
-        throw new BadRequestError(`Unknown time window id "${tabWindow.windowId}"`);
+        throw new BadRequestError(
+          `Unknown time window id "${tabWindow.windowId}"`,
+        );
       }
     }
   }

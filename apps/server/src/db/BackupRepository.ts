@@ -1,4 +1,8 @@
-import { type EntitySnapshot, type ImportCounts, store } from "../store/YamlStore";
+import {
+  type EntitySnapshot,
+  type ImportCounts,
+  store,
+} from "../store/YamlStore";
 
 export class BackupRepository {
   getSnapshot(): EntitySnapshot {

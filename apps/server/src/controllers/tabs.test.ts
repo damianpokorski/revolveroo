@@ -6,7 +6,14 @@ const createMock = mock();
 const updateMock = mock();
 const deleteMock = mock();
 const reorderMock = mock();
-const allServiceMocks = [getAllMock, getByIdMock, createMock, updateMock, deleteMock, reorderMock];
+const allServiceMocks = [
+  getAllMock,
+  getByIdMock,
+  createMock,
+  updateMock,
+  deleteMock,
+  reorderMock,
+];
 
 const getTabHealthMapMock = mock();
 
@@ -61,7 +68,9 @@ describe("GET /tabs", () => {
     getAllMock.mockResolvedValue([sampleTab]);
 
     // Act
-    const response = await tabsController.handle(new Request("http://localhost/tabs"));
+    const response = await tabsController.handle(
+      new Request("http://localhost/tabs"),
+    );
     const body = await response.json();
 
     // Assert
@@ -84,7 +93,9 @@ describe("GET /tabs/health", () => {
     });
 
     // Act
-    const response = await tabsController.handle(new Request("http://localhost/tabs/health"));
+    const response = await tabsController.handle(
+      new Request("http://localhost/tabs/health"),
+    );
     const body = (await response.json()) as Record<string, { status: string }>;
 
     // Assert
@@ -99,7 +110,9 @@ describe("GET /tabs/:id", () => {
     getByIdMock.mockResolvedValue(sampleTab);
 
     // Act
-    const response = await tabsController.handle(new Request("http://localhost/tabs/1"));
+    const response = await tabsController.handle(
+      new Request("http://localhost/tabs/1"),
+    );
     const body = await response.json();
 
     // Assert
@@ -113,7 +126,9 @@ describe("GET /tabs/:id", () => {
     getByIdMock.mockRejectedValue(new NotFoundError("Tab not found"));
 
     // Act
-    const response = await tabsController.handle(new Request("http://localhost/tabs/missing"));
+    const response = await tabsController.handle(
+      new Request("http://localhost/tabs/missing"),
+    );
     const body = await response.json();
 
     // Assert
@@ -141,12 +156,16 @@ describe("POST /tabs", () => {
     // Assert
     expect(response.status).toBe(200);
     expect(body).toEqual(sampleTab);
-    expect(createMock).toHaveBeenCalledWith(expect.objectContaining(requestBody));
+    expect(createMock).toHaveBeenCalledWith(
+      expect.objectContaining(requestBody),
+    );
   });
 
   test("maps BadRequestError (unknown display/window id) to a 400", async () => {
     // Arrange
-    createMock.mockRejectedValue(new BadRequestError('Unknown display id "bogus"'));
+    createMock.mockRejectedValue(
+      new BadRequestError('Unknown display id "bogus"'),
+    );
 
     // Act
     const response = await tabsController.handle(
@@ -211,7 +230,9 @@ describe("POST /tabs", () => {
     // Assert
     expect(response.status).toBe(200);
     expect(body).toEqual({ ...sampleTab, icon: "nf-icon" });
-    expect(createMock).toHaveBeenCalledWith(expect.objectContaining({ icon: "nf-icon" }));
+    expect(createMock).toHaveBeenCalledWith(
+      expect.objectContaining({ icon: "nf-icon" }),
+    );
   });
 });
 

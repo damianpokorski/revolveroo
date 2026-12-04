@@ -47,7 +47,9 @@ describe("GET /music-assistant/status", () => {
 describe("GET /music-assistant/guest-url", () => {
   test("returns the guest URL from the service", async () => {
     // Arrange
-    getGuestUrlMock.mockResolvedValue("http://music-assistant.media.server/?join=ABC");
+    getGuestUrlMock.mockResolvedValue(
+      "http://music-assistant.media.server/?join=ABC",
+    );
 
     // Act
     const response = await musicAssistantController.handle(

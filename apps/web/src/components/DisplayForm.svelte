@@ -4,72 +4,72 @@ import type { DisplayBody, DisplayData } from "$lib/api";
 import Icon from "$lib/icons/Icon.svelte";
 
 interface Props {
-	display?: DisplayData;
-	onsave: (body: DisplayBody) => void;
-	oncancel: () => void;
-	ondelete?: () => void;
+  display?: DisplayData;
+  onsave: (body: DisplayBody) => void;
+  oncancel: () => void;
+  ondelete?: () => void;
 }
 
 const { display, onsave, oncancel, ondelete }: Props = $props();
 
 let name = $state(display?.name ?? "");
 let matchKind = $state<"queryParam" | "hostname">(
-	display?.match.kind ?? "queryParam",
+  display?.match.kind ?? "queryParam",
 );
 let queryKey = $state(
-	display?.match.kind === "queryParam" ? display.match.key : "room",
+  display?.match.kind === "queryParam" ? display.match.key : "room",
 );
 let queryValue = $state(
-	display?.match.kind === "queryParam" ? display.match.value : "",
+  display?.match.kind === "queryParam" ? display.match.value : "",
 );
 let hostnameValue = $state(
-	display?.match.kind === "hostname" ? display.match.value : "",
+  display?.match.kind === "hostname" ? display.match.value : "",
 );
 
 let copied = $state(false);
 
 const joinUrl = $derived(
-	matchKind === "queryParam" && queryKey && queryValue
-		? `${window.location.origin}/?${encodeURIComponent(queryKey)}=${encodeURIComponent(queryValue)}`
-		: null,
+  matchKind === "queryParam" && queryKey && queryValue
+    ? `${window.location.origin}/?${encodeURIComponent(queryKey)}=${encodeURIComponent(queryValue)}`
+    : null,
 );
 
 const qrSvg = $derived.by(() => {
-	if (!joinUrl) return null;
-	return new QRCode({
-		content: joinUrl,
-		padding: 2,
-		width: 160,
-		height: 160,
-		ecl: "M",
-	}).svg();
+  if (!joinUrl) return null;
+  return new QRCode({
+    content: joinUrl,
+    padding: 2,
+    width: 160,
+    height: 160,
+    ecl: "M",
+  }).svg();
 });
 
 const canSave = $derived(
-	name.trim().length > 0 &&
-		(matchKind === "queryParam"
-			? queryKey.trim().length > 0 && queryValue.trim().length > 0
-			: hostnameValue.trim().length > 0),
+  name.trim().length > 0 &&
+    (matchKind === "queryParam"
+      ? queryKey.trim().length > 0 && queryValue.trim().length > 0
+      : hostnameValue.trim().length > 0),
 );
 
 function copyJoinUrl() {
-	if (!joinUrl) return;
-	navigator.clipboard.writeText(joinUrl);
-	copied = true;
-	setTimeout(() => {
-		copied = false;
-	}, 1500);
+  if (!joinUrl) return;
+  navigator.clipboard.writeText(joinUrl);
+  copied = true;
+  setTimeout(() => {
+    copied = false;
+  }, 1500);
 }
 
 function handleSave() {
-	if (!canSave) return;
-	onsave({
-		name,
-		match:
-			matchKind === "queryParam"
-				? { kind: "queryParam", key: queryKey, value: queryValue }
-				: { kind: "hostname", value: hostnameValue },
-	});
+  if (!canSave) return;
+  onsave({
+    name,
+    match:
+      matchKind === "queryParam"
+        ? { kind: "queryParam", key: queryKey, value: queryValue }
+        : { kind: "hostname", value: hostnameValue },
+  });
 }
 </script>
 

@@ -58,9 +58,13 @@ describe("renderSeedPage", () => {
     const html = await response.text();
 
     // Assert
-    expect(response.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
+    expect(response.headers.get("Content-Type")).toBe(
+      "text/html; charset=utf-8",
+    );
     expect(response.headers.get("Cache-Control")).toBe("no-store");
-    expect(html).toContain('"storage":[["dockedSidebar","\\"always_hidden\\""]]');
+    expect(html).toContain(
+      '"storage":[["dockedSidebar","\\"always_hidden\\""]]',
+    );
     expect(html).toContain('"next":"/lovelace"');
     expect(html).toContain("location.replace(seed.next)");
   });
@@ -105,7 +109,10 @@ describe("renderSeedPage", () => {
     const response = renderSeedPage(rows, "/");
 
     // Assert
-    expect(response.headers.getSetCookie()).toEqual(["a=1; Path=/", "b=2; path=/app; HttpOnly"]);
+    expect(response.headers.getSetCookie()).toEqual([
+      "a=1; Path=/",
+      "b=2; path=/app; HttpOnly",
+    ]);
   });
 
   test("ignores header and query rows", async () => {

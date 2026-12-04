@@ -48,13 +48,18 @@ export class ProxyFramesService {
   // through its rewrite). Anywhere else — notably Revolveroo's own origin, where
   // /api/proxy/seed/... is also routable — it would plant the tab's cookies and
   // localStorage keys on the wrong origin.
-  async seedPage(tabId: string, next: string | undefined, host: string): Promise<Response> {
+  async seedPage(
+    tabId: string,
+    next: string | undefined,
+    host: string,
+  ): Promise<Response> {
     const { domain } = this.config;
     const tab = await this.tabsRepo.findById(tabId);
     if (!domain || !tab?.useProxy || !isProxyableUrl(tab.url)) {
       throw new NotFoundError("Tab not found");
     }
-    const expectedHost = `${this.keyring.labelFor(tab.id)}.${domain}`.toLowerCase();
+    const expectedHost =
+      `${this.keyring.labelFor(tab.id)}.${domain}`.toLowerCase();
     const hostname = host.replace(/:\d+$/, "").toLowerCase();
     if (hostname !== expectedHost) throw new NotFoundError("Tab not found");
     return renderSeedPage(tab.inject, next);
@@ -66,7 +71,8 @@ export class ProxyFramesService {
 function startPath(tab: Tab): string {
   const url = new URL(tab.url);
   for (const injection of tab.inject) {
-    if (injection.kind === "query") url.searchParams.set(injection.key, injection.value);
+    if (injection.kind === "query")
+      url.searchParams.set(injection.key, injection.value);
   }
   return `${url.pathname}${url.search}`;
 }

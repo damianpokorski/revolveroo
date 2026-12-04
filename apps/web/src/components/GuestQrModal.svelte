@@ -5,7 +5,7 @@ import { createApi } from "$lib/api";
 import Icon from "$lib/icons/Icon.svelte";
 
 interface Props {
-	onclose: () => void;
+  onclose: () => void;
 }
 
 const { onclose }: Props = $props();
@@ -18,36 +18,36 @@ let loading = $state(true);
 let copied = $state(false);
 
 const qrSvg = $derived.by(() => {
-	if (!url) return null;
-	return new QRCode({
-		content: url,
-		padding: 2,
-		width: 220,
-		height: 220,
-		ecl: "M",
-	}).svg();
+  if (!url) return null;
+  return new QRCode({
+    content: url,
+    padding: 2,
+    width: 220,
+    height: 220,
+    ecl: "M",
+  }).svg();
 });
 
 onMount(async () => {
-	const { data, error } = await api.api["music-assistant"]["guest-url"].get();
-	loading = false;
-	if (error) {
-		errorMessage =
-			error.status === 400
-				? "Music Assistant isn't configured for this yet."
-				: "Couldn't reach Music Assistant.";
-		return;
-	}
-	url = data.url;
+  const { data, error } = await api.api["music-assistant"]["guest-url"].get();
+  loading = false;
+  if (error) {
+    errorMessage =
+      error.status === 400
+        ? "Music Assistant isn't configured for this yet."
+        : "Couldn't reach Music Assistant.";
+    return;
+  }
+  url = data.url;
 });
 
 function copyUrl() {
-	if (!url) return;
-	navigator.clipboard.writeText(url);
-	copied = true;
-	setTimeout(() => {
-		copied = false;
-	}, 1500);
+  if (!url) return;
+  navigator.clipboard.writeText(url);
+  copied = true;
+  setTimeout(() => {
+    copied = false;
+  }, 1500);
 }
 </script>
 

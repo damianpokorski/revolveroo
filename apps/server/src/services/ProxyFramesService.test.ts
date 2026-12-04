@@ -40,7 +40,9 @@ beforeEach(() => {
 describe("getFrames", () => {
   test("maps each proxied tab to its opaque per-boot subdomain URL, preserving the tab's real path and query", async () => {
     // Arrange
-    findAllMock.mockResolvedValue([tab({ url: "http://grafana.internal:3000/d/1?kiosk" })]);
+    findAllMock.mockResolvedValue([
+      tab({ url: "http://grafana.internal:3000/d/1?kiosk" }),
+    ]);
     const service = new ProxyFramesService(fakeRepo, fakeKeyring, {
       domain: "revolveroo.example",
       port: 8080,
@@ -57,7 +59,10 @@ describe("getFrames", () => {
 
   test("leaves out tabs that aren't proxied", async () => {
     // Arrange
-    findAllMock.mockResolvedValue([tab({ id: "plain", useProxy: false }), tab()]);
+    findAllMock.mockResolvedValue([
+      tab({ id: "plain", useProxy: false }),
+      tab(),
+    ]);
     const service = new ProxyFramesService(fakeRepo, fakeKeyring, {
       domain: "revolveroo.example",
       port: 80,
@@ -164,7 +169,9 @@ describe("getFrames injections", () => {
     const frames = await service.getFrames();
 
     // Assert
-    expect(frames.grafana).toBe("http://label-of-grafana.revolveroo.example:8080/d/1");
+    expect(frames.grafana).toBe(
+      "http://label-of-grafana.revolveroo.example:8080/d/1",
+    );
   });
 });
 
@@ -197,10 +204,16 @@ describe("seedPage", () => {
     const service = new ProxyFramesService(fakeRepo, fakeKeyring, config);
 
     // Act
-    const hosts = ["revolveroo.example", "label-of-other.revolveroo.example:8080", ""];
+    const hosts = [
+      "revolveroo.example",
+      "label-of-other.revolveroo.example:8080",
+      "",
+    ];
     const errors = [];
     for (const host of hosts) {
-      errors.push(await service.seedPage("grafana", "/", host).catch((error) => error));
+      errors.push(
+        await service.seedPage("grafana", "/", host).catch((error) => error),
+      );
     }
 
     // Assert

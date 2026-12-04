@@ -311,7 +311,9 @@ describe("mutations", () => {
 
     // Assert
     expect(created.id).toBe("evening");
-    expect((created as unknown as { daysOfWeek?: unknown }).daysOfWeek).toBeUndefined();
+    expect(
+      (created as unknown as { daysOfWeek?: unknown }).daysOfWeek,
+    ).toBeUndefined();
     expect(updated?.endTime).toBe("23:00");
     expect(deleted?.id).toBe(created.id);
     expect(store.getWindow(created.id)).toBeUndefined();
@@ -425,12 +427,16 @@ describe("concurrency", () => {
     const data = { title: "Concurrent", ...sampleTabData };
 
     // Act
-    const results = await Promise.all(Array.from({ length: 10 }, () => store.createTab(data)));
+    const results = await Promise.all(
+      Array.from({ length: 10 }, () => store.createTab(data)),
+    );
 
     // Assert
     const ids = results.map((tab) => tab.id);
     expect(new Set(ids).size).toBe(10);
-    expect(store.listTabs().filter((tab) => tab.title === "Concurrent").length).toBe(10);
+    expect(
+      store.listTabs().filter((tab) => tab.title === "Concurrent").length,
+    ).toBe(10);
   });
 });
 

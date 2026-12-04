@@ -10,7 +10,10 @@ const serverDir = `${webDir}../server`;
 // Instead, wipe any leftover file first, then let the server's own boot sequence (which
 // creates the default data file if missing) do the seeding — the `url` readiness check
 // then only succeeds once that's genuinely done, no race possible.
-const serverCommand = [`rm -f ${E2E_DATA_FILE_PATH}`, "bun run --hot src/index.ts"].join(" && ");
+const serverCommand = [
+  `rm -f ${E2E_DATA_FILE_PATH}`,
+  "bun run --hot src/index.ts",
+].join(" && ");
 
 export default defineConfig({
   testDir: "./e2e",

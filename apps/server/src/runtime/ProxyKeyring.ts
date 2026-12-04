@@ -24,10 +24,18 @@ export class ProxyKeyring {
   // constructing/importing a ProxyKeyring never touches the filesystem.
   labelFor(tabId: string): string {
     if (!this.secret) {
-      this.secret = Buffer.from(loadOrCreateProxySecret(this.secretPath), "hex");
+      this.secret = Buffer.from(
+        loadOrCreateProxySecret(this.secretPath),
+        "hex",
+      );
     }
-    return createHmac("sha256", this.secret).update(tabId).digest("hex").slice(0, LABEL_LENGTH);
+    return createHmac("sha256", this.secret)
+      .update(tabId)
+      .digest("hex")
+      .slice(0, LABEL_LENGTH);
   }
 }
 
-export const proxyKeyring = new ProxyKeyring(join(dirname(env.DATA_FILE), ".proxy-secret"));
+export const proxyKeyring = new ProxyKeyring(
+  join(dirname(env.DATA_FILE), ".proxy-secret"),
+);

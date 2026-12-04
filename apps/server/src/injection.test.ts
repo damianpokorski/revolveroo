@@ -112,9 +112,14 @@ describe("injectionError", () => {
 describe("needsSeedPage", () => {
   test("is true only when a cookie or localStorage row is present", () => {
     // Arrange
-    const headerOnly = [{ kind: "requestHeader" as const, key: "X-A", value: "1" }];
+    const headerOnly = [
+      { kind: "requestHeader" as const, key: "X-A", value: "1" },
+    ];
     const queryOnly = [{ kind: "query" as const, key: "kiosk", value: "" }];
-    const withCookie = [...headerOnly, { kind: "cookie" as const, key: "a", value: "1" }];
+    const withCookie = [
+      ...headerOnly,
+      { kind: "cookie" as const, key: "a", value: "1" },
+    ];
 
     // Act
     const results = [

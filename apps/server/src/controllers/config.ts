@@ -19,10 +19,20 @@ const ConfigModel = t.Object({
     t.Literal("nord"),
     t.Literal("dracula"),
   ]),
-  tabTransition: t.Union([t.Literal("none"), t.Literal("crossfade"), t.Literal("slide")]),
-  kioskControls: t.Union([t.Literal("auto"), t.Literal("slim"), t.Literal("expanded")]),
+  tabTransition: t.Union([
+    t.Literal("none"),
+    t.Literal("crossfade"),
+    t.Literal("slide"),
+  ]),
+  kioskControls: t.Union([
+    t.Literal("auto"),
+    t.Literal("slim"),
+    t.Literal("expanded"),
+  ]),
   kioskControlsSize: t.Union([t.Literal("s"), t.Literal("m"), t.Literal("l")]),
-  dailyReloadTime: t.Nullable(t.String({ pattern: "^([01]\\d|2[0-3]):[0-5]\\d$" })),
+  dailyReloadTime: t.Nullable(
+    t.String({ pattern: "^([01]\\d|2[0-3]):[0-5]\\d$" }),
+  ),
   // "" is the "not configured" sentinel (see store/schema.ts's matching zod
   // pattern) — this has to allow it alongside an actual http(s) URL.
   sendspinUrl: t.String({ pattern: "^(https?://\\S+)?$" }),

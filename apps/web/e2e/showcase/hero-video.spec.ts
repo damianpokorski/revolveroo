@@ -28,15 +28,20 @@ async function dragRow(page: Page, fromIndex: number, toIndex: number) {
   const rows = page.getByTestId("tab-row");
   const sourceBox = await rows.nth(fromIndex).locator(".grip").boundingBox();
   const targetBox = await rows.nth(toIndex).boundingBox();
-  if (!sourceBox || !targetBox) throw new Error("tab rows not visible for drag");
+  if (!sourceBox || !targetBox)
+    throw new Error("tab rows not visible for drag");
   const startX = sourceBox.x + sourceBox.width / 2;
   const startY = sourceBox.y + sourceBox.height / 2;
   await page.mouse.move(startX, startY);
   await page.mouse.down();
   await page.mouse.move(startX, startY - 15, { steps: 5 });
-  await page.mouse.move(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2, {
-    steps: 15,
-  });
+  await page.mouse.move(
+    targetBox.x + targetBox.width / 2,
+    targetBox.y + targetBox.height / 2,
+    {
+      steps: 15,
+    },
+  );
   await page.waitForTimeout(350);
   await page.mouse.up();
 }

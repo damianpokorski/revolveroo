@@ -1,4 +1,5 @@
 ---
+
 name: prep-commit
 description: Draft a Conventional-Commit-compliant message for the currently staged changes and review them against this repo's CLAUDE.md conventions that no tool checks mechanically, before the user runs `git commit`. Use when the user asks for a commit message, asks "is this ready to commit", or wants staged changes double-checked.
 ---
@@ -41,7 +42,7 @@ Conventional Commits / Angular style per `commitlint.config.js` (stock `@commitl
 
 Pick `type` deliberately — it drives semantic-release's version bump (`feat` → minor, `fix`/`perf` → patch, a `BREAKING CHANGE:` footer → major). If the diff's actual impact doesn't match the type that'd naturally fit (e.g. a pure refactor drafted as `feat`), flag that mismatch to the user rather than silently picking one.
 
-Only add a body when the *why* isn't obvious from the subject + diff alone.
+Only add a body when the _why_ isn't obvious from the subject + diff alone.
 
 ### 5. Report back
 

@@ -6,9 +6,19 @@ import { env } from "@revolver/env/server";
 import { Document, isMap, isScalar, parseDocument, type YAMLMap } from "yaml";
 import type { ZodType } from "zod";
 import { notifyDataChanged } from "../events";
-import { DEFAULT_CONFIG, DEFAULT_DISPLAYS, DEFAULT_TABS, DEFAULT_WINDOWS } from "./defaultData";
+import {
+  DEFAULT_CONFIG,
+  DEFAULT_DISPLAYS,
+  DEFAULT_TABS,
+  DEFAULT_WINDOWS,
+} from "./defaultData";
 import { migrateRawData } from "./migrate";
-import { ConfigSchema, DisplayEntrySchema, TabEntrySchema, TimeWindowEntrySchema } from "./schema";
+import {
+  ConfigSchema,
+  DisplayEntrySchema,
+  TabEntrySchema,
+  TimeWindowEntrySchema,
+} from "./schema";
 import { slugify, uniqueSlug } from "./slug";
 import type { Config, Display, Tab, TimeWindow } from "./types";
 
@@ -102,9 +112,15 @@ export class YamlStore {
         this.displays = new Map(DEFAULT_DISPLAYS.map((d) => [d.id, d]));
         this.doc = new Document({
           config: DEFAULT_CONFIG,
-          displays: Object.fromEntries(DEFAULT_DISPLAYS.map((d) => [d.id, stripId(d)])),
-          windows: Object.fromEntries(DEFAULT_WINDOWS.map((w) => [w.id, stripId(w)])),
-          tabs: Object.fromEntries(DEFAULT_TABS.map((tab) => [tab.id, stripId(tab)])),
+          displays: Object.fromEntries(
+            DEFAULT_DISPLAYS.map((d) => [d.id, stripId(d)]),
+          ),
+          windows: Object.fromEntries(
+            DEFAULT_WINDOWS.map((w) => [w.id, stripId(w)]),
+          ),
+          tabs: Object.fromEntries(
+            DEFAULT_TABS.map((tab) => [tab.id, stripId(tab)]),
+          ),
         });
         await this.persist();
         console.log(`Created default data file at ${this.filePath}`);
@@ -115,7 +131,9 @@ export class YamlStore {
       const text = await readFile(this.filePath, "utf8");
       const parsedDoc = parseDocument(text, { strict: false });
       if (parsedDoc.errors.length > 0) {
-        throw new Error(`Failed to parse ${this.filePath}: ${parsedDoc.errors[0]?.message}`);
+        throw new Error(
+          `Failed to parse ${this.filePath}: ${parsedDoc.errors[0]?.message}`,
+        );
       }
       this.doc = parsedDoc;
       this.config = { ...DEFAULT_CONFIG };
@@ -202,7 +220,10 @@ export class YamlStore {
     });
   }
 
-  async updateTab(id: string, patch: Partial<Omit<Tab, "id">>): Promise<Tab | undefined> {
+  async updateTab(
+    id: string,
+    patch: Partial<Omit<Tab, "id">>,
+  ): Promise<Tab | undefined> {
     return this.mutex.run(async () => {
       const existing = this.tabs.get(id);
       if (!existing) return undefined;
@@ -230,7 +251,9 @@ export class YamlStore {
   async reorderTabs(orderedIds: string[]): Promise<Tab[]> {
     return this.mutex.run(async () => {
       const tabsNode = this.getOrCreateSection("tabs");
-      const pairsByKey = new Map(tabsNode.items.map((pair) => [keyOf(pair), pair]));
+      const pairsByKey = new Map(
+        tabsNode.items.map((pair) => [keyOf(pair), pair]),
+      );
       tabsNode.items = orderedIds.map((id) => {
         const pair = pairsByKey.get(id);
         if (!pair) throw new Error(`reorderTabs: unknown tab id "${id}"`);
@@ -342,7 +365,8 @@ export class YamlStore {
       this.displays = new Map();
       for (const tab of data.tabs) this.putWithId("tabs", this.tabs, tab);
       for (const w of data.windows) this.putWithId("windows", this.windows, w);
-      for (const d of data.displays) this.putWithId("displays", this.displays, d);
+      for (const d of data.displays)
+        this.putWithId("displays", this.displays, d);
       await this.persist();
     });
   }
@@ -367,7 +391,11 @@ export class YamlStore {
     node.items = [];
   }
 
-  private putWithId<T extends { id: string }>(key: Section, map: Map<string, T>, entity: T): void {
+  private putWithId<T extends { id: string }>(
+    key: Section,
+    map: Map<string, T>,
+    entity: T,
+  ): void {
     const node = this.getOrCreateSection(key);
     node.set(entity.id, this.doc.createNode(stripId(entity)));
     map.set(entity.id, entity);
@@ -427,7 +455,9 @@ export class YamlStore {
 
       const parsedDoc = parseDocument(text, { strict: false });
       if (parsedDoc.errors.length > 0) {
-        const message = String(parsedDoc.errors[0]?.message ?? "Unknown parse error");
+        const message = String(
+          parsedDoc.errors[0]?.message ?? "Unknown parse error",
+        );
         console.error(
           `Failed to parse ${this.filePath} after an external edit, keeping previous state:`,
           parsedDoc.errors[0],
@@ -461,12 +491,15 @@ export class YamlStore {
     if (!changed) return false;
     this.doc = new Document(data);
     this.applyRawData(data);
-    console.log(`Migrated ${this.filePath} to the Display/TimeWindow data model`);
+    console.log(
+      `Migrated ${this.filePath} to the Display/TimeWindow data model`,
+    );
     return true;
   }
 
   private applyRawData(raw: unknown): void {
-    const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+    const obj =
+      raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
     this.tabs = this.parseEntries(obj.tabs, TabEntrySchema, this.tabs, "tab");
     this.windows = this.parseEntries(
       obj.windows,
@@ -474,7 +507,12 @@ export class YamlStore {
       this.windows,
       "time window",
     );
-    this.displays = this.parseEntries(obj.displays, DisplayEntrySchema, this.displays, "display");
+    this.displays = this.parseEntries(
+      obj.displays,
+      DisplayEntrySchema,
+      this.displays,
+      "display",
+    );
     this.config = this.parseConfig(obj.config);
   }
 
@@ -498,7 +536,10 @@ export class YamlStore {
         next.set(id, { id, ...parsed.data } as T);
         continue;
       }
-      console.error(`Invalid ${label} "${id}" in ${this.filePath}:`, parsed.error.issues);
+      console.error(
+        `Invalid ${label} "${id}" in ${this.filePath}:`,
+        parsed.error.issues,
+      );
       const fallback = previous.get(id);
       if (fallback) next.set(id, fallback);
     }
@@ -506,7 +547,8 @@ export class YamlStore {
   }
 
   private parseConfig(raw: unknown): Config {
-    const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+    const obj =
+      raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
     const next = { ...this.config };
     for (const key of Object.keys(ConfigSchema.shape) as (keyof Config)[]) {
       const fieldSchema = ConfigSchema.shape[key];
@@ -515,7 +557,10 @@ export class YamlStore {
         // biome-ignore lint/suspicious/noExplicitAny: assigning a per-field validated value back onto its own key
         (next as any)[key] = result.data;
       } else {
-        console.error(`Invalid config.${key} in ${this.filePath}:`, result.error.issues);
+        console.error(
+          `Invalid config.${key} in ${this.filePath}:`,
+          result.error.issues,
+        );
       }
     }
     return next;

@@ -12,22 +12,22 @@ let queue: ToastItem[] = [];
 let dismissTimer: ReturnType<typeof setTimeout> | undefined;
 
 function advance(): void {
-	clearTimeout(dismissTimer);
-	active = queue.shift() ?? null;
-	if (active) {
-		dismissTimer = setTimeout(advance, TOAST_DURATION_MS);
-	}
+  clearTimeout(dismissTimer);
+  active = queue.shift() ?? null;
+  if (active) {
+    dismissTimer = setTimeout(advance, TOAST_DURATION_MS);
+  }
 }
 
 export function pushToast(message: string): void {
-	queue.push({ id: nextId++, message });
-	if (!active) advance();
+  queue.push({ id: nextId++, message });
+  if (!active) advance();
 }
 
 export function getActiveToast() {
-	return {
-		get current() {
-			return active;
-		},
-	};
+  return {
+    get current() {
+      return active;
+    },
+  };
 }

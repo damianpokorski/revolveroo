@@ -1,11 +1,11 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import {
-	createApi,
-	type DisplayData,
-	type OverviewData,
-	resolveServerUrl,
-	type TabData,
+  createApi,
+  type DisplayData,
+  type OverviewData,
+  resolveServerUrl,
+  type TabData,
 } from "$lib/api";
 import Icon from "$lib/icons/Icon.svelte";
 import { applyTheme } from "$lib/theme";
@@ -22,71 +22,71 @@ let loaded = $state(false);
 // from Overview would just land on whichever (or no) display matches this
 // machine's hostname instead.
 function kioskHref(displayId: string): string | null {
-	const match = displaysById.get(displayId)?.match;
-	if (match?.kind !== "queryParam") return null;
-	return `/?${encodeURIComponent(match.key)}=${encodeURIComponent(match.value)}`;
+  const match = displaysById.get(displayId)?.match;
+  if (match?.kind !== "queryParam") return null;
+  return `/?${encodeURIComponent(match.key)}=${encodeURIComponent(match.value)}`;
 }
 
 const GRID_LABELS: Record<string, string> = {
-	"on-screen": "on screen",
-	"in-loop": "in the loop",
-	"would-play": "would play",
-	"hud-only": "HUD only",
-	"on-screen-blank": "on screen · blank",
-	never: "—",
+  "on-screen": "on screen",
+  "in-loop": "in the loop",
+  "would-play": "would play",
+  "hud-only": "HUD only",
+  "on-screen-blank": "on screen · blank",
+  never: "—",
 };
 
 function cellLabel(cell: string): string {
-	return GRID_LABELS[cell] ?? cell; // "later" cells are pre-formatted, e.g. "Fri 09:00"
+  return GRID_LABELS[cell] ?? cell; // "later" cells are pre-formatted, e.g. "Fri 09:00"
 }
 function cellClass(cell: string): string {
-	if (cell === "on-screen" || cell === "in-loop") return "cell-ok";
-	if (cell === "on-screen-blank") return "cell-fail";
-	if (cell === "would-play" || !(cell in GRID_LABELS)) return "cell-warn";
-	return "cell-muted";
+  if (cell === "on-screen" || cell === "in-loop") return "cell-ok";
+  if (cell === "on-screen-blank") return "cell-fail";
+  if (cell === "would-play" || !(cell in GRID_LABELS)) return "cell-warn";
+  return "cell-muted";
 }
 
 function tabTitle(id: string): string {
-	return tabs.find((t) => t.id === id)?.title ?? id;
+  return tabs.find((t) => t.id === id)?.title ?? id;
 }
 
 async function refresh() {
-	const [overviewRes, tabsRes, displaysRes] = await Promise.all([
-		api.api.overview.get(),
-		api.api.tabs.get(),
-		api.api.displays.get(),
-	]);
-	if (!overviewRes.error) overview = overviewRes.data;
-	if (!tabsRes.error) tabs = tabsRes.data;
-	if (!displaysRes.error) {
-		displaysById = new Map(displaysRes.data.map((d) => [d.id, d]));
-	}
-	loaded = true;
+  const [overviewRes, tabsRes, displaysRes] = await Promise.all([
+    api.api.overview.get(),
+    api.api.tabs.get(),
+    api.api.displays.get(),
+  ]);
+  if (!overviewRes.error) overview = overviewRes.data;
+  if (!tabsRes.error) tabs = tabsRes.data;
+  if (!displaysRes.error) {
+    displaysById = new Map(displaysRes.data.map((d) => [d.id, d]));
+  }
+  loaded = true;
 }
 
 async function loadTheme() {
-	const { data, error } = await api.api.config.get();
-	if (error) {
-		console.error("Failed to load config", error);
-		return;
-	}
-	applyTheme(data.theme);
+  const { data, error } = await api.api.config.get();
+  if (error) {
+    console.error("Failed to load config", error);
+    return;
+  }
+  applyTheme(data.theme);
 }
 
 onMount(() => {
-	refresh();
-	loadTheme();
+  refresh();
+  loadTheme();
 
-	const source = new EventSource(`${resolveServerUrl()}/api/events`);
-	source.addEventListener("heartbeat", () => refresh());
+  const source = new EventSource(`${resolveServerUrl()}/api/events`);
+  source.addEventListener("heartbeat", () => refresh());
 
-	// 5s polling fallback so Overview stays live even if the SSE stream drops.
-	const poll = setInterval(refresh, 5000);
+  // 5s polling fallback so Overview stays live even if the SSE stream drops.
+  const poll = setInterval(refresh, 5000);
 
-	return () => {
-		source.close();
-		clearInterval(poll);
-	};
+  return () => {
+    source.close();
+    clearInterval(poll);
+  };
 });
 </script>
 
