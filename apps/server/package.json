@@ -13,20 +13,20 @@
     "test:coverage": "bun test ./src --coverage --isolate"
   },
   "dependencies": {
-    "@elysia/openapi": "^1.4.15",
-    "@elysiajs/cors": "^1.4.1",
-    "@elysiajs/static": "^1.4.10",
+    "@elysia/openapi": "^1.4.17",
+    "@elysiajs/cors": "^1.4.3",
+    "@elysiajs/static": "^1.4.12",
     "@revolver/env": "workspace:*",
-    "@sinclair/typebox": "^0.34.49",
+    "@sinclair/typebox": "^0.34.52",
     "dotenv": "catalog:",
-    "elysia": "^1.4.28",
+    "elysia": "^1.4.32",
     "yaml": "^2.8.1",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@revolver/config": "workspace:*",
     "@types/bun": "catalog:",
-    "tsdown": "^0.21.9",
+    "tsdown": "^0.23.7",
     "typescript": "catalog:"
   }
 }
