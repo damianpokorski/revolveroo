@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { devices, expect, type Page, test } from "@playwright/test";
-import { postNotification, putConfig } from "../api";
+import { postNotification, putConfig, putMaApiToken } from "../api";
+import { FAKE_NOW_PLAYING, stubSendspin } from "./sendspin-stub";
 
 // Regenerates the screenshots used by the docs site. Run with `bun run docs:screenshots`
 // and review the diff by hand before committing — these are documentation assets, not
@@ -21,6 +22,19 @@ const outPublic = (name: string) => `${PUBLIC_DIR}${name}.png`;
 // `defaultBrowserType` can't be set inside a describe group (it forces a new worker), and we
 // only need the phone-sized viewport/touch/UA here anyway.
 const { defaultBrowserType: _browser, ...pixel7 } = devices["Pixel 7"];
+
+// The guest-QR modal renders whatever Music Assistant's Party plugin returns, so it
+// needs a real HTTP reply — e2e/fixture-server.ts stands in for one. The now-playing
+// popup needs a connected Sendspin player instead, which is stubbed (see
+// ./sendspin-stub.ts for why the transport can't just be faked over a socket).
+const FAKE_MA_API_BASE_URL = "http://localhost:4310/music-assistant";
+
+// What Settings shows in its screenshot: a plausible LAN address rather than the
+// fixture server's, since that shot only has to *look* configured. `ws://` is the
+// scheme the guide tells people to paste (and the placeholder suggests), so this
+// doubles as a check that the config route accepts it.
+const DEMO_SENDSPIN_URL = "ws://192.168.1.50:8927/sendspin";
+const DEMO_MA_API_BASE_URL = "http://192.168.1.50:8095";
 
 async function settle(page: Page) {
   await page.evaluate(() => document.fonts.ready);
@@ -68,11 +82,9 @@ test.describe("Docs screenshots", () => {
   test("kiosk", async ({ page }) => {
     await page.goto("/");
     await kioskReady(page);
-    // Written to both dirs: the root README.md links apps/docs/src/assets/screenshots/kiosk.png
-    // directly (a raw GitHub image link, outside Astro entirely), the kiosk-and-hud guide
-    // needs the public/ copy (raw <img> pair). The homepage hero uses a looping video instead
-    // (see hero-video.spec.ts) and no longer needs a src/assets copy of its own.
-    await page.screenshot({ path: out("kiosk"), animations: "disabled" });
+    // public/ only: the kiosk-and-hud guide needs it there for its raw <img> pair, and the
+    // root README.md links the same copy directly as a raw GitHub image. The homepage hero
+    // uses a looping video instead (see hero-video.spec.ts).
     await page.screenshot({ path: outPublic("kiosk"), animations: "disabled" });
   });
 
@@ -219,6 +231,78 @@ test.describe("Docs screenshots", () => {
     await page.screenshot({
       path: outPublic("notification"),
       animations: "disabled",
+    });
+  });
+
+  // Music Assistant stays configured for the duration of these tests only: left set,
+  // the now-playing popup and the extra HUD row would turn up uninvited in every
+  // other kiosk screenshot above. Each test opts into sendspinUrl separately —
+  // `initSendspin` no-ops while it is empty, so the popup only appears where wanted.
+  test.describe("music assistant", () => {
+    test.beforeEach(async ({ request }) => {
+      await putConfig(request, { maApiBaseUrl: FAKE_MA_API_BASE_URL });
+      await putMaApiToken(request, "showcase-token");
+    });
+
+    test.afterEach(async ({ request }) => {
+      await putConfig(request, {
+        sendspinUrl: "",
+        maApiBaseUrl: "",
+        nowPlayingPopupCorner: "top-left",
+      });
+      await putMaApiToken(request, "");
+    });
+
+    test("now playing popup", async ({ page, request }) => {
+      // Bottom-left keeps the popup clear of the fixture dashboard's heading and
+      // clock — the default top-left corner lands right on the title.
+      await putConfig(request, {
+        sendspinUrl: DEMO_SENDSPIN_URL,
+        nowPlayingPopupCorner: "bottom-left",
+      });
+      await stubSendspin(page);
+      await page.goto("/");
+      await kioskReady(page);
+      await expect(page.getByTestId("now-playing-popup")).toContainText(
+        FAKE_NOW_PLAYING.title,
+      );
+      await settle(page);
+      await page.screenshot({
+        path: outPublic("now-playing"),
+        animations: "disabled",
+      });
+    });
+
+    test("guest qr modal", async ({ page }) => {
+      // sendspinUrl stays empty here, so no now-playing popup sits behind the modal.
+      await page.goto("/");
+      await kioskReady(page);
+      await page.getByTestId("hud-menu-toggle").click();
+      await page.getByTestId("hud-guest-qr").click();
+      await expect(page.getByTestId("guest-qr-code")).toBeVisible();
+      await settle(page);
+      await page.screenshot({
+        path: outPublic("guest-qr"),
+        animations: "disabled",
+      });
+    });
+
+    test("settings section", async ({ page, request }) => {
+      await putConfig(request, {
+        sendspinUrl: DEMO_SENDSPIN_URL,
+        maApiBaseUrl: DEMO_MA_API_BASE_URL,
+        // Pinned, not inherited from the popup test above, so the shot always
+        // shows the shipped default selected.
+        nowPlayingPopupCorner: "top-left",
+      });
+      await page.goto("/settings");
+      const section = page.getByTestId("music-assistant-section");
+      await expect(section).toBeVisible();
+      await settle(page);
+      await section.screenshot({
+        path: outPublic("music-assistant-settings"),
+        animations: "disabled",
+      });
     });
   });
 
@@ -388,6 +472,78 @@ test.describe("Docs screenshots (day)", () => {
     await page.screenshot({
       path: outPublic("notification-day"),
       animations: "disabled",
+    });
+  });
+
+  // Music Assistant stays configured for the duration of these tests only: left set,
+  // the now-playing popup and the extra HUD row would turn up uninvited in every
+  // other kiosk screenshot above. Each test opts into sendspinUrl separately —
+  // `initSendspin` no-ops while it is empty, so the popup only appears where wanted.
+  test.describe("music assistant", () => {
+    test.beforeEach(async ({ request }) => {
+      await putConfig(request, { maApiBaseUrl: FAKE_MA_API_BASE_URL });
+      await putMaApiToken(request, "showcase-token");
+    });
+
+    test.afterEach(async ({ request }) => {
+      await putConfig(request, {
+        sendspinUrl: "",
+        maApiBaseUrl: "",
+        nowPlayingPopupCorner: "top-left",
+      });
+      await putMaApiToken(request, "");
+    });
+
+    test("now playing popup", async ({ page, request }) => {
+      // Bottom-left keeps the popup clear of the fixture dashboard's heading and
+      // clock — the default top-left corner lands right on the title.
+      await putConfig(request, {
+        sendspinUrl: DEMO_SENDSPIN_URL,
+        nowPlayingPopupCorner: "bottom-left",
+      });
+      await stubSendspin(page);
+      await page.goto("/");
+      await kioskReady(page);
+      await expect(page.getByTestId("now-playing-popup")).toContainText(
+        FAKE_NOW_PLAYING.title,
+      );
+      await settle(page);
+      await page.screenshot({
+        path: outPublic("now-playing-day"),
+        animations: "disabled",
+      });
+    });
+
+    test("guest qr modal", async ({ page }) => {
+      // sendspinUrl stays empty here, so no now-playing popup sits behind the modal.
+      await page.goto("/");
+      await kioskReady(page);
+      await page.getByTestId("hud-menu-toggle").click();
+      await page.getByTestId("hud-guest-qr").click();
+      await expect(page.getByTestId("guest-qr-code")).toBeVisible();
+      await settle(page);
+      await page.screenshot({
+        path: outPublic("guest-qr-day"),
+        animations: "disabled",
+      });
+    });
+
+    test("settings section", async ({ page, request }) => {
+      await putConfig(request, {
+        sendspinUrl: DEMO_SENDSPIN_URL,
+        maApiBaseUrl: DEMO_MA_API_BASE_URL,
+        // Pinned, not inherited from the popup test above, so the shot always
+        // shows the shipped default selected.
+        nowPlayingPopupCorner: "top-left",
+      });
+      await page.goto("/settings");
+      const section = page.getByTestId("music-assistant-section");
+      await expect(section).toBeVisible();
+      await settle(page);
+      await section.screenshot({
+        path: outPublic("music-assistant-settings-day"),
+        animations: "disabled",
+      });
     });
   });
 

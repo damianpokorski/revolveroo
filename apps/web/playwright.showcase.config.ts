@@ -14,6 +14,13 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1280, height: 800 },
+        launchOptions: {
+          // Matches how the Music Assistant guide tells people to launch a real
+          // kiosk browser. Without it the audio context starts suspended, and the
+          // "tap to enable audio" banner lands across the now-playing screenshot —
+          // which is the state a correctly-set-up kiosk never actually shows.
+          args: ["--autoplay-policy=no-user-gesture-required"],
+        },
       },
     },
   ],

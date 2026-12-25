@@ -55,7 +55,7 @@ That runs `apps/web/e2e/showcase/screenshots.spec.ts` against a disposable data 
 Embed them with a path relative to the symlinked location, and always write alt text:
 
 ```md
-![The kiosk showing a dashboard.](../../../assets/screenshots/kiosk.png)
+![The theme picker showing a grid of swatches.](../../../assets/screenshots/theme-picker.png)
 ```
 
 Editor previews of this folder will not show images, since that path only resolves through the symlink.
@@ -77,11 +77,20 @@ Most screenshots use the app's dark `mocha` theme and have a `-day` counterpart 
 />
 ```
 
-A raw `<img>` bypasses Astro's asset-optimization pipeline entirely, so unlike every other screenshot these pairs are **not** in `src/assets/screenshots/` — they're written straight to `apps/docs/public/screenshots/` (served verbatim, path prefixed with the site's base) by `screenshots.spec.ts`. `kiosk.png` is the one exception, written to both places — not for the hero (see below, it's a video now) but because the root `README.md` links `apps/docs/src/assets/screenshots/kiosk.png` directly as a raw GitHub image, outside Astro entirely.
+A raw `<img>` bypasses Astro's asset-optimization pipeline entirely, so unlike every other screenshot these pairs are **not** in `src/assets/screenshots/` — they're written straight to `apps/docs/public/screenshots/` (served verbatim, path prefixed with the site's base) by `screenshots.spec.ts`. The root `README.md` links that same `public/` copy for the handful of screenshots it embeds, since a raw GitHub image link has to point at a committed file path and never goes through Astro either.
 
 Starlight's `hero.image` frontmatter natively supports `dark`/`light` keys instead of `file` for a page that wants an image pair — the homepage hero doesn't use this anymore, now that it's a video (see below), but it's the pattern to reach for if a future hero image needs one.
 
 Not every screenshot needs a `-day` pair — skip it for one that is intentionally theme-specific regardless of docs mode, such as `kiosk-light.png` (a Latte demo in the themes guide) or `theme-picker.png` (a grid of every theme's swatch).
+
+### Screens that need something on the other end
+
+Two of the Music Assistant screenshots only exist because the spec supplies a stand-in for the server:
+
+- **`guest-qr.png`** — `e2e/fixture-server.ts` answers the Party plugin's `party/url` command, so the modal renders a real QR for a real reply.
+- **`now-playing.png`** — Sendspin mandates an encrypted (Noise) transport, so a plain fake server can't connect at all. `e2e/showcase/sendspin-stub.ts` replaces the `@sendspin/sendspin-js` module in the browser instead; the kiosk's own player store, the popup and the artwork fetch stay real. The file explains the trade-off.
+
+Both are confined to the showcase spec — nothing in `e2e/` uses them.
 
 ## Hero video
 

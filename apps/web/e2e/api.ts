@@ -35,6 +35,10 @@ export interface Config {
   kioskControls: string;
   kioskControlsSize: string;
   dailyReloadTime: string | null;
+  sendspinUrl: string;
+  nowPlayingPopupCorner: string;
+  audioUnlockPromptEnabled: boolean;
+  maApiBaseUrl: string;
 }
 
 // PUT /config replaces the whole config object (no partial-update support), so a
@@ -195,4 +199,17 @@ export async function postNotification(
     );
   }
   return res.json();
+}
+
+// maApiToken never round-trips through GET/PUT /config (it has its own write-only
+// route), so configuring Music Assistant takes this second call alongside putConfig.
+export async function putMaApiToken(request: APIRequestContext, token: string) {
+  const res = await request.put(`${API_BASE}/music-assistant/token`, {
+    data: { token },
+  });
+  if (!res.ok()) {
+    throw new Error(
+      `PUT /music-assistant/token failed: ${res.status()} ${await res.text()}`,
+    );
+  }
 }

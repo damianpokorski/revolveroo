@@ -13,6 +13,9 @@
 //    to be framed by anyone but the allowed app origin.
 //  - /echo: reflects the request headers it received and its localStorage, for
 //    the injection tests in proxy.spec.ts.
+//  - /music-assistant/api and /album-art.svg: a stand-in Music Assistant Party
+//    plugin, only used by screenshots.spec.ts to photograph the guest-QR modal
+//    and the now-playing popup.
 import { join } from "node:path";
 
 const PORT = 4310;
@@ -27,6 +30,21 @@ Bun.serve({
   port: PORT,
   async fetch(req) {
     const path = new URL(req.url).pathname;
+    if (path === "/album-art.svg") {
+      return new Response(Bun.file(join(FIXTURES_DIR, "album-art.svg")), {
+        headers: { "Content-Type": "image/svg+xml" },
+      });
+    }
+    // Music Assistant's Party plugin command endpoint, as MusicAssistantService
+    // calls it: POST {maApiBaseUrl}/api with {command: "party/url"}, replying
+    // with a bare JSON string.
+    if (path === "/music-assistant/api" && req.method === "POST") {
+      const body = (await req.json()) as { command?: string };
+      if (body.command !== "party/url") {
+        return new Response("Unknown command", { status: 400 });
+      }
+      return Response.json("http://192.168.1.50:8095/party?code=7F3A-9KQ2");
+    }
     if (path === "/friendly.html" || path === "/") {
       return new Response(Bun.file(join(FIXTURES_DIR, "friendly.html")), {
         headers: { "Content-Type": "text/html" },

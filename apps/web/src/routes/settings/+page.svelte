@@ -719,7 +719,7 @@ async function performImport() {
 			</section>
 
 			<!-- Music Assistant -->
-			<section>
+			<section data-testid="music-assistant-section">
 				<h2 class="rv-section-label">Music Assistant</h2>
 				<div class="rv-card playback-fields">
 					<label>
