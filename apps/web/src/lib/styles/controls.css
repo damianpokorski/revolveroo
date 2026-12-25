@@ -97,12 +97,6 @@
   font-size: 13.5px;
   width: 100%;
 }
-.rv-input:focus,
-.rv-select:focus {
-  outline: 2px solid var(--rv-accent-edge);
-  outline-offset: -1px;
-}
-
 .rv-select {
   appearance: none;
   background-image:
@@ -116,6 +110,12 @@
     5px 5px;
   background-repeat: no-repeat;
   padding-right: 2em;
+}
+
+.rv-input:focus,
+.rv-select:focus {
+  outline: 2px solid var(--rv-accent-edge);
+  outline-offset: -1px;
 }
 
 .rv-field-error {

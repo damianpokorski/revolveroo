@@ -1,28 +1,9 @@
 import { defineConfig } from "vite-plus";
 
-export default defineConfig({
-  // --no-fmt: formatting is handled entirely by Biome now (bun run staged /
-  // scripts/biome-staged.sh, invoked earlier in .vite-hooks/pre-commit) — this
-  // step's job is just oxlint's --fix, so staged files don't get reformatted
-  // a second time by oxfmt (a separate, no-longer-used formatter) right after.
-  staged: {
-    "*": "vp check --fix --no-fmt",
-  },
-  lint: {
-    ignorePatterns: [
-      "node_modules/**",
-      "**/node_modules/**",
-      "apps/web/.svelte-kit/**",
-      "apps/web/build/**",
-      "apps/web/.output/**",
-      "apps/server/dist/**",
-      "apps/docs/dist/**",
-      "apps/docs/.astro/**",
-      "local.yaml",
-    ],
-    options: {
-      typeAware: false,
-      typeCheck: false,
-    },
-  },
-});
+// `vp` is kept purely as the task runner (`vp run -r <script>`) and the git-hook
+// dispatcher (`vp config`, see .vite-hooks/). Its bundled linter/formatter —
+// oxlint and oxfmt — are no longer invoked anywhere: Biome owns both jobs now
+// (see CLAUDE.md's "Linting & formatting"). They still ship inside the vite-plus
+// package, so they cannot be uninstalled, only left uncalled; this config is the
+// place that would wire them back in, so it deliberately stays empty.
+export default defineConfig({});

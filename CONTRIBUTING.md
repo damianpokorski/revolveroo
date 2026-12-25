@@ -58,9 +58,9 @@ revolver/
 | `bun run fonts:setup`            | One-time: fetch the self-hosted Nerd Font used by the tab icon picker             |
 | `bun run hooks:setup`            | One-time: point `core.hooksPath` at the committed `.vite-hooks/` scripts          |
 | `bun run check`                  | Run Biome lint + format checks, applying fixes                                    |
-| `bun run lint`                   | Run `oxlint` (used by CI) — not Biome; see CLAUDE.md's "Linting & formatting"     |
+| `bun run lint`                   | `biome ci .` — read-only lint + format check, used by CI                          |
 | `bun run format`                 | Run Biome's formatter only, applying fixes                                        |
-| `bun run staged`                 | Run Biome against staged files only, applying fixes                               |
+| `bun run staged`                 | Run Biome against staged files only, applying fixes and re-staging them           |
 | `bun run check-types`            | TypeScript type-check across all packages                                         |
 | `bun run check-versions`         | Cross-check the pinned Bun version across `mise.toml`/`package.json`/`Dockerfile` |
 | `bun run test`                   | Run server unit tests                                                             |

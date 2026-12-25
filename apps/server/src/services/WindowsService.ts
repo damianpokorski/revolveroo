@@ -34,8 +34,9 @@ export class WindowsService {
   async update(id: string, data: WindowBody) {
     await this.getById(id);
     const window = await this.repo.update(id, data);
+    if (!window) throw new NotFoundError("Time window not found");
     notifyDataChanged();
-    return window!;
+    return window;
   }
 
   // Cascades the deletion onto every tab referencing this window, stripping

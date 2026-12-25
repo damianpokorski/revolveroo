@@ -55,9 +55,23 @@ User-facing docs are an Astro + Starlight site in `apps/docs`, deployed to GitHu
 
 ## Linting & formatting
 
-**Biome is the only formatter** (`biome.json`, 2-space everywhere via `formatter.indentStyle`/`indentWidth`) — `bun run check` (`biome check --write .`, rules + format + assist) and `bun run format` (`biome format --write .`) both call Biome directly. This wasn't always true: a separate tool, `oxfmt` (run via `vp fmt`, bundled transitively through the `vite-plus` task runner), used to be what `bun run format` actually called, and it disagreed with `biome.json`'s formatter settings — not just stylistically, but the pre-commit hook used to run _both_ `biome check --write --staged` and then, via `vp staged`'s `vp check --fix` step, `oxfmt` again right after, reformatting every staged file twice on every commit. That had gone unapplied-but-configured since the repo's first commit, drifting the codebase into an actual ~50/50 tabs/space split file-by-file with no pattern by workspace or file type. Fixed by normalizing the whole repo to Biome's output and dropping `oxfmt` from every script that called it (`vp staged`'s `vp check --fix` now passes `--no-fmt`) — see TODO.md for the full story.
+**Biome is the only linter and the only formatter.** `biome.json` is the single source of truth (2-space everywhere via `formatter.indentStyle`/`indentWidth`), and every entry point calls Biome directly:
 
-**Linting is not fully consolidated onto Biome yet** — `bun run lint` (used by CI) and the pre-commit hook's remaining `vp check --fix --no-fmt` step both actually run **`oxlint`** (also via `vite-plus`/`vp`), not Biome, with no `.oxlintrc.json` in the repo — just oxlint's defaults. `biome.json`'s own `"linter"` section (the `recommended` preset, the style rules, the Svelte/Vue rule carve-outs below) only ever runs via `bun run check` or the pre-commit hook's `bun run staged` step — never via CI's `bun run lint`. This is a known inconsistency, not yet resolved; see TODO.md.
+| Script                        | What it does                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| `bun run lint`                | `biome ci .` — read-only, **used by CI**; fails on lint, format or assist diagnostics |
+| `bun run check`               | `biome check --write .` — rules + format + assist, writes fixes                       |
+| `bun run format`              | `biome format --write .` — formatting only                                            |
+| `bun run staged` (pre-commit) | `scripts/biome-staged.sh` — the same over staged files                                |
+
+Because `bun run lint` is `biome ci .`, **CI now enforces formatting as well as lint rules**. A file that was reformatted but never re-staged will fail the build, which is exactly what `scripts/biome-staged.sh` re-stages to prevent — read its header before changing it.
+
+**This replaced two other tools that arrived with `vite-plus` and were never deliberately chosen.** `vite-plus` ships `oxlint` and `oxfmt` as hard dependencies (they are in its `bin`, not in our `package.json`), so the repo had them from its first commit without ever opting in:
+
+- `oxfmt` was what `bun run format` really called until `188a758`. It disagreed with `biome.json`, and the pre-commit hook ran both formatters back to back, reformatting every staged file twice per commit — which had quietly split the codebase into a ~50/50 tabs-vs-space mix. Dropped.
+- `oxlint` was what `bun run lint` really called until it was dropped in favour of `biome ci .`. It ran on stock defaults (there was never an `.oxlintrc.json`), and because its defaults classify everything as a _warning_, the CI lint step exited 0 no matter what — a `debugger` statement and a duplicate object key both passed it. Meanwhile `biome.json`'s `linter` section never ran in CI at all.
+
+Neither can be uninstalled, since `vite-plus` depends on them; they are simply never invoked. **`vp` is kept only as the task runner (`vp run -r <script>`) and the git-hook dispatcher (`vp config`).** `vite.config.ts` is deliberately an empty `defineConfig({})` — it is the file that would wire oxlint/oxfmt back in, so if you find yourself adding a `lint`, `fmt` or `staged` block there, that is the regression this section exists to prevent.
 
 Svelte/Vue files intentionally disable a few Biome lint rules (`useConst`, `useImportType`, unused-vars) since the Svelte compiler handles them differently — don't "fix" this by re-enabling them. A pre-commit hook already runs `bun run staged` over staged files (wired via `bun run hooks:setup`, which points `core.hooksPath` at the committed `.vite-hooks/` scripts); run that once after cloning if hooks aren't active.
 

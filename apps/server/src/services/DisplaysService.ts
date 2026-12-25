@@ -34,8 +34,9 @@ export class DisplaysService {
   async update(id: string, data: DisplayBody) {
     await this.getById(id);
     const display = await this.repo.update(id, data);
+    if (!display) throw new NotFoundError("Display not found");
     notifyDataChanged();
-    return display!;
+    return display;
   }
 
   // Cascades the deletion onto every tab that targets this display, so a tab
