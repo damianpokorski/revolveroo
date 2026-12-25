@@ -6,7 +6,7 @@ Revolveroo is built for a **house full of screens**, not just one: a single orde
 
 |                                                               |                                                                   |
 | ------------------------------------------------------------- | ----------------------------------------------------------------- |
-| ![Kiosk rotation](apps/docs/src/assets/screenshots/kiosk.png) | ![Settings, Tabs](apps/docs/public/screenshots/settings-tabs.png) |
+| ![Kiosk rotation](apps/docs/public/screenshots/kiosk.png) | ![Settings, Tabs](apps/docs/public/screenshots/settings-tabs.png) |
 
 ---
 
@@ -32,9 +32,33 @@ Revolveroo is built for a **house full of screens**, not just one: a single orde
 
 ---
 
-## Home Assistant integration
+## A closer look
 
-Trigger a toast or force a specific tab onto screen straight from a Home Assistant automation — `rest_command:` is enough, there's nothing to install:
+### Rotation, with a HUD when you want one
+
+Tabs cycle on a configurable interval with a progress hairline along the bottom edge. Tap to pause; tap the HUD to jump straight to a tab. A display with a lot of tabs in its loop gets a compact slimline strip instead of the full glyph grid — or force either mode.
+
+|                                                                            |                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![The expanded HUD, a grid of tab icons.](apps/docs/public/screenshots/hud-expanded.png) | ![The slimline HUD, a compact strip.](apps/docs/public/screenshots/hud-slimline.png) |
+
+### One tab registry, every screen in the house
+
+A **Display** is a physical screen, matched by query param (`?room=office`) or hostname. Each tab then declares which displays it plays on — and, if you want, the time windows and weekdays it's allowed to appear in.
+
+|                                                                            |                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![The display form, with a query parameter match rule and a join QR code.](apps/docs/public/screenshots/display-form.png) | ![A tab restricted to specific time windows.](apps/docs/public/screenshots/tab-conditions.png) |
+
+### Know what every screen is doing
+
+`/overview` is a read-only dashboard of the fleet: which displays are online, what is on each one right now, and a tabs × displays grid of where everything lands.
+
+![The overview page with display cards and a tabs by displays grid.](apps/docs/public/screenshots/overview.png)
+
+### Interrupt the rotation from Home Assistant
+
+Push a toast, or force a specific tab onto any (or all) displays, straight from an automation — `rest_command:` is enough, there is nothing to install:
 
 ```bash
 curl -X POST http://revolveroo.local/api/notifications \
@@ -45,6 +69,18 @@ curl -X POST http://revolveroo.local/api/notifications \
 ![Two stacked notifications over the kiosk, one with a title.](apps/docs/public/screenshots/notification.png)
 
 See the [Home Assistant integration guide](https://damianpokorski.github.io/revolveroo/guides/home-assistant/) for forcing a tab on screen, targeting specific displays, and a full automation example.
+
+### Turn a kiosk into a speaker
+
+Point a kiosk at a [Music Assistant](https://www.music-assistant.io/) server's Sendspin endpoint and it registers as a synced player. Audio keeps going no matter which tab is on screen, with a now-playing popup in whichever corner you pick — plus a "Show guest QR" HUD action for the Party plugin's guest-join link.
+
+![The now-playing popup over the kiosk, showing album art, title, artist and playback controls.](apps/docs/public/screenshots/now-playing.png)
+
+### Embed the services that refuse to be embedded
+
+Some dashboards send `X-Frame-Options`/CSP headers that stop them loading in an iframe. A per-tab toggle routes those through Revolveroo's own bundled Caddy proxy, which strips the refusing headers — and can inject request/response headers, cookies, query params and `localStorage` values on the way through.
+
+![The tab form with "Route through proxy" ticked.](apps/docs/public/screenshots/tab-proxy.png)
 
 ---
 
