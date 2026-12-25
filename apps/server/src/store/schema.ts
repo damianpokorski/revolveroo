@@ -34,9 +34,19 @@ export const DisplayEntrySchema = z.object({
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 // `""` is the "not configured" sentinel for both sendspinUrl and maApiBaseUrl
-// (see MusicAssistantService/ConfigService), so the pattern has to allow it
-// alongside an actual http(s) URL rather than requiring one unconditionally.
+// (see MusicAssistantService/ConfigService), so both patterns have to allow it
+// alongside an actual URL rather than requiring one unconditionally.
+//
+// maApiBaseUrl is fetched server-side (MusicAssistantService.getGuestUrl), so it
+// is http(s) only.
 const OPTIONAL_HTTP_URL_PATTERN = /^(https?:\/\/\S+)?$/;
+
+// sendspinUrl is handed to the browser's `new WebSocket(...)` (sendspinPlayer.svelte.ts),
+// which is what Music Assistant documents as a `ws://host:8927/sendspin` address — and what
+// Settings' own placeholder and the Music Assistant guide both tell people to paste. The
+// WebSocket constructor also accepts http(s) and normalizes it to ws(s), so all four schemes
+// are allowed here; rejecting ws:// made the documented value unsavable.
+const OPTIONAL_WS_URL_PATTERN = /^((wss?|https?):\/\/\S+)?$/;
 
 export const TimeWindowEntrySchema = z.object({
   name: z.string().min(1),
@@ -89,7 +99,7 @@ export const ConfigSchema = z.object({
   kioskControls: z.enum(KIOSK_CONTROLS).default("auto"),
   kioskControlsSize: z.enum(KIOSK_CONTROLS_SIZES).default("s"),
   dailyReloadTime: z.string().regex(TIME_PATTERN).nullable().default(null),
-  sendspinUrl: z.string().regex(OPTIONAL_HTTP_URL_PATTERN).default(""),
+  sendspinUrl: z.string().regex(OPTIONAL_WS_URL_PATTERN).default(""),
   nowPlayingPopupCorner: z.enum(POPUP_CORNERS).default("top-left"),
   audioUnlockPromptEnabled: z.boolean().default(true),
   maApiBaseUrl: z.string().regex(OPTIONAL_HTTP_URL_PATTERN).default(""),

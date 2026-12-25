@@ -232,4 +232,50 @@ describe("PUT /config", () => {
     expect(response.status).toBe(422);
     expect(updateMock).not.toHaveBeenCalled();
   });
+
+  test("accepts a ws:// sendspinUrl — the value Settings' placeholder and the Music Assistant guide both document", async () => {
+    // Arrange
+    const { maApiToken: _token, ...requestBody } = {
+      ...sampleConfig,
+      sendspinUrl: "ws://192.168.1.50:8927/sendspin",
+    };
+    updateMock.mockResolvedValue({
+      ...sampleConfig,
+      sendspinUrl: "ws://192.168.1.50:8927/sendspin",
+    });
+
+    // Act
+    const response = await configController.handle(
+      new Request("http://localhost/config", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
+      }),
+    );
+
+    // Assert
+    expect(response.status).toBe(200);
+    expect(updateMock).toHaveBeenCalledWith(requestBody);
+  });
+
+  test("rejects a ws:// maApiBaseUrl, which the server fetches over HTTP itself", async () => {
+    // Arrange
+    const { maApiToken: _token, ...requestBody } = {
+      ...sampleConfig,
+      maApiBaseUrl: "ws://ma.local:8095",
+    };
+
+    // Act
+    const response = await configController.handle(
+      new Request("http://localhost/config", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
+      }),
+    );
+
+    // Assert
+    expect(response.status).toBe(422);
+    expect(updateMock).not.toHaveBeenCalled();
+  });
 });

@@ -34,8 +34,10 @@ const ConfigModel = t.Object({
     t.String({ pattern: "^([01]\\d|2[0-3]):[0-5]\\d$" }),
   ),
   // "" is the "not configured" sentinel (see store/schema.ts's matching zod
-  // pattern) — this has to allow it alongside an actual http(s) URL.
-  sendspinUrl: t.String({ pattern: "^(https?://\\S+)?$" }),
+  // pattern) — this has to allow it alongside an actual URL. ws(s) is the scheme
+  // Settings' placeholder and the Music Assistant guide document for a Sendspin
+  // endpoint; http(s) is accepted too because `new WebSocket()` normalizes it.
+  sendspinUrl: t.String({ pattern: "^((wss?|https?)://\\S+)?$" }),
   nowPlayingPopupCorner: t.Union([
     t.Literal("top-left"),
     t.Literal("top-right"),
@@ -45,6 +47,7 @@ const ConfigModel = t.Object({
   audioUnlockPromptEnabled: t.Boolean(),
   // maApiToken is deliberately NOT declared here — it must never round-trip
   // through GET/PUT /config. See MusicAssistantService/controllers/musicAssistant.ts.
+  // Fetched server-side (MusicAssistantService), so http(s) only — unlike sendspinUrl.
   maApiBaseUrl: t.String({ pattern: "^(https?://\\S+)?$" }),
 });
 
