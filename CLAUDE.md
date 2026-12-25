@@ -25,7 +25,7 @@ Bun workspaces monorepo: a SvelteKit static SPA (`apps/web`) talks to a Bun-nati
 
 **Error handling** — centralized in `apps/server/src/errors.ts`: an abstract `HttpError` base carries an HTTP status; concrete subclasses (`BadRequestError`, `NotFoundError`, `UnprocessableEntityError`, etc.) are thrown directly from services. A shared `errorPlugin` registers TypeBox response models per error type and a global `.onError()` maps any `HttpError` to `{ status, message }` JSON. New error types should extend `HttpError` and get registered in the plugin.
 
-**Validation** — Elysia's built-in TypeBox (`t` from `"elysia"`) for all request/response schemas, not zod. Zod is reserved for OpenAPI JSON-schema generation glue (`router.ts`) and env-var validation (`packages/env`) — don't introduce zod for route validation.
+**Validation** — Elysia's built-in TypeBox (`t` from `"elysia"`) for every request/response schema, not zod. TypeBox _is_ JSON Schema, so `@elysia/openapi` emits it into the committed spec with no conversion step — that is the reason routes use it. Zod owns data-at-rest instead: the YAML data file (`store/schema.ts`), env vars (`packages/env`), and uploaded backup files (`services/BackupService.ts`), where per-field `.default()` and per-entity `safeParse` are what make hand-edits and new fields forward-compatible. Don't introduce zod for route validation. (`router.ts`'s `mapJsonSchema: { zod: z.toJSONSchema }` is an adapter for zod schemas appearing in routes — no route uses one, and removing it regenerates a byte-identical spec.)
 
 **Web separation of concerns (`apps/web`)**:
 
@@ -121,7 +121,7 @@ Playwright's built-in `toHaveScreenshot()` rather than a separate service (Chrom
 1. Checkout, read the Bun version out of `mise.toml` via `scripts/mise-tool-version.sh` (the single source of truth), set up that Bun version, then run `bun run check-versions` (`scripts/check-tool-versions.sh`) to fail fast if `package.json`'s `packageManager` or the Dockerfile's `oven/bun:` pin have drifted from `mise.toml`.
 2. Cache the Bun install cache and Playwright browser binaries (keyed on `bun.lock` / `apps/web/package.json`).
 3. `bun install --frozen-lockfile`, then `bun run fonts:setup` (self-hosted Nerd Font needed before both build and e2e).
-4. `bun run check-types`, `bun run lint`, `bun run test` (root `"test": "vp run -r test"` — currently exercises `apps/server`'s `bun:test` suite; will pick up more workspaces automatically as they add their own `test` script), `bun run build`.
+4. `bun run check-types`, `bun run lint` (`biome ci .` — lint _and_ formatting, repo-wide), `bun run test` (root `"test": "vp run -r test"` — currently exercises `apps/server`'s `bun:test` suite; will pick up more workspaces automatically as they add their own `test` script), then the OpenAPI drift check (regenerate the spec and fail on any diff — a backstop for the pre-commit hook, which only protects people who ran `bun run hooks:setup`), then `bun run build`.
 5. Install Playwright's Chromium (`--with-deps`, since GitHub-hosted runners have sudo) and run `bun run test:e2e`; upload the Playwright report as an artifact on failure. This also runs the visual-regression specs (see the section above) — Playwright picks up all specs by default, so no separate step is needed.
 6. Build the Docker image and smoke-test it: run the container, poll `/api/health` until healthy (or fail after ~30s), then tear the container down.
 
@@ -145,7 +145,11 @@ A couple of notes:
 Commits must follow [Conventional Commits](https://www.conventionalcommits.org/) (Angular-derived: `feat:`, `fix:`, `chore:`, `docs:`, etc., optionally scoped like `feat(tabs): ...`) — this is what drives automated versioning, so it's enforced, not just a style preference.
 
 - **Enforcement is local, via `vp`'s built-in git hook dispatcher** (`.vite-hooks/`) — not husky or lefthook. This repo already has a hook manager through the `vp` task runner (`vp config`), so adding a second one would be redundant. Run `bun run hooks:setup` once per clone to install it.
-  - `.vite-hooks/pre-commit` runs `bun run staged` (Biome) and the conditional visual-regression gate described above.
+  - `.vite-hooks/pre-commit` runs three steps, in this order:
+    1. `bun run docs:openapi`, unconditionally — regenerates the committed OpenAPI spec and `git add`s it if it changed. It goes first precisely so step 2 formats and re-stages it in the same pass.
+    2. `bun run staged` (Biome lint + format + assist over staged files, re-staging its own fixes).
+    3. The conditional visual-regression gate described above, only when `apps/web/` or `packages/` is staged.
+  - Steps 1 and 2 fix-and-stage; step 3 blocks. That split is deliberate: machine-deterministic output gets staged for you, anything needing human eyes stops the commit.
   - `.vite-hooks/commit-msg` runs `bunx commitlint --edit "$1"` against `commitlint.config.js` (`@commitlint/config-conventional`, no repo-specific scope enum).
   - Both scripts are project-owned and committed; the generated dispatcher internals under `.vite-hooks/_` are gitignored and regenerated by `vp config`.
 - **Versioning is fully automated by [semantic-release](https://semantic-release.gitbook.io/)** (`.releaserc.json`), triggered by `.github/workflows/release.yml` once `.github/workflows/ci.yml` passes on `main`. It computes the next version from commits since the last release, tags the commit, and publishes a GitHub Release with generated notes — then a second job builds the Dockerfile and pushes `ghcr.io/damianpokorski/revolveroo:<version>` + `:latest`.

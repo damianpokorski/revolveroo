@@ -90,6 +90,20 @@ jobs:
       - name: Unit tests
         run: bun run test
 
+      # Backstop for .vite-hooks/pre-commit, which regenerates and stages this file on
+      # every commit. The hook only protects people who ran `bun run hooks:setup`, and
+      # this spec had already drifted three whole route groups behind the code once
+      # before anything was watching it (see TODO.md). The generator imports the router
+      # in-process — no server, no data file — so this costs well under a second.
+      - name: Check the OpenAPI spec is current
+        run: |
+          bun run docs:openapi
+          if ! git diff --quiet -- apps/docs/public/openapi.json; then
+            echo "::error file=apps/docs/public/openapi.json::OpenAPI spec is out of date. Run 'bun run docs:openapi' and commit the result."
+            git diff -- apps/docs/public/openapi.json
+            exit 1
+          fi
+
       - name: Build
         run: bun run build
 

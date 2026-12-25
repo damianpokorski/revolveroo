@@ -24,13 +24,41 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["status", "proxyEnabled"],
+                  "required": ["status", "proxyEnabled", "dataStore"],
                   "properties": {
                     "status": {
                       "type": "string"
                     },
                     "proxyEnabled": {
                       "type": "boolean"
+                    },
+                    "dataStore": {
+                      "type": "object",
+                      "required": ["lastExternalEditError"],
+                      "properties": {
+                        "loadedAt": {
+                          "type": "string"
+                        },
+                        "lastExternalEditError": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "required": ["message", "at"],
+                              "properties": {
+                                "message": {
+                                  "type": "string"
+                                },
+                                "at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 }
@@ -1175,6 +1203,229 @@
         },
         "operationId": "postApiNotifications"
       }
+    },
+    "/api/music-assistant/status": {
+      "get": {
+        "summary": "Whether Music Assistant's base URL and API token are both set",
+        "tags": ["music-assistant"],
+        "responses": {
+          "200": {
+            "description": "Response for status 200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["configured"],
+                  "properties": {
+                    "configured": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiMusic-assistantStatus"
+      }
+    },
+    "/api/music-assistant/guest-url": {
+      "get": {
+        "summary": "Get Music Assistant's Party-plugin guest join URL",
+        "tags": ["music-assistant"],
+        "responses": {
+          "200": {
+            "description": "Response for status 200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestUrl"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was malformed or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream/external dependency failed or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayError"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiMusic-assistantGuest-url"
+      }
+    },
+    "/api/music-assistant/token": {
+      "put": {
+        "summary": "Set the Music Assistant API bearer token (write-only, never echoed back)",
+        "tags": ["music-assistant"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["token"],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["token"],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["token"],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response for status 200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["ok"],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "putApiMusic-assistantToken"
+      }
+    },
+    "/api/backup/export": {
+      "get": {
+        "summary": "Export tabs/windows/displays/config as YAML (secrets redacted unless includeSecrets=true)",
+        "tags": ["backup"],
+        "parameters": [
+          {
+            "name": "includeSecrets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "getApiBackupExport"
+      }
+    },
+    "/api/backup/import": {
+      "post": {
+        "summary": "Import tabs/windows/displays (and config, replace mode only) from a YAML backup",
+        "tags": ["backup"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fileContents", "mode"],
+                "properties": {
+                  "fileContents": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["replace", "merge"]
+                  }
+                }
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["fileContents", "mode"],
+                "properties": {
+                  "fileContents": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["replace", "merge"]
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["fileContents", "mode"],
+                "properties": {
+                  "fileContents": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["replace", "merge"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response for status 200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was malformed or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApiBackupImport"
+      }
     }
   },
   "components": {
@@ -1223,6 +1474,17 @@
         },
         "$id": "#/components/schemas/InternalServerError"
       },
+      "BadGatewayError": {
+        "description": "An upstream/external dependency failed or timed out",
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "$id": "#/components/schemas/BadGatewayError"
+      },
       "Config": {
         "type": "object",
         "required": [
@@ -1232,7 +1494,11 @@
           "tabTransition",
           "kioskControls",
           "kioskControlsSize",
-          "dailyReloadTime"
+          "dailyReloadTime",
+          "sendspinUrl",
+          "nowPlayingPopupCorner",
+          "audioUnlockPromptEnabled",
+          "maApiBaseUrl"
         ],
         "properties": {
           "playbackInterval": {
@@ -1281,6 +1547,21 @@
                 "type": "null"
               }
             ]
+          },
+          "sendspinUrl": {
+            "pattern": "^((wss?|https?)://\\S+)?$",
+            "type": "string"
+          },
+          "nowPlayingPopupCorner": {
+            "type": "string",
+            "enum": ["top-left", "top-right", "bottom-left", "bottom-right"]
+          },
+          "audioUnlockPromptEnabled": {
+            "type": "boolean"
+          },
+          "maApiBaseUrl": {
+            "pattern": "^(https?://\\S+)?$",
+            "type": "string"
           }
         },
         "$id": "#/components/schemas/Config"
@@ -2174,7 +2455,18 @@
             "enum": ["duration", "lock"]
           },
           "durationMs": {
-            "type": "number"
+            "minimum": 1,
+            "anyOf": [
+              {
+                "format": "integer",
+                "default": 0,
+                "type": "string"
+              },
+              {
+                "minimum": 1,
+                "type": "integer"
+              }
+            ]
           }
         },
         "$id": "#/components/schemas/ShowTabBody"
@@ -2243,6 +2535,63 @@
           }
         },
         "$id": "#/components/schemas/NotifyBody"
+      },
+      "GuestUrl": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "$id": "#/components/schemas/GuestUrl"
+      },
+      "ImportSummary": {
+        "type": "object",
+        "required": ["mode", "tabs", "windows", "displays"],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": ["replace", "merge"]
+          },
+          "tabs": {
+            "type": "object",
+            "required": ["imported", "skipped"],
+            "properties": {
+              "imported": {
+                "type": "number"
+              },
+              "skipped": {
+                "type": "number"
+              }
+            }
+          },
+          "windows": {
+            "type": "object",
+            "required": ["imported", "skipped"],
+            "properties": {
+              "imported": {
+                "type": "number"
+              },
+              "skipped": {
+                "type": "number"
+              }
+            }
+          },
+          "displays": {
+            "type": "object",
+            "required": ["imported", "skipped"],
+            "properties": {
+              "imported": {
+                "type": "number"
+              },
+              "skipped": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "$id": "#/components/schemas/ImportSummary"
       }
     }
   }

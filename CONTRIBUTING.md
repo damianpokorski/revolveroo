@@ -142,17 +142,17 @@ Adding a new kind of visibility rule would follow the `displays`/`windows` patte
 
 ## Tech stack
 
-| Package                                                                                           | Role                                                                                                  |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [Bun](https://bun.sh)                                                                             | Runtime and package manager                                                                           |
-| [SvelteKit](https://kit.svelte.dev)                                                               | Frontend framework — file-based routing, reactive UI                                                  |
-| [Elysia](https://elysiajs.com)                                                                    | Type-safe HTTP framework for the API server                                                           |
-| [yaml](https://eemeli.org/yaml/)                                                                  | Comment-preserving YAML parsing/serialization for the data file                                       |
-| [Biome](https://biomejs.dev)                                                                      | Linting and formatting (replaces ESLint + Prettier)                                                   |
-| [Vite+](https://viteplus.dev)                                                                     | Monorepo task runner built on Vite/Rolldown                                                           |
-| [svelte-dnd-action](https://github.com/isaacs/svelte-dnd-action)                                  | Drag-and-drop reordering in the settings UI                                                           |
-| [Catppuccin](https://catppuccin.com)                                                              | CSS design token palette (`--ctp-*` variables), with four selectable flavors                          |
-| [Zod](https://zod.dev)                                                                            | OpenAPI JSON-schema generation and env-var validation (route validation itself uses Elysia's TypeBox) |
-| [Astro](https://astro.build) / [Starlight](https://starlight.astro.build)                         | Docs site, deployed to GitHub Pages                                                                   |
-| [Playwright](https://playwright.dev)                                                              | End-to-end browser testing, including visual regression                                               |
-| [commitlint](https://commitlint.js.org) / [semantic-release](https://semantic-release.gitbook.io) | Conventional Commit enforcement and automated versioning/release                                      |
+| Package                                                                                           | Role                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [Bun](https://bun.sh)                                                                             | Runtime and package manager                                                                                                             |
+| [SvelteKit](https://kit.svelte.dev)                                                               | Frontend framework — file-based routing, reactive UI                                                                                    |
+| [Elysia](https://elysiajs.com)                                                                    | Type-safe HTTP framework for the API server                                                                                             |
+| [yaml](https://eemeli.org/yaml/)                                                                  | Comment-preserving YAML parsing/serialization for the data file                                                                         |
+| [Biome](https://biomejs.dev)                                                                      | Linting and formatting (replaces ESLint + Prettier)                                                                                     |
+| [Vite+](https://viteplus.dev)                                                                     | Monorepo task runner built on Vite/Rolldown                                                                                             |
+| [svelte-dnd-action](https://github.com/isaacs/svelte-dnd-action)                                  | Drag-and-drop reordering in the settings UI                                                                                             |
+| [Catppuccin](https://catppuccin.com)                                                              | CSS design token palette (`--ctp-*` variables), with four selectable flavors                                                            |
+| [Zod](https://zod.dev)                                                                            | Data-at-rest validation: the YAML data file, env vars, and uploaded backups (routes use Elysia's TypeBox, which feeds OpenAPI directly) |
+| [Astro](https://astro.build) / [Starlight](https://starlight.astro.build)                         | Docs site, deployed to GitHub Pages                                                                                                     |
+| [Playwright](https://playwright.dev)                                                              | End-to-end browser testing, including visual regression                                                                                 |
+| [commitlint](https://commitlint.js.org) / [semantic-release](https://semantic-release.gitbook.io) | Conventional Commit enforcement and automated versioning/release                                                                        |

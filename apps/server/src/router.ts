@@ -1,7 +1,6 @@
 import { openapi } from "@elysia/openapi";
 import { env } from "@revolver/env/server";
 import { Elysia, t } from "elysia";
-import { z } from "zod";
 import { backupController } from "./controllers/backup";
 import { commandsController } from "./controllers/commands";
 import { configController } from "./controllers/config";
@@ -34,7 +33,6 @@ export const router = new Elysia({ prefix: "/api" })
           },
         },
       },
-      mapJsonSchema: { zod: z.toJSONSchema },
       // "purple" is Scalar's built-in theme closest to the app's own palette — its
       // dark/light hex values are Catppuccin Mocha/Latte verbatim (confirmed against
       // @scalar/themes' source), the same values apps/web/src/app.css and
