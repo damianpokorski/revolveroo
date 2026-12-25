@@ -4,7 +4,7 @@
 # imports the router in-process (no .listen(), no data file, ~0.2s) and every env
 # var it touches has a default, so it is cheap and safe on any commit. Guessing
 # which files can move the spec is exactly what let it drift three whole route
-# groups behind the code — see TODO.md.
+# groups behind the code.
 #
 # Staged, not gated: unlike the visual snapshots below, the spec is deterministic
 # machine output with nothing to eyeball. `bun run staged` runs after this, so the

@@ -53,7 +53,20 @@ Only add a body when the _why_ isn't obvious from the subject + diff alone.
 One combined summary:
 
 1. Any convention concerns found in step 3.
-2. One or two suggested commit messages.
+2. One or two suggested commit messages — each as a fenced block to read, immediately followed by a copy-pasteable one-line `git commit` invocation of that same message, so the user can either paste the prose into an editor or run the one-liner as-is.
 3. A one-line reminder that `bun run staged` / `check-types` / `test` and the commit hooks still run at commit time and aren't duplicated here — worth running by hand first if the change is large or touches multiple workspaces.
+
+**Assembling the one-liner.** Pass one `-m` per paragraph — git joins them with a blank line between, so the subject and each body paragraph get their own `-m`:
+
+```sh
+git commit -m 'docs: replace TODO.md with the project board' -m $'The 36 entries now live as draft cards, so the in-repo checklist tracks\nnothing at all any more.' -m $'The remaining pointers lose only the pointer; each sentence already carried\nits own reasoning.'
+```
+
+- **Hard-wrap every body paragraph at 90 characters, using `$'...'` ANSI-C quoting with `\n` between lines.** `@commitlint/config-conventional` enforces `body-max-line-length: 100`, and a `-m` value is passed through as a single unwrapped line — so a plain `-m 'long paragraph…'` fails the `commit-msg` hook even though the prose is fine. The subject takes ordinary `'...'` quoting; only the body paragraphs need `$'...'`. Note that `$'...'` is a bash/zsh/ksh feature, not POSIX `sh`.
+- **Never double-quote a `-m` value.** Drafted messages routinely contain backticks and `$`, and a double-quoted shell string would run the backticks as command substitution and expand the `$`, silently committing something other than what was reviewed. (`$'...'` is safe here: it expands backslash escapes only, not variables or backticks.)
+- **An apostrophe ends either quoting form early.** Prefer rephrasing over escaping ("the board's cards" → "the cards on the board"); use `'\''` only when the phrasing genuinely cannot change.
+- **The fenced block and the one-liner must say exactly the same thing**, differing only in line wrapping. If they drift, the fenced block is authoritative.
+- Worth verifying rather than eyeballing, since the failure mode is a rejected commit: write the drafted message to a file under the scratchpad directory and pipe it through `bunx commitlint` (it reads stdin without `--edit`). That is a read-only check and does not commit anything.
+- Keep both forms even when the message is long and the one-liner gets unwieldy, and note that a bare `git commit` (no `-m`) is the comfortable path for editing in place.
 
 Do not run `git commit`. Hand off for the user to review and commit themselves. Writing out the `git add`/`git commit` commands for them to run — including as a single chained line — is the handoff working as intended, not a way around it; just never execute them.
