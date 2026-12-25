@@ -1,3 +1,20 @@
+/* Starlight's own layer order (style/layers.css). Restated here because this file is a
+   `customCss` entry and Astro bundles it *ahead* of Starlight's stylesheets: the
+   `@layer starlight.utils` block further down would otherwise be the first mention of that
+   layer in the bundle, which creates it there — at the bottom of the cascade order, below
+   `starlight.content`. A layer's position is fixed by its first mention, so Starlight's own
+   later `@layer ...;` statement can't move it back, and `starlight.content`'s
+   `.sl-markdown-content :is(img, ...) { display: block }` then beats the higher-specificity
+   `[data-theme='light'] .light\:sl-hidden { display: none }`, showing both the dark and the
+   light screenshot of every guide's `<img>` pair at once. Declaring the order up front pins
+   `starlight.utils` back on top. Keep in sync with Starlight's layers.css if it changes. */
+@layer starlight.base,
+  starlight.reset,
+  starlight.core,
+  starlight.content,
+  starlight.components,
+  starlight.utils;
+
 /* Maps Starlight's colour variables onto Revolveroo's own theme tokens.
    Values are copied from apps/web/src/app.css (Catppuccin Mocha for dark, Latte for light),
    not imported, so keep them in sync by hand if the app's palette changes. */
