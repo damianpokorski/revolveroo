@@ -8,6 +8,8 @@ description: Draft a Conventional-Commit-compliant message for the currently sta
 
 Draft a commit message for whatever is currently staged, and review the staged diff for the judgment-call conventions from `CLAUDE.md` that no linter or hook can check — without ever running `git commit`, `git push`, or any state-changing `gh` command. Per `CLAUDE.md`, Claude Code never performs git/GitHub write actions in this repo; this skill only prepares things for the user to commit themselves.
 
+**Everything this skill produces is a suggestion, not a sign-off.** It exists to cut the busywork out of committing — gathering the diff, catching convention slips, proposing wording, assembling the commands — so the human review is quick, not so it can be skipped. The user reads the staged diff and the drafted message, changes whatever they disagree with, and runs the commit. Never describe a draft as approved, verified or ready to go in as-is.
+
 **Division of labor, deliberately not duplicated here:** `.vite-hooks/pre-commit` already runs `bun run staged` (Biome) and a Playwright visual-regression gate for `apps/web`/`packages` changes, `.vite-hooks/commit-msg` already runs `bunx commitlint --edit` on the message, and `bun run check-types` / `bun run test` are the standing scripts for type/test correctness. Those are all static, mechanical, and already automated — this skill does not re-run or re-implement any of them. If the user wants to double-check one of those before staging/committing, point them at the actual command (`bun run staged`, `bun run check-types`, `bun run test`) rather than running it yourself as part of this skill. This skill's entire value-add is the fuzzy, semantic half: reading the diff the way a reviewer would, then drafting a message that fits it.
 
 ## Process
@@ -44,6 +46,8 @@ Pick `type` deliberately — it drives semantic-release's version bump (`feat` �
 
 Only add a body when the _why_ isn't obvious from the subject + diff alone.
 
+**No Claude attribution**, per `CLAUDE.md`: no `Co-Authored-By: Claude …` trailer, no "Generated with Claude Code" line, nothing equivalent — in a commit message or a PR description. This overrides the default attribution lines Claude Code adds in other repos. The message describes the change; the human who runs `git commit` is its author.
+
 ### 5. Report back
 
 One combined summary:
@@ -52,4 +56,4 @@ One combined summary:
 2. One or two suggested commit messages.
 3. A one-line reminder that `bun run staged` / `check-types` / `test` and the commit hooks still run at commit time and aren't duplicated here — worth running by hand first if the change is large or touches multiple workspaces.
 
-Do not run `git commit`. Hand off for the user to review and commit themselves.
+Do not run `git commit`. Hand off for the user to review and commit themselves. Writing out the `git add`/`git commit` commands for them to run — including as a single chained line — is the handoff working as intended, not a way around it; just never execute them.
