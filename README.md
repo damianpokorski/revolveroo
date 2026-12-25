@@ -4,8 +4,8 @@ A self-hosted kiosk app that cycles through your internal dashboards on tablets,
 
 Revolveroo is built for a **house full of screens**, not just one: a single ordered tab registry drives every physical **Display**, and each tab declares which displays it plays on and in which time windows.
 
-|                                                               |                                                                   |
-| ------------------------------------------------------------- | ----------------------------------------------------------------- |
+|                                                           |                                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------------- |
 | ![Kiosk rotation](apps/docs/public/screenshots/kiosk.png) | ![Settings, Tabs](apps/docs/public/screenshots/settings-tabs.png) |
 
 ---
@@ -38,16 +38,16 @@ Revolveroo is built for a **house full of screens**, not just one: a single orde
 
 Tabs cycle on a configurable interval with a progress hairline along the bottom edge. Tap to pause; tap the HUD to jump straight to a tab. A display with a lot of tabs in its loop gets a compact slimline strip instead of the full glyph grid — or force either mode.
 
-|                                                                            |                                                                            |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+|                                                                                          |                                                                                      |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | ![The expanded HUD, a grid of tab icons.](apps/docs/public/screenshots/hud-expanded.png) | ![The slimline HUD, a compact strip.](apps/docs/public/screenshots/hud-slimline.png) |
 
 ### One tab registry, every screen in the house
 
 A **Display** is a physical screen, matched by query param (`?room=office`) or hostname. Each tab then declares which displays it plays on — and, if you want, the time windows and weekdays it's allowed to appear in.
 
-|                                                                            |                                                                            |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+|                                                                                                                           |                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | ![The display form, with a query parameter match rule and a join QR code.](apps/docs/public/screenshots/display-form.png) | ![A tab restricted to specific time windows.](apps/docs/public/screenshots/tab-conditions.png) |
 
 ### Know what every screen is doing
