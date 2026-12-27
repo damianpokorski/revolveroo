@@ -2,6 +2,31 @@
 
 Conventions for working on this repo, for both human contributors and Claude Code. This is a solo/personal-scale project (a self-hosted kiosk tab-rotation app) — keep recommendations here pragmatic, not enterprise-heavy. For running the app from source, project structure, and the scripts table, see `CONTRIBUTING.md`; for features and getting-started steps, see `README.md`; this file focuses on SDLC conventions instead and shouldn't duplicate that content.
 
+## SDLC
+
+This repo follows the shared SDLC practices. **`.claude/sdlc.md` is the project profile** — the gate command, board coordinates, decision-log path, device targets and commit authority. Read it before running commands or starting work on a card.
+
+The practices themselves are the `sdlc-*` plugins: how a card gets scoped and built, how commits are prepared, how the board works, how a visual surface gets reviewed. **Don't restate them here** — this file holds what is specific to this repo, and wins on conflict.
+
+### Where this repo deviates
+
+Each line is a deliberate exception to a shared practice. Anything not listed here follows the shared default.
+
+- **Commit authority is `read-only`, not `ask-per-item`** — the shared default permits per-item commits; the section directly below bans git writes outright, and `.claude/settings.json` denies them. _No entry yet._
+- **No decision log, and no `docs/` directory at all** — the shared practice is `docs/decisions.md` with cited IDs. Settled positions are stated inline in the topical sections of this file instead, which is why no line here can cite one. _No entry yet._
+- **Most Biome formatter values are left implicit** — `biome.json` sets `indentStyle: space`, `indentWidth: 2` and `quoteStyle: double`, matching the recommendation, but leaves `lineWidth` unset (the recommendation is `100`; Biome's default is `80`) along with every other formatter option. A default that changes on a Biome upgrade reformats the whole repo in one commit. _No entry yet._
+- **Tailwind utility classes coexist with hand-rolled `--rv-*` tokens** — the shared recommendation is tokens only. Tailwind is kept for layout; `app.css` and `lib/styles/controls.css` own colour, border, radius and sizing. Acknowledged as debt here before the shared practices existed. _No entry yet._
+- **No coverage gate** — the shared default is 80% line coverage per workspace with tests, enforced in CI. This repo reports only, deliberately. (`apps/server` in fact measures ~97% of lines, so the gate would pass today; `apps/web` has no test suite to measure.) _No entry yet._
+- **The release and Pages deploys live in `ci.yml`, not separate workflows** — one file, six jobs, each gated on the one before. _No entry yet._
+- **The gate typechecks `apps/server` only** — `apps/web`'s `svelte-check` (`vp run --filter web check`) is in neither `bun run check-types` nor CI. _No entry yet._
+- **Accessibility AA is asserted, not enforced** — no axe in the e2e suite, no contrast tests over the `--rv-*` ramps. Three `[Accessibility]` cards on the board name concrete gaps. _No entry yet._
+- **One captured viewport** — the visual suite covers 1280x720 Chromium only, for a product aimed at tablets, TVs and wall monitors. No tier model. _No entry yet._
+- **No PR template.** _No entry yet._
+
+Nothing else. A deviation that is not on this list is drift, not a choice.
+
+**Every line above is marked _no entry yet_, and that is the finding** — this repo has no decision log, so none of these choices was ever written down as a decision with a reason. Each needs either a recorded basis or a reversal; until then this list is the only record that they were choices at all.
+
 ## Claude Code: no git/GitHub write actions, ever
 
 Claude Code must never run `git commit`, `git push`, or any `gh` (GitHub CLI) command that changes remote or repo state (creating/merging/closing PRs or issues, tags, releases, branch push/delete, etc.) in this repo — no exceptions, and this stands even if a future request explicitly asks for it ("just commit this", "push it up", "open a PR"). Always stop once changes are staged (or a PR description/commit message is drafted) and hand off to the user to review and run those commands themselves. Read-only git/`gh` commands (`status`, `diff`, `log`, `show`, `gh pr view`, etc.) are fine. This is enforced at the permission level too, via `.claude/settings.json`'s `deny` list — the prose rule and the settings file should stay in sync if either changes.
@@ -21,10 +46,8 @@ Hints from the migration, worth keeping:
 - **Columns** are the `Status` single-select: `Backlog` (everything else), `Backlog - Features`, `Backlog - Improvements`, `In progress`, `Done`. Resolve option IDs via `list_project_fields` instead of hardcoding them — they change whenever a column is renamed.
 - **Cards are draft issues, not repo issues**, deliberately — most are notes rather than work anyone has committed to. Issues are disabled outright on `damianpokorski/revolveroo` (`has_issues: false`) and the repo is public, so anything opened there would be world-readable; GitHub has no per-issue privacy, which is exactly why the backlog sits on a private board instead. Don't propose converting cards into issues or re-enabling the issue tracker. Keep the board private as well: card bodies carry candid internal notes.
 - **Work flows card → branch → commit → PR, with no issue in between.** Draft cards have no number, so `Fixes #12`-style auto-linking isn't available — reference a card by its title in the commit body when a trail is wanted, and move its `Status` by hand once the work lands. Attaching the PR itself to the board (`add_project_item` with `item_type: pull_request`) is what unlocks Projects' built-in "PR merged → Done" workflow; that automation cannot act on drafts.
-- **`projects_write`'s `add_project_item` cannot create a card** — it only attaches an existing issue or PR. Creating a draft card needs the GraphQL `addProjectV2DraftIssue` mutation against `api.github.com/graphql`; retitling one needs `updateProjectV2DraftIssue`. (`update_project_item` with `{"name": "Title"}` does work for a one-off retitle.)
-- **`update_project_items` is the bulk path**, but applies a single field/value to every item in the call (50 max) — ideal for moving a batch of cards between columns, useless for setting distinct titles.
-- **`list_project_items` returns titles only** unless given `field_names: ["Status"]` (or `fields` with numeric IDs).
-- **Titles carry a group prefix** — `[Docs]`, `[Operability]`, `[Backend]`, `[Frontend UX]`, `[Accessibility]`, `[Feature]` — capped at ~90 characters, with the untruncated detail in the card body. A prefix can't be grouped or filtered on in the board UI; a custom single-select "Area" field would do that properly, but no MCP method creates one (`create_iteration_field` is the only field-creation method), so it has to be added by hand in project settings first.
+- **Titles carry a group prefix** — `[Docs]`, `[Operability]`, `[Backend]`, `[Frontend UX]`, `[Accessibility]`, `[Feature]` — capped at ~90 characters, with the untruncated detail in the card body. A prefix can't be grouped or filtered on in the board UI; a custom single-select "Area" field would do that properly, but it has to be added by hand in project settings first.
+- **Which call to make for a given board operation** lives in the shared `project-board` skill (the `sdlc-board` plugin), not here: the MCP server's reach and its gaps, the GraphQL mutations that cover them, and the ID/owner-type traps. The repo-local copy under `.claude/skills/` was deleted once the shared version superseded it.
 
 ## Architecture overview
 
@@ -58,7 +81,7 @@ Bun workspaces monorepo: a SvelteKit static SPA (`apps/web`) talks to a Bun-nati
 
 ## Docs site
 
-User-facing docs are an Astro + Starlight site in `apps/docs`, deployed to GitHub Pages by `.github/workflows/docs.yml` (Pages Actions deploy — nothing is pushed to `main`). See `CONTRIBUTING.md` for the scripts and `.articles/README.md` for writing conventions; only the non-obvious rules are here:
+User-facing docs are an Astro + Starlight site in `apps/docs`, deployed to GitHub Pages by the `docs-build` / `docs-deploy` jobs in `.github/workflows/ci.yml`, gated by its `changes` job on `.articles/` or `apps/docs/` (Pages Actions deploy — nothing is pushed to `main`). **There is no `docs.yml`**. See `CONTRIBUTING.md` for the scripts and `.articles/README.md` for writing conventions; only the non-obvious rules are here:
 
 - **Content lives in the root `.articles/`** (plain `.md`, no MDX), symlinked into `apps/docs/src/content/docs`. Numbered folders (`01-getting-started`, ...) sort sections on disk; numeric prefixes are stripped from URLs.
 - **Scripts are named `docs:*`, not `dev`/`build`**, so `vp run -r dev|build` and the Dockerfile's `bun run build` skip the site. Don't rename them. The Dockerfile's `deps` stage still `COPY`s `apps/docs/package.json` (frozen-lockfile installs need every workspace manifest) but the docs site never ships in the image.
@@ -141,9 +164,9 @@ Playwright's built-in `toHaveScreenshot()` rather than a separate service (Chrom
 5. Install Playwright's Chromium (`--with-deps`, since GitHub-hosted runners have sudo) and run `bun run test:e2e`; upload the Playwright report as an artifact on failure. This also runs the visual-regression specs (see the section above) — Playwright picks up all specs by default, so no separate step is needed.
 6. Build the Docker image and smoke-test it: run the container, poll `/api/health` until healthy (or fail after ~30s), then tear the container down.
 
-Third-party actions are pinned to full commit SHAs (with a version comment) rather than tags — `scripts/mise-tool-version.sh` and `scripts/check-tool-versions.sh` are plain, repo-agnostic scripts kept in sync with `.github/workflows/ci.yml` and `.github/workflows/release.yml`, both of which read the same `mise.toml`. A `concurrency` group cancels superseded runs on the same ref.
+Third-party actions are pinned to full commit SHAs (with a version comment) rather than tags — `scripts/mise-tool-version.sh` and `scripts/check-tool-versions.sh` are plain, repo-agnostic scripts kept in sync with `.github/workflows/ci.yml`, which is the only workflow that reads `mise.toml`. A `concurrency` group cancels superseded runs on the same ref.
 
-`.github/workflows/release.yml` is a separate workflow — see "Releases & versioning" below.
+The `release` and `docker` jobs in the same file cut and publish a version — see "Releases & versioning" below. **There is no separate `release.yml`**, despite what this file claimed until 2026-12-27.
 
 ## Dockerization
 
@@ -168,7 +191,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
   - Steps 1 and 2 fix-and-stage; step 3 blocks. That split is deliberate: machine-deterministic output gets staged for you, anything needing human eyes stops the commit.
   - `.vite-hooks/commit-msg` runs `bunx commitlint --edit "$1"` against `commitlint.config.js` (`@commitlint/config-conventional`, no repo-specific scope enum).
   - Both scripts are project-owned and committed; the generated dispatcher internals under `.vite-hooks/_` are gitignored and regenerated by `vp config`.
-- **Versioning is fully automated by [semantic-release](https://semantic-release.gitbook.io/)** (`.releaserc.json`), triggered by `.github/workflows/release.yml` once `.github/workflows/ci.yml` passes on `main`. It computes the next version from commits since the last release, tags the commit, and publishes a GitHub Release with generated notes — then a second job builds the Dockerfile and pushes `ghcr.io/damianpokorski/revolveroo:<version>` + `:latest`.
+- **Versioning is fully automated by [semantic-release](https://semantic-release.gitbook.io/)** (`.releaserc.json`), run by the `release` job **inside `.github/workflows/ci.yml`**, gated on the `ci` job passing on a push to `main`. It computes the next version from commits since the last release, tags the commit, and publishes a GitHub Release with generated notes — then the `docker` job builds the Dockerfile and pushes `ghcr.io/damianpokorski/revolveroo:<version>` + `:latest`.
 - **`package.json` has no `"version"` field, and it should stay that way** — this is a self-hosted app deployed as a Docker image, not an npm package. Version lives only as the git tag / GitHub Release / Docker tag. `@semantic-release/npm` is deliberately not in the plugin list.
 - **There is no committed `CHANGELOG.md`** — release notes live only on the GitHub Releases page, published via `@semantic-release/github` (a GitHub API call, not a git push).
 - Run `bun run release:dry` locally to sanity-check `.releaserc.json` and see how the current commit history would be classified, without publishing anything.
