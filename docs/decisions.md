@@ -32,15 +32,18 @@ it.
 **2026-12-27 · settled**
 
 Every formatter option this repo relies on is written in `biome.json` rather
-than left to Biome's defaults.
+than left to Biome's defaults: `lineWidth: 100`, `semicolons: "always"` and
+`trailingCommas: "all"`, alongside the `indentStyle` and `indentWidth` that were
+already set.
 
 **Why:** an unset option is a silent dependency on a tool default. When that
 default changes in a Biome release, the next formatter run rewrites the whole
 repo and buries whatever real change rode along with it.
 
-**Note:** the values written are this repo's existing behaviour made explicit —
-`lineWidth: 80` and `semicolons: "always"` are Biome's own defaults, now stated.
-Nothing was reformatted.
+**Note:** `lineWidth` follows the shared recommendation of 100 rather than
+Biome's default of 80. Adopting it reformatted 88 files in one commit, taken
+deliberately as a one-off so that the width is a stated choice rather than an
+inherited default. This entry records no deviation.
 
 ### D-3 — The release and Pages deploys live in `ci.yml`
 
@@ -62,8 +65,9 @@ CONTRIBUTING.md named a `docs.yml`, none of which existed. Corrected
 **2026-12-27 · settled, with a revisit condition**
 
 Tailwind utility classes are kept for layout; `app.css` and
-`lib/styles/controls.css` own colour, border, radius and sizing through 333
-`--rv-*` semantic properties across twelve `data-theme` palettes.
+`lib/styles/controls.css` own colour, border, radius and sizing through 25
+semantic `--rv-*` tokens, declared 325 times across twelve `data-theme`
+palettes plus an unconditional `:root` fallback.
 
 **Why accepted:** the shared practice is tokens-only, because a utility
 framework's default scales fight a deliberate token system. Here the split is
@@ -84,7 +88,8 @@ The shared SDLC default gates at 80% lines per workspace. `apps/server` reports
 only.
 
 **Why not gated yet, specifically:** the workspace aggregate is ~97% lines, but
-bun:test checks `coverageThreshold` **per file** (verified, bun 1.4.2), and two
+bun:test checks `coverageThreshold` **per file** rather than per workspace
+(verified empirically, and worth re-checking after a bun upgrade), and two
 ordinary services sit below 80%: `DisplaysService` (65%) and `WindowsService`
 (79%). Both are plainly testable with a hand-written fake repository, per the
 service-test pattern CLAUDE.md already documents. **This is a real testing gap,
@@ -137,3 +142,22 @@ regressions that matter today.
 **Revisit when:** a breakpoint or an orientation-dependent layout is
 introduced. At that point one viewport stops being representative and the
 shared tier model in `references/targets.md` applies.
+
+---
+
+## Amendments
+
+- **2026-12-27 — D-2** — adopted the shared `lineWidth: 100` in place of
+  Biome's default 80, reformatting 88 files in one commit. As first written the
+  entry left `lineWidth` implicit at 80, which was an unrecorded deviation from
+  the shared recommendation; it is no longer a deviation at all, so CLAUDE.md's
+  list does not cite D-2.
+- **2026-12-27 — D-4** — corrected the token count. The entry said "333
+  `--rv-*` semantic properties", which matched nothing measurable; there are 25
+  distinct tokens, declared 325 times across the twelve theme blocks and the
+  `:root` fallback.
+- **2026-12-27 — D-5** — dropped the bun version from the verification note,
+  here and in `apps/server/bunfig.toml`. It read 1.4.2, which was wrong, and a
+  pinned version in prose goes stale at the next dependency bump regardless. The
+  per-file `coverageThreshold` behaviour was re-verified and holds; the note now
+  says to re-check it on upgrade instead of naming a release.

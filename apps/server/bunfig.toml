@@ -5,10 +5,11 @@ coverageReporter = ["text", "lcov"]
 # default, with a concrete unblock condition rather than an open shrug.
 #
 # The workspace aggregate is ~97% lines. The blocker is that bun:test checks
-# coverageThreshold PER FILE (verified, bun 1.4.2), and two ordinary services
-# sit below 80%: DisplaysService (65%) and WindowsService (79%). Both are
-# plainly testable with a hand-written fake repository, per CLAUDE.md'''s own
-# service-test pattern — this is a real gap, not an exemption.
+# coverageThreshold PER FILE rather than per workspace (verified empirically;
+# worth re-checking after a bun upgrade), and two ordinary services sit below
+# 80%: DisplaysService (65%) and WindowsService (79%). Both are plainly testable
+# with a hand-written fake repository, per CLAUDE.md's own service-test pattern
+# — this is a real gap, not an exemption.
 #
 # Turn the gate on by uncommenting the two lines below once those two are
 # covered. CaddyProxyService is excluded on its own merits: it spawns and

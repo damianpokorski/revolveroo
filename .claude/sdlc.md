@@ -263,8 +263,9 @@ Verified 2026-12-27.
 - **Visual direction:** hand-rolled tokens, with Tailwind doing layout only
 - **Component system:** tokens only, plus a shared `.rv-*` control layer at
   `apps/web/src/lib/styles/controls.css` — not a component library
-- **Tokens:** `apps/web/src/app.css` — 333 `--rv-*` semantic custom properties,
-  one `:root[data-theme="…"]` block per theme, each block also targeting
+- **Tokens:** `apps/web/src/app.css` — 25 semantic `--rv-*` custom properties,
+  declared 325 times across one `:root[data-theme="…"]` block per theme (twelve
+  of them) plus an unconditional `:root` fallback, each block also targeting
   `.swatch-mini[data-theme="…"]`. The `:root` prefix on every block is
   load-bearing: a bare attribute selector loses the source-order tiebreak to
   the unconditional `:root` fallback and silently pins the app to mocha.
@@ -301,5 +302,6 @@ Verified 2026-12-27.
 
 ## Known deliberate gaps
 
-See CLAUDE.md — this repo has no `docs/decisions.md`. The gaps are stated
-inline in CLAUDE.md's topical sections and summarised as its deviation list.
+`docs/decisions.md` — D-1 through D-8, created 2026-12-27, with an `Amendments`
+section at the bottom. CLAUDE.md's deviation list summarises them and cites the
+IDs.
