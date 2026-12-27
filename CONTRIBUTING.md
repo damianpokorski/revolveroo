@@ -114,7 +114,7 @@ Review the regenerated PNGs, `git add` them, and commit again. Only commit Linux
 
 ## Docs site
 
-User-facing guides live in `.articles/` as plain markdown and are built into a static site by `apps/docs` (Astro + Starlight). `.github/workflows/docs.yml` deploys it to GitHub Pages at <https://damianpokorski.github.io/revolveroo/> whenever `.articles/` or `apps/docs/` change on `main`. `.articles/README.md` covers page frontmatter, linking under the base path, and screenshots.
+User-facing guides live in `.articles/` as plain markdown and are built into a static site by `apps/docs` (Astro + Starlight). The `changes` → `docs-build` → `docs-deploy` jobs in `.github/workflows/ci.yml` deploy it to GitHub Pages at <https://damianpokorski.github.io/revolveroo/> whenever `.articles/` or `apps/docs/` change on `main`. `.articles/README.md` covers page frontmatter, linking under the base path, and screenshots.
 
 The docs scripts are named `docs:*` rather than `dev`/`build` so the recursive `bun run dev`/`bun run build` (and the Docker build) skip them.
 
