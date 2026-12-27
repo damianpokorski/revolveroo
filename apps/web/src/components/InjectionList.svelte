@@ -10,10 +10,7 @@ import {
 let { rows = $bindable([]) }: { rows?: InjectionRow[] } = $props();
 
 function placeholderFor(kind: InjectionKind): string {
-  return (
-    INJECTION_KIND_OPTIONS.find((option) => option.kind === kind)
-      ?.placeholder ?? "key"
-  );
+  return INJECTION_KIND_OPTIONS.find((option) => option.kind === kind)?.placeholder ?? "key";
 }
 
 function addRow() {

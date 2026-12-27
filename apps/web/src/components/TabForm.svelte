@@ -16,15 +16,7 @@ interface Props {
   ondelete?: () => void;
 }
 
-const {
-  tab,
-  displays,
-  windows,
-  proxyEnabled,
-  onsave,
-  oncancel,
-  ondelete,
-}: Props = $props();
+const { tab, displays, windows, proxyEnabled, onsave, oncancel, ondelete }: Props = $props();
 
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -63,9 +55,7 @@ let saveAttempted = $state(false);
 let urlTouched = $state(false);
 
 const windowsById = $derived(new Map(windows.map((w) => [w.id, w])));
-const availableDisplays = $derived(
-  displays.filter((d) => !selectedDisplays.includes(d.id)),
-);
+const availableDisplays = $derived(displays.filter((d) => !selectedDisplays.includes(d.id)));
 
 function isValidUrl(value: string): boolean {
   try {
@@ -81,9 +71,7 @@ const urlError = $derived.by(() => {
   if (!isValidUrl(url)) return "Add a scheme (e.g. http://) to this URL";
   return null;
 });
-const showUrlError = $derived(
-  (urlTouched || saveAttempted) && urlError !== null,
-);
+const showUrlError = $derived((urlTouched || saveAttempted) && urlError !== null);
 
 function fixUrlScheme() {
   url = `http://${url}`;
@@ -106,23 +94,17 @@ function removeWindowRow(i: number) {
   tabWindows = tabWindows.filter((_, idx) => idx !== i);
 }
 function setWindowId(i: number, id: string) {
-  tabWindows = tabWindows.map((w, idx) =>
-    idx === i ? { ...w, windowId: id } : w,
-  );
+  tabWindows = tabWindows.map((w, idx) => (idx === i ? { ...w, windowId: id } : w));
 }
 function toggleDay(i: number, day: number) {
   tabWindows = tabWindows.map((w, idx) => {
     if (idx !== i) return w;
-    const days = w.days.includes(day)
-      ? w.days.filter((d) => d !== day)
-      : [...w.days, day].sort();
+    const days = w.days.includes(day) ? w.days.filter((d) => d !== day) : [...w.days, day].sort();
     return { ...w, days };
   });
 }
 
-const showsOnWarning = $derived(
-  showsOnMode === "specific" && selectedDisplays.length === 0,
-);
+const showsOnWarning = $derived(showsOnMode === "specific" && selectedDisplays.length === 0);
 
 const readsAs = $derived.by(() => {
   const displayPart =
@@ -130,9 +112,7 @@ const readsAs = $derived.by(() => {
       ? "every display"
       : selectedDisplays.length === 0
         ? "no display (never appears)"
-        : selectedDisplays
-            .map((id) => displays.find((d) => d.id === id)?.name ?? id)
-            .join(", ");
+        : selectedDisplays.map((id) => displays.find((d) => d.id === id)?.name ?? id).join(", ");
   const windowPart =
     whenMode === "any"
       ? "any time"
@@ -142,9 +122,7 @@ const readsAs = $derived.by(() => {
             const window = windowsById.get(w.windowId);
             const name = window?.name ?? "unknown window";
             const dayPart =
-              w.days.length === 0
-                ? ""
-                : ` on ${w.days.map((d) => DAY_LABELS[d]).join("/")}`;
+              w.days.length === 0 ? "" : ` on ${w.days.map((d) => DAY_LABELS[d]).join("/")}`;
             return `${name}${dayPart}`;
           })
           .join(" or ") || "no windows selected";
@@ -164,9 +142,7 @@ const liveVisibility = $derived.by(() => {
     minute: "2-digit",
   });
   const day = DAY_LABELS[now.getDay()];
-  return isVisible
-    ? `right now · ${time} ${day}`
-    : `not right now · ${time} ${day}`;
+  return isVisible ? `right now · ${time} ${day}` : `not right now · ${time} ${day}`;
 });
 
 const canSave = $derived(urlError === null && !showsOnWarning);

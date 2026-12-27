@@ -9,10 +9,8 @@ import {
 const MAX_RESULTS = 150;
 const GRID_COLUMNS = 6;
 
-let {
-  value,
-  onchange,
-}: { value: string | null; onchange: (icon: string | null) => void } = $props();
+let { value, onchange }: { value: string | null; onchange: (icon: string | null) => void } =
+  $props();
 
 let open = $state(false);
 let query = $state("");

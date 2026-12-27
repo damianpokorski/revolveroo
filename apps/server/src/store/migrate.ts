@@ -97,9 +97,7 @@ export function migrateRawData(raw: Record<string, unknown>): {
       newTabs[tabId] = tabRaw;
       continue;
     }
-    const conditions = Array.isArray(tabRaw.conditions)
-      ? tabRaw.conditions
-      : [];
+    const conditions = Array.isArray(tabRaw.conditions) ? tabRaw.conditions : [];
     if (conditions.length > 1) {
       console.warn(
         `[migrate] tab "${tabId}": collapsing ${conditions.length} ANDed conditions into flat displays[]/windows[] (OR semantics) — this is a lossy but spec-sanctioned migration`,
@@ -116,10 +114,7 @@ export function migrateRawData(raw: Record<string, unknown>): {
         const [key, value] = entries[0] as [string, string];
         const id = displayIdByPair.get(`${key}=${value}`);
         if (id) displayIds.add(id);
-      } else if (
-        cond.type === "timeRange" &&
-        Array.isArray(cond.timeRangeIds)
-      ) {
+      } else if (cond.type === "timeRange" && Array.isArray(cond.timeRangeIds)) {
         for (const windowId of cond.timeRangeIds) {
           if (typeof windowId !== "string") continue;
           tabWindows.push({

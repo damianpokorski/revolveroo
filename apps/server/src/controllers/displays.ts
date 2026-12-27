@@ -34,10 +34,7 @@ const models = {
   DisplayList: t.Array(DisplayModel),
 };
 
-const service = new DisplaysService(
-  new DisplaysRepository(),
-  new TabsRepository(),
-);
+const service = new DisplaysService(new DisplaysRepository(), new TabsRepository());
 
 export const displaysController = new Elysia({ prefix: "/displays" })
   .use(errorPlugin)
@@ -77,11 +74,7 @@ export const displaysController = new Elysia({ prefix: "/displays" })
       params: t.Object({ id: t.String() }),
       body: t.Object({
         currentTabId: t.Nullable(t.String()),
-        frameState: t.Union([
-          t.Literal("ok"),
-          t.Literal("error"),
-          t.Literal("timeout"),
-        ]),
+        frameState: t.Union([t.Literal("ok"), t.Literal("error"), t.Literal("timeout")]),
         progressPercent: t.Optional(t.Nullable(t.Number())),
       }),
       response: t.Object({ ok: t.Boolean() }),

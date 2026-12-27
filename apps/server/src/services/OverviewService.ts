@@ -1,11 +1,7 @@
 import type { DisplaysRepository } from "../db/DisplaysRepository";
 import type { Tab, TabsRepository } from "../db/TabsRepository";
 import type { WindowsRepository } from "../db/WindowsRepository";
-import type {
-  DisplayRuntime,
-  RuntimeState,
-  TabHealth,
-} from "../runtime/RuntimeState";
+import type { DisplayRuntime, RuntimeState, TabHealth } from "../runtime/RuntimeState";
 import type { Display, TabWindow, TimeWindow } from "../store/types";
 import { visible } from "../visibility";
 
@@ -90,10 +86,7 @@ export class OverviewService {
           online && runtime
             ? Math.max(
                 0,
-                Math.round(
-                  (now.getTime() - new Date(runtime.onlineSince).getTime()) /
-                    1000,
-                ),
+                Math.round((now.getTime() - new Date(runtime.onlineSince).getTime()) / 1000),
               )
             : null,
         progressPercent: online ? (runtime?.progressPercent ?? null) : null,
@@ -132,9 +125,7 @@ export class OverviewService {
     }
     for (const tab of tabs) {
       if (!tab.displays || tab.displays.length === 0) continue;
-      const anyKnown = tab.displays.some((id) =>
-        displaysList.some((d) => d.id === id),
-      );
+      const anyKnown = tab.displays.some((id) => displaysList.some((d) => d.id === id));
       if (!anyKnown) {
         issues.push({
           severity: "warn",
@@ -160,10 +151,7 @@ export class OverviewService {
 
 function isOnline(runtime: DisplayRuntime | undefined, now: Date): boolean {
   if (!runtime) return false;
-  return (
-    now.getTime() - new Date(runtime.lastHeartbeatAt).getTime() <
-    ONLINE_THRESHOLD_MS
-  );
+  return now.getTime() - new Date(runtime.lastHeartbeatAt).getTime() < ONLINE_THRESHOLD_MS;
 }
 
 function classifyCell(
@@ -175,9 +163,7 @@ function classifyCell(
   now: Date,
 ): GridCellState | string {
   const displayMatches =
-    !tab.displays ||
-    tab.displays.length === 0 ||
-    tab.displays.includes(display.id);
+    !tab.displays || tab.displays.length === 0 || tab.displays.includes(display.id);
   if (!displayMatches) return "never";
 
   const online = isOnline(runtime, now);

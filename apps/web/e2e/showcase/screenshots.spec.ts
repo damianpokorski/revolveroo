@@ -6,17 +6,13 @@ import { FAKE_NOW_PLAYING, stubSendspin } from "./sendspin-stub";
 // Regenerates the screenshots used by the docs site. Run with `bun run docs:screenshots`
 // and review the diff by hand before committing — these are documentation assets, not
 // regression baselines (see the visual-*.spec.ts files for those).
-const OUT_DIR = fileURLToPath(
-  new URL("../../../docs/src/assets/screenshots/", import.meta.url),
-);
+const OUT_DIR = fileURLToPath(new URL("../../../docs/src/assets/screenshots/", import.meta.url));
 const out = (name: string) => `${OUT_DIR}${name}.png`;
 
 // Screenshots with a light-mode "-day" counterpart are referenced from the guides as raw
 // `<img>` pairs (see .articles/README.md), which bypass Astro's asset-optimization pipeline —
 // so unlike everything else in OUT_DIR, they must live in `public/` to resolve as static files.
-const PUBLIC_DIR = fileURLToPath(
-  new URL("../../../docs/public/screenshots/", import.meta.url),
-);
+const PUBLIC_DIR = fileURLToPath(new URL("../../../docs/public/screenshots/", import.meta.url));
 const outPublic = (name: string) => `${PUBLIC_DIR}${name}.png`;
 
 // `defaultBrowserType` can't be set inside a describe group (it forces a new worker), and we
@@ -131,9 +127,7 @@ test.describe("Docs screenshots", () => {
     await page.goto("/settings");
     await page.getByTestId("add-tab-btn").click();
     await page.getByTestId("tab-title-input").fill("Grafana");
-    await page
-      .getByTestId("tab-url-input")
-      .fill("http://grafana.home.lan:3000");
+    await page.getByTestId("tab-url-input").fill("http://grafana.home.lan:3000");
     await expect(page.getByTestId("tab-title-input")).toBeVisible();
     await settle(page);
     await page.screenshot({
@@ -263,9 +257,7 @@ test.describe("Docs screenshots", () => {
       await stubSendspin(page);
       await page.goto("/");
       await kioskReady(page);
-      await expect(page.getByTestId("now-playing-popup")).toContainText(
-        FAKE_NOW_PLAYING.title,
-      );
+      await expect(page.getByTestId("now-playing-popup")).toContainText(FAKE_NOW_PLAYING.title);
       await settle(page);
       await page.screenshot({
         path: outPublic("now-playing"),
@@ -386,9 +378,7 @@ test.describe("Docs screenshots (day)", () => {
     await page.goto("/settings");
     await page.getByTestId("add-tab-btn").click();
     await page.getByTestId("tab-title-input").fill("Grafana");
-    await page
-      .getByTestId("tab-url-input")
-      .fill("http://grafana.home.lan:3000");
+    await page.getByTestId("tab-url-input").fill("http://grafana.home.lan:3000");
     await expect(page.getByTestId("tab-title-input")).toBeVisible();
     await settle(page);
     await page.screenshot({
@@ -504,9 +494,7 @@ test.describe("Docs screenshots (day)", () => {
       await stubSendspin(page);
       await page.goto("/");
       await kioskReady(page);
-      await expect(page.getByTestId("now-playing-popup")).toContainText(
-        FAKE_NOW_PLAYING.title,
-      );
+      await expect(page.getByTestId("now-playing-popup")).toContainText(FAKE_NOW_PLAYING.title);
       await settle(page);
       await page.screenshot({
         path: outPublic("now-playing-day"),

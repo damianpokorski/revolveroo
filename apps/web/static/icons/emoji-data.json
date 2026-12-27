@@ -200,16 +200,7 @@
   {
     "char": "😊",
     "label": "smiling face with smiling eyes",
-    "keywords": [
-      "blush",
-      "eye",
-      "eyes",
-      "face",
-      "glad",
-      "satisfied",
-      "smile",
-      "smiling"
-    ]
+    "keywords": ["blush", "eye", "eyes", "face", "glad", "satisfied", "smile", "smiling"]
   },
   {
     "char": "😇",
@@ -274,16 +265,7 @@
   {
     "char": "🤩",
     "label": "star-struck",
-    "keywords": [
-      "excited",
-      "eyes",
-      "face",
-      "grinning",
-      "smile",
-      "star",
-      "starry-eyed",
-      "wow"
-    ]
+    "keywords": ["excited", "eyes", "face", "grinning", "smile", "star", "starry-eyed", "wow"]
   },
   {
     "char": "😘",
@@ -414,16 +396,7 @@
   {
     "char": "😛",
     "label": "face with tongue",
-    "keywords": [
-      "awesome",
-      "cool",
-      "face",
-      "nice",
-      "party",
-      "stuck-out",
-      "sweet",
-      "tongue"
-    ]
+    "keywords": ["awesome", "cool", "face", "nice", "party", "stuck-out", "sweet", "tongue"]
   },
   {
     "char": "😜",
@@ -450,16 +423,7 @@
   {
     "char": "🤪",
     "label": "zany face",
-    "keywords": [
-      "crazy",
-      "eye",
-      "eyes",
-      "face",
-      "goofy",
-      "large",
-      "small",
-      "zany"
-    ]
+    "keywords": ["crazy", "eye", "eyes", "face", "goofy", "large", "small", "zany"]
   },
   {
     "char": "😝",
@@ -556,16 +520,7 @@
   {
     "char": "🤔",
     "label": "thinking face",
-    "keywords": [
-      "chin",
-      "consider",
-      "face",
-      "hmm",
-      "ponder",
-      "pondering",
-      "thinking",
-      "wondering"
-    ]
+    "keywords": ["chin", "consider", "face", "hmm", "ponder", "pondering", "thinking", "wondering"]
   },
   {
     "char": "🫡",
@@ -750,15 +705,7 @@
   {
     "char": "🙄",
     "label": "face with rolling eyes",
-    "keywords": [
-      "eyeroll",
-      "eyes",
-      "face",
-      "rolling",
-      "shade",
-      "ugh",
-      "whatever"
-    ]
+    "keywords": ["eyeroll", "eyes", "face", "rolling", "shade", "ugh", "whatever"]
   },
   {
     "char": "😬",
@@ -853,17 +800,7 @@
   {
     "char": "😪",
     "label": "sleepy face",
-    "keywords": [
-      "crying",
-      "face",
-      "good",
-      "night",
-      "sad",
-      "sleep",
-      "sleeping",
-      "sleepy",
-      "tired"
-    ]
+    "keywords": ["crying", "face", "good", "night", "sad", "sleep", "sleeping", "sleepy", "tired"]
   },
   { "char": "🤤", "label": "drooling face", "keywords": ["drooling", "face"] },
   {
@@ -953,15 +890,7 @@
   {
     "char": "🤧",
     "label": "sneezing face",
-    "keywords": [
-      "face",
-      "fever",
-      "flu",
-      "gesundheit",
-      "sick",
-      "sneeze",
-      "sneezing"
-    ]
+    "keywords": ["face", "fever", "flu", "gesundheit", "sick", "sneeze", "sneezing"]
   },
   {
     "char": "🥵",
@@ -1141,15 +1070,7 @@
   {
     "char": "🧐",
     "label": "face with monocle",
-    "keywords": [
-      "classy",
-      "face",
-      "fancy",
-      "monocle",
-      "rich",
-      "stuffy",
-      "wealthy"
-    ]
+    "keywords": ["classy", "face", "fancy", "monocle", "rich", "stuffy", "wealthy"]
   },
   {
     "char": "😕",
@@ -1240,30 +1161,12 @@
   {
     "char": "😯",
     "label": "hushed face",
-    "keywords": [
-      "epic",
-      "face",
-      "hushed",
-      "omg",
-      "stunned",
-      "surprised",
-      "whoa",
-      "woah"
-    ]
+    "keywords": ["epic", "face", "hushed", "omg", "stunned", "surprised", "whoa", "woah"]
   },
   {
     "char": "😲",
     "label": "astonished face",
-    "keywords": [
-      "astonished",
-      "cost",
-      "face",
-      "no",
-      "omg",
-      "shocked",
-      "totally",
-      "way"
-    ]
+    "keywords": ["astonished", "cost", "face", "no", "omg", "shocked", "totally", "way"]
   },
   {
     "char": "😳",
@@ -1290,14 +1193,7 @@
   {
     "char": "🫪",
     "label": "distorted face",
-    "keywords": [
-      "anxiety",
-      "bloated",
-      "panic",
-      "shocked",
-      "surprised",
-      "vulnerable"
-    ]
+    "keywords": ["anxiety", "bloated", "panic", "shocked", "surprised", "vulnerable"]
   },
   {
     "char": "🥺",
@@ -1376,16 +1272,7 @@
   {
     "char": "😨",
     "label": "fearful face",
-    "keywords": [
-      "afraid",
-      "anxious",
-      "blame",
-      "face",
-      "fear",
-      "fearful",
-      "scared",
-      "worried"
-    ]
+    "keywords": ["afraid", "anxious", "blame", "face", "fear", "fearful", "scared", "worried"]
   },
   {
     "char": "😰",
@@ -1707,15 +1594,7 @@
   {
     "char": "☠️",
     "label": "skull and crossbones",
-    "keywords": [
-      "bone",
-      "crossbones",
-      "dead",
-      "death",
-      "face",
-      "monster",
-      "skull"
-    ]
+    "keywords": ["bone", "crossbones", "dead", "death", "face", "monster", "skull"]
   },
   {
     "char": "💩",
@@ -1832,61 +1711,22 @@
   {
     "char": "😺",
     "label": "grinning cat",
-    "keywords": [
-      "animal",
-      "cat",
-      "face",
-      "grinning",
-      "mouth",
-      "open",
-      "smile",
-      "smiling"
-    ]
+    "keywords": ["animal", "cat", "face", "grinning", "mouth", "open", "smile", "smiling"]
   },
   {
     "char": "😸",
     "label": "grinning cat with smiling eyes",
-    "keywords": [
-      "animal",
-      "cat",
-      "eye",
-      "eyes",
-      "face",
-      "grin",
-      "grinning",
-      "smile",
-      "smiling"
-    ]
+    "keywords": ["animal", "cat", "eye", "eyes", "face", "grin", "grinning", "smile", "smiling"]
   },
   {
     "char": "😹",
     "label": "cat with tears of joy",
-    "keywords": [
-      "animal",
-      "cat",
-      "face",
-      "joy",
-      "laugh",
-      "laughing",
-      "lol",
-      "tear",
-      "tears"
-    ]
+    "keywords": ["animal", "cat", "face", "joy", "laugh", "laughing", "lol", "tear", "tears"]
   },
   {
     "char": "😻",
     "label": "smiling cat with heart-eyes",
-    "keywords": [
-      "animal",
-      "cat",
-      "eye",
-      "face",
-      "heart",
-      "heart-eyes",
-      "love",
-      "smile",
-      "smiling"
-    ]
+    "keywords": ["animal", "cat", "eye", "face", "heart", "heart-eyes", "love", "smile", "smiling"]
   },
   {
     "char": "😼",
@@ -1896,16 +1736,7 @@
   {
     "char": "😽",
     "label": "kissing cat",
-    "keywords": [
-      "animal",
-      "cat",
-      "closed",
-      "eye",
-      "eyes",
-      "face",
-      "kiss",
-      "kissing"
-    ]
+    "keywords": ["animal", "cat", "closed", "eye", "eyes", "face", "kiss", "kissing"]
   },
   {
     "char": "🙀",
@@ -2076,15 +1907,7 @@
   {
     "char": "💞",
     "label": "revolving hearts",
-    "keywords": [
-      "143",
-      "adorbs",
-      "anniversary",
-      "emotion",
-      "heart",
-      "hearts",
-      "revolving"
-    ]
+    "keywords": ["143", "adorbs", "anniversary", "emotion", "heart", "hearts", "revolving"]
   },
   {
     "char": "💕",
@@ -2108,15 +1931,7 @@
   {
     "char": "💟",
     "label": "heart decoration",
-    "keywords": [
-      "143",
-      "decoration",
-      "emotion",
-      "heart",
-      "hearth",
-      "purple",
-      "white"
-    ]
+    "keywords": ["143", "decoration", "emotion", "heart", "hearth", "purple", "white"]
   },
   {
     "char": "❣️",
@@ -2126,16 +1941,7 @@
   {
     "char": "💔",
     "label": "broken heart",
-    "keywords": [
-      "break",
-      "broken",
-      "crushed",
-      "emotion",
-      "heart",
-      "heartbroken",
-      "lonely",
-      "sad"
-    ]
+    "keywords": ["break", "broken", "crushed", "emotion", "heart", "heartbroken", "lonely", "sad"]
   },
   {
     "char": "❤️‍🔥",
@@ -2145,15 +1951,7 @@
   {
     "char": "❤️‍🩹",
     "label": "mending heart",
-    "keywords": [
-      "healthier",
-      "heart",
-      "improving",
-      "mending",
-      "recovering",
-      "recuperating",
-      "well"
-    ]
+    "keywords": ["healthier", "heart", "improving", "mending", "recovering", "recuperating", "well"]
   },
   {
     "char": "❤️",
@@ -2255,17 +2053,7 @@
   {
     "char": "💋",
     "label": "kiss mark",
-    "keywords": [
-      "dating",
-      "emotion",
-      "heart",
-      "kiss",
-      "kissing",
-      "lips",
-      "mark",
-      "romance",
-      "sexy"
-    ]
+    "keywords": ["dating", "emotion", "heart", "kiss", "kissing", "lips", "mark", "romance", "sexy"]
   },
   {
     "char": "💯",
@@ -2297,15 +2085,7 @@
   {
     "char": "🫯",
     "label": "fight cloud",
-    "keywords": [
-      "argument",
-      "brawl",
-      "debate",
-      "disagreement",
-      "fight",
-      "ruckus",
-      "wrestle"
-    ]
+    "keywords": ["argument", "brawl", "debate", "disagreement", "fight", "ruckus", "wrestle"]
   },
   {
     "char": "💥",
@@ -2466,45 +2246,17 @@
   {
     "char": "🫱",
     "label": "rightwards hand",
-    "keywords": [
-      "hand",
-      "handshake",
-      "hold",
-      "reach",
-      "right",
-      "rightward",
-      "rightwards",
-      "shake"
-    ]
+    "keywords": ["hand", "handshake", "hold", "reach", "right", "rightward", "rightwards", "shake"]
   },
   {
     "char": "🫲",
     "label": "leftwards hand",
-    "keywords": [
-      "hand",
-      "handshake",
-      "hold",
-      "left",
-      "leftward",
-      "leftwards",
-      "reach",
-      "shake"
-    ]
+    "keywords": ["hand", "handshake", "hold", "left", "leftward", "leftwards", "reach", "shake"]
   },
   {
     "char": "🫳",
     "label": "palm down hand",
-    "keywords": [
-      "dismiss",
-      "down",
-      "drop",
-      "dropped",
-      "hand",
-      "palm",
-      "pick",
-      "shoo",
-      "up"
-    ]
+    "keywords": ["dismiss", "down", "drop", "dropped", "hand", "palm", "pick", "shoo", "up"]
   },
   {
     "char": "🫴",
@@ -2609,16 +2361,7 @@
   {
     "char": "🤏",
     "label": "pinching hand",
-    "keywords": [
-      "amount",
-      "bit",
-      "fingers",
-      "hand",
-      "little",
-      "pinching",
-      "small",
-      "sort"
-    ]
+    "keywords": ["amount", "bit", "fingers", "hand", "little", "pinching", "small", "sort"]
   },
   {
     "char": "✌️",
@@ -2650,16 +2393,7 @@
   {
     "char": "🤟",
     "label": "love-you gesture",
-    "keywords": [
-      "fingers",
-      "gesture",
-      "hand",
-      "ily",
-      "love",
-      "love-you",
-      "three",
-      "you"
-    ]
+    "keywords": ["fingers", "gesture", "hand", "ily", "love", "love-you", "three", "you"]
   },
   {
     "char": "🤘",
@@ -2674,41 +2408,17 @@
   {
     "char": "👈️",
     "label": "backhand index pointing left",
-    "keywords": [
-      "backhand",
-      "finger",
-      "hand",
-      "index",
-      "left",
-      "point",
-      "pointing"
-    ]
+    "keywords": ["backhand", "finger", "hand", "index", "left", "point", "pointing"]
   },
   {
     "char": "👉️",
     "label": "backhand index pointing right",
-    "keywords": [
-      "backhand",
-      "finger",
-      "hand",
-      "index",
-      "point",
-      "pointing",
-      "right"
-    ]
+    "keywords": ["backhand", "finger", "hand", "index", "point", "pointing", "right"]
   },
   {
     "char": "👆️",
     "label": "backhand index pointing up",
-    "keywords": [
-      "backhand",
-      "finger",
-      "hand",
-      "index",
-      "point",
-      "pointing",
-      "up"
-    ]
+    "keywords": ["backhand", "finger", "hand", "index", "point", "pointing", "up"]
   },
   {
     "char": "🖕",
@@ -2718,15 +2428,7 @@
   {
     "char": "👇️",
     "label": "backhand index pointing down",
-    "keywords": [
-      "backhand",
-      "down",
-      "finger",
-      "hand",
-      "index",
-      "point",
-      "pointing"
-    ]
+    "keywords": ["backhand", "down", "finger", "hand", "index", "point", "pointing"]
   },
   {
     "char": "☝️",
@@ -2736,16 +2438,7 @@
   {
     "char": "🫵",
     "label": "index pointing at the viewer",
-    "keywords": [
-      "at",
-      "finger",
-      "hand",
-      "index",
-      "pointing",
-      "poke",
-      "viewer",
-      "you"
-    ]
+    "keywords": ["at", "finger", "hand", "index", "pointing", "poke", "viewer", "you"]
   },
   {
     "char": "👍️",
@@ -2755,18 +2448,7 @@
   {
     "char": "👎️",
     "label": "thumbs down",
-    "keywords": [
-      "-1",
-      "bad",
-      "dislike",
-      "down",
-      "good",
-      "hand",
-      "no",
-      "nope",
-      "thumb",
-      "thumbs"
-    ]
+    "keywords": ["-1", "bad", "dislike", "down", "good", "hand", "no", "nope", "thumb", "thumbs"]
   },
   {
     "char": "✊️",
@@ -2830,16 +2512,7 @@
   {
     "char": "🙌",
     "label": "raising hands",
-    "keywords": [
-      "celebration",
-      "gesture",
-      "hand",
-      "hands",
-      "hooray",
-      "praise",
-      "raised",
-      "raising"
-    ]
+    "keywords": ["celebration", "gesture", "hand", "hands", "hooray", "praise", "raised", "raising"]
   },
   {
     "char": "🫶",
@@ -2854,17 +2527,7 @@
   {
     "char": "🤲",
     "label": "palms up together",
-    "keywords": [
-      "cupped",
-      "dua",
-      "hands",
-      "palms",
-      "pray",
-      "prayer",
-      "together",
-      "up",
-      "wish"
-    ]
+    "keywords": ["cupped", "dua", "hands", "palms", "pray", "prayer", "together", "up", "wish"]
   },
   {
     "char": "🤝",
@@ -2958,15 +2621,7 @@
   {
     "char": "👂️",
     "label": "ear",
-    "keywords": [
-      "body",
-      "ears",
-      "hear",
-      "hearing",
-      "listen",
-      "listening",
-      "sound"
-    ]
+    "keywords": ["body", "ears", "hear", "hearing", "listen", "listening", "sound"]
   },
   {
     "char": "🦻",
@@ -2997,15 +2652,7 @@
   {
     "char": "🫁",
     "label": "lungs",
-    "keywords": [
-      "breath",
-      "breathe",
-      "exhalation",
-      "inhalation",
-      "lung",
-      "organ",
-      "respiration"
-    ]
+    "keywords": ["breath", "breathe", "exhalation", "inhalation", "lung", "organ", "respiration"]
   },
   {
     "char": "🦷",
@@ -3020,18 +2667,7 @@
   {
     "char": "👀",
     "label": "eyes",
-    "keywords": [
-      "body",
-      "eye",
-      "face",
-      "googly",
-      "look",
-      "looking",
-      "omg",
-      "peep",
-      "see",
-      "seeing"
-    ]
+    "keywords": ["body", "eye", "face", "googly", "look", "looking", "omg", "peep", "see", "seeing"]
   },
   { "char": "👁️", "label": "eye", "keywords": ["1", "body", "one"] },
   { "char": "👅", "label": "tongue", "keywords": ["body", "lick", "slurp"] },
@@ -3063,15 +2699,7 @@
   {
     "char": "👶",
     "label": "baby",
-    "keywords": [
-      "babies",
-      "children",
-      "goo",
-      "infant",
-      "newborn",
-      "pregnant",
-      "young"
-    ]
+    "keywords": ["babies", "children", "goo", "infant", "newborn", "pregnant", "young"]
   },
   {
     "char": "🧒",
@@ -3081,15 +2709,7 @@
   {
     "char": "👦",
     "label": "boy",
-    "keywords": [
-      "bright-eyed",
-      "child",
-      "grandson",
-      "kid",
-      "son",
-      "young",
-      "younger"
-    ]
+    "keywords": ["bright-eyed", "child", "grandson", "kid", "son", "young", "younger"]
   },
   {
     "char": "👧",
@@ -3336,15 +2956,7 @@
   {
     "char": "🙅",
     "label": "person gesturing NO",
-    "keywords": [
-      "forbidden",
-      "gesture",
-      "hand",
-      "no",
-      "not",
-      "person",
-      "prohibit"
-    ]
+    "keywords": ["forbidden", "gesture", "hand", "no", "not", "person", "prohibit"]
   },
   {
     "char": "🙅‍♂️",
@@ -3354,28 +2966,12 @@
   {
     "char": "🙅‍♀️",
     "label": "woman gesturing NO",
-    "keywords": [
-      "forbidden",
-      "gesture",
-      "hand",
-      "no",
-      "not",
-      "prohibit",
-      "woman"
-    ]
+    "keywords": ["forbidden", "gesture", "hand", "no", "not", "prohibit", "woman"]
   },
   {
     "char": "🙆",
     "label": "person gesturing OK",
-    "keywords": [
-      "exercise",
-      "gesture",
-      "gesturing",
-      "hand",
-      "ok",
-      "omg",
-      "person"
-    ]
+    "keywords": ["exercise", "gesture", "gesturing", "hand", "ok", "omg", "person"]
   },
   {
     "char": "🙆‍♂️",
@@ -3385,15 +2981,7 @@
   {
     "char": "🙆‍♀️",
     "label": "woman gesturing OK",
-    "keywords": [
-      "exercise",
-      "gesture",
-      "gesturing",
-      "hand",
-      "ok",
-      "omg",
-      "woman"
-    ]
+    "keywords": ["exercise", "gesture", "gesturing", "hand", "ok", "omg", "woman"]
   },
   {
     "char": "💁",
@@ -3686,40 +3274,17 @@
   {
     "char": "🧑‍⚕️",
     "label": "health worker",
-    "keywords": [
-      "doctor",
-      "health",
-      "healthcare",
-      "nurse",
-      "therapist",
-      "worker"
-    ]
+    "keywords": ["doctor", "health", "healthcare", "nurse", "therapist", "worker"]
   },
   {
     "char": "👨‍⚕️",
     "label": "man health worker",
-    "keywords": [
-      "doctor",
-      "health",
-      "healthcare",
-      "man",
-      "nurse",
-      "therapist",
-      "worker"
-    ]
+    "keywords": ["doctor", "health", "healthcare", "man", "nurse", "therapist", "worker"]
   },
   {
     "char": "👩‍⚕️",
     "label": "woman health worker",
-    "keywords": [
-      "doctor",
-      "health",
-      "healthcare",
-      "nurse",
-      "therapist",
-      "woman",
-      "worker"
-    ]
+    "keywords": ["doctor", "health", "healthcare", "nurse", "therapist", "woman", "worker"]
   },
   { "char": "🧑‍🎓", "label": "student", "keywords": ["graduate"] },
   {
@@ -3809,51 +3374,22 @@
   {
     "char": "🧑‍💼",
     "label": "office worker",
-    "keywords": [
-      "architect",
-      "business",
-      "manager",
-      "office",
-      "white-collar",
-      "worker"
-    ]
+    "keywords": ["architect", "business", "manager", "office", "white-collar", "worker"]
   },
   {
     "char": "👨‍💼",
     "label": "man office worker",
-    "keywords": [
-      "architect",
-      "business",
-      "man",
-      "manager",
-      "office",
-      "white-collar",
-      "worker"
-    ]
+    "keywords": ["architect", "business", "man", "manager", "office", "white-collar", "worker"]
   },
   {
     "char": "👩‍💼",
     "label": "woman office worker",
-    "keywords": [
-      "architect",
-      "business",
-      "manager",
-      "office",
-      "white-collar",
-      "woman",
-      "worker"
-    ]
+    "keywords": ["architect", "business", "manager", "office", "white-collar", "woman", "worker"]
   },
   {
     "char": "🧑‍🔬",
     "label": "scientist",
-    "keywords": [
-      "biologist",
-      "chemist",
-      "engineer",
-      "mathematician",
-      "physicist"
-    ]
+    "keywords": ["biologist", "chemist", "engineer", "mathematician", "physicist"]
   },
   {
     "char": "👨‍🔬",
@@ -3889,28 +3425,12 @@
   {
     "char": "👨‍💻",
     "label": "man technologist",
-    "keywords": [
-      "coder",
-      "computer",
-      "developer",
-      "inventor",
-      "man",
-      "software",
-      "technologist"
-    ]
+    "keywords": ["coder", "computer", "developer", "inventor", "man", "software", "technologist"]
   },
   {
     "char": "👩‍💻",
     "label": "woman technologist",
-    "keywords": [
-      "coder",
-      "computer",
-      "developer",
-      "inventor",
-      "software",
-      "technologist",
-      "woman"
-    ]
+    "keywords": ["coder", "computer", "developer", "inventor", "software", "technologist", "woman"]
   },
   {
     "char": "🧑‍🎤",
@@ -3920,28 +3440,12 @@
   {
     "char": "👨‍🎤",
     "label": "man singer",
-    "keywords": [
-      "actor",
-      "entertainer",
-      "man",
-      "rock",
-      "rockstar",
-      "singer",
-      "star"
-    ]
+    "keywords": ["actor", "entertainer", "man", "rock", "rockstar", "singer", "star"]
   },
   {
     "char": "👩‍🎤",
     "label": "woman singer",
-    "keywords": [
-      "actor",
-      "entertainer",
-      "rock",
-      "rockstar",
-      "singer",
-      "star",
-      "woman"
-    ]
+    "keywords": ["actor", "entertainer", "rock", "rockstar", "singer", "star", "woman"]
   },
   { "char": "🧑‍🎨", "label": "artist", "keywords": ["palette"] },
   {
@@ -4136,43 +3640,17 @@
   {
     "char": "🫅",
     "label": "person with crown",
-    "keywords": [
-      "crown",
-      "monarch",
-      "noble",
-      "person",
-      "regal",
-      "royal",
-      "royalty"
-    ]
+    "keywords": ["crown", "monarch", "noble", "person", "regal", "royal", "royalty"]
   },
   {
     "char": "🤴",
     "label": "prince",
-    "keywords": [
-      "crown",
-      "fairy",
-      "fairytale",
-      "fantasy",
-      "king",
-      "royal",
-      "royalty",
-      "tale"
-    ]
+    "keywords": ["crown", "fairy", "fairytale", "fantasy", "king", "royal", "royalty", "tale"]
   },
   {
     "char": "👸",
     "label": "princess",
-    "keywords": [
-      "crown",
-      "fairy",
-      "fairytale",
-      "fantasy",
-      "queen",
-      "royal",
-      "royalty",
-      "tale"
-    ]
+    "keywords": ["crown", "fairy", "fairytale", "fantasy", "queen", "royal", "royalty", "tale"]
   },
   {
     "char": "👳",
@@ -4192,31 +3670,12 @@
   {
     "char": "👲",
     "label": "person with skullcap",
-    "keywords": [
-      "cap",
-      "chinese",
-      "gua",
-      "guapi",
-      "hat",
-      "mao",
-      "person",
-      "pi",
-      "skullcap"
-    ]
+    "keywords": ["cap", "chinese", "gua", "guapi", "hat", "mao", "person", "pi", "skullcap"]
   },
   {
     "char": "🧕",
     "label": "woman with headscarf",
-    "keywords": [
-      "bandana",
-      "head",
-      "headscarf",
-      "hijab",
-      "kerchief",
-      "mantilla",
-      "tichel",
-      "woman"
-    ]
+    "keywords": ["bandana", "head", "headscarf", "hijab", "kerchief", "mantilla", "tichel", "woman"]
   },
   {
     "char": "🤵",
@@ -4261,85 +3720,32 @@
   {
     "char": "🫄",
     "label": "pregnant person",
-    "keywords": [
-      "belly",
-      "bloated",
-      "full",
-      "overeat",
-      "person",
-      "pregnant",
-      "stuffed"
-    ]
+    "keywords": ["belly", "bloated", "full", "overeat", "person", "pregnant", "stuffed"]
   },
   {
     "char": "🤱",
     "label": "breast-feeding",
-    "keywords": [
-      "baby",
-      "breast",
-      "feeding",
-      "mom",
-      "mother",
-      "nursing",
-      "woman"
-    ]
+    "keywords": ["baby", "breast", "feeding", "mom", "mother", "nursing", "woman"]
   },
   {
     "char": "👩‍🍼",
     "label": "woman feeding baby",
-    "keywords": [
-      "baby",
-      "feed",
-      "feeding",
-      "mom",
-      "mother",
-      "nanny",
-      "newborn",
-      "nursing",
-      "woman"
-    ]
+    "keywords": ["baby", "feed", "feeding", "mom", "mother", "nanny", "newborn", "nursing", "woman"]
   },
   {
     "char": "👨‍🍼",
     "label": "man feeding baby",
-    "keywords": [
-      "baby",
-      "dad",
-      "father",
-      "feed",
-      "feeding",
-      "man",
-      "nanny",
-      "newborn",
-      "nursing"
-    ]
+    "keywords": ["baby", "dad", "father", "feed", "feeding", "man", "nanny", "newborn", "nursing"]
   },
   {
     "char": "🧑‍🍼",
     "label": "person feeding baby",
-    "keywords": [
-      "baby",
-      "feed",
-      "feeding",
-      "nanny",
-      "newborn",
-      "nursing",
-      "parent"
-    ]
+    "keywords": ["baby", "feed", "feeding", "nanny", "newborn", "nursing", "parent"]
   },
   {
     "char": "👼",
     "label": "baby angel",
-    "keywords": [
-      "angel",
-      "baby",
-      "church",
-      "face",
-      "fairy",
-      "fairytale",
-      "fantasy",
-      "tale"
-    ]
+    "keywords": ["angel", "baby", "church", "face", "fairy", "fairytale", "fantasy", "tale"]
   },
   {
     "char": "🎅",
@@ -4416,28 +3822,12 @@
   {
     "char": "🦹‍♂️",
     "label": "man supervillain",
-    "keywords": [
-      "bad",
-      "criminal",
-      "evil",
-      "man",
-      "superpower",
-      "supervillain",
-      "villain"
-    ]
+    "keywords": ["bad", "criminal", "evil", "man", "superpower", "supervillain", "villain"]
   },
   {
     "char": "🦹‍♀️",
     "label": "woman supervillain",
-    "keywords": [
-      "bad",
-      "criminal",
-      "evil",
-      "superpower",
-      "supervillain",
-      "villain",
-      "woman"
-    ]
+    "keywords": ["bad", "criminal", "evil", "superpower", "supervillain", "villain", "woman"]
   },
   {
     "char": "🧙",
@@ -4494,15 +3884,7 @@
   {
     "char": "🧚",
     "label": "fairy",
-    "keywords": [
-      "fairytale",
-      "fantasy",
-      "myth",
-      "person",
-      "pixie",
-      "tale",
-      "wings"
-    ]
+    "keywords": ["fairytale", "fantasy", "myth", "person", "pixie", "tale", "wings"]
   },
   {
     "char": "🧚‍♂️",
@@ -4584,15 +3966,7 @@
   {
     "char": "🧜",
     "label": "merperson",
-    "keywords": [
-      "creature",
-      "fairytale",
-      "folklore",
-      "ocean",
-      "sea",
-      "siren",
-      "trident"
-    ]
+    "keywords": ["creature", "fairytale", "folklore", "ocean", "sea", "siren", "trident"]
   },
   {
     "char": "🧜‍♂️",
@@ -4627,15 +4001,7 @@
   {
     "char": "🧝",
     "label": "elf",
-    "keywords": [
-      "elves",
-      "enchantment",
-      "fantasy",
-      "folklore",
-      "magic",
-      "magical",
-      "myth"
-    ]
+    "keywords": ["elves", "enchantment", "fantasy", "folklore", "magic", "magical", "myth"]
   },
   {
     "char": "🧝‍♂️",
@@ -4675,45 +4041,17 @@
   {
     "char": "🧞‍♂️",
     "label": "man genie",
-    "keywords": [
-      "djinn",
-      "fantasy",
-      "genie",
-      "jinn",
-      "lamp",
-      "man",
-      "myth",
-      "rub",
-      "wishes"
-    ]
+    "keywords": ["djinn", "fantasy", "genie", "jinn", "lamp", "man", "myth", "rub", "wishes"]
   },
   {
     "char": "🧞‍♀️",
     "label": "woman genie",
-    "keywords": [
-      "djinn",
-      "fantasy",
-      "genie",
-      "jinn",
-      "lamp",
-      "myth",
-      "rub",
-      "wishes",
-      "woman"
-    ]
+    "keywords": ["djinn", "fantasy", "genie", "jinn", "lamp", "myth", "rub", "wishes", "woman"]
   },
   {
     "char": "🧟",
     "label": "zombie",
-    "keywords": [
-      "apocalypse",
-      "dead",
-      "halloween",
-      "horror",
-      "scary",
-      "undead",
-      "walking"
-    ]
+    "keywords": ["apocalypse", "dead", "halloween", "horror", "scary", "undead", "walking"]
   },
   {
     "char": "🧟‍♂️",
@@ -4753,16 +4091,7 @@
   {
     "char": "🫈",
     "label": "hairy creature",
-    "keywords": [
-      "bigfoot",
-      "cryptid",
-      "forest",
-      "giant",
-      "hairy",
-      "sasquatch",
-      "woodwose",
-      "yeti"
-    ]
+    "keywords": ["bigfoot", "cryptid", "forest", "giant", "hairy", "sasquatch", "woodwose", "yeti"]
   },
   {
     "char": "💆",
@@ -5036,16 +4365,7 @@
   {
     "char": "🧑‍🦯‍➡️",
     "label": "person with white cane: facing right",
-    "keywords": [
-      "accessibility",
-      "blind",
-      "cane",
-      "facing",
-      "person",
-      "probing",
-      "right",
-      "white"
-    ]
+    "keywords": ["accessibility", "blind", "cane", "facing", "person", "probing", "right", "white"]
   },
   {
     "char": "👨‍🦯",
@@ -5055,16 +4375,7 @@
   {
     "char": "👨‍🦯‍➡️",
     "label": "man with white cane: facing right",
-    "keywords": [
-      "accessibility",
-      "blind",
-      "cane",
-      "facing",
-      "man",
-      "probing",
-      "right",
-      "white"
-    ]
+    "keywords": ["accessibility", "blind", "cane", "facing", "man", "probing", "right", "white"]
   },
   {
     "char": "👩‍🦯",
@@ -5074,16 +4385,7 @@
   {
     "char": "👩‍🦯‍➡️",
     "label": "woman with white cane: facing right",
-    "keywords": [
-      "accessibility",
-      "blind",
-      "cane",
-      "facing",
-      "probing",
-      "right",
-      "white",
-      "woman"
-    ]
+    "keywords": ["accessibility", "blind", "cane", "facing", "probing", "right", "white", "woman"]
   },
   {
     "char": "🧑‍🦼",
@@ -5093,14 +4395,7 @@
   {
     "char": "🧑‍🦼‍➡️",
     "label": "person in motorized wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "motorized",
-      "person",
-      "right",
-      "wheelchair"
-    ]
+    "keywords": ["accessibility", "facing", "motorized", "person", "right", "wheelchair"]
   },
   {
     "char": "👨‍🦼",
@@ -5110,14 +4405,7 @@
   {
     "char": "👨‍🦼‍➡️",
     "label": "man in motorized wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "man",
-      "motorized",
-      "right",
-      "wheelchair"
-    ]
+    "keywords": ["accessibility", "facing", "man", "motorized", "right", "wheelchair"]
   },
   {
     "char": "👩‍🦼",
@@ -5127,14 +4415,7 @@
   {
     "char": "👩‍🦼‍➡️",
     "label": "woman in motorized wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "motorized",
-      "right",
-      "wheelchair",
-      "woman"
-    ]
+    "keywords": ["accessibility", "facing", "motorized", "right", "wheelchair", "woman"]
   },
   {
     "char": "🧑‍🦽",
@@ -5144,14 +4425,7 @@
   {
     "char": "🧑‍🦽‍➡️",
     "label": "person in manual wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "manual",
-      "person",
-      "right",
-      "wheelchair"
-    ]
+    "keywords": ["accessibility", "facing", "manual", "person", "right", "wheelchair"]
   },
   {
     "char": "👨‍🦽",
@@ -5161,14 +4435,7 @@
   {
     "char": "👨‍🦽‍➡️",
     "label": "man in manual wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "man",
-      "manual",
-      "right",
-      "wheelchair"
-    ]
+    "keywords": ["accessibility", "facing", "man", "manual", "right", "wheelchair"]
   },
   {
     "char": "👩‍🦽",
@@ -5178,14 +4445,7 @@
   {
     "char": "👩‍🦽‍➡️",
     "label": "woman in manual wheelchair: facing right",
-    "keywords": [
-      "accessibility",
-      "facing",
-      "manual",
-      "right",
-      "wheelchair",
-      "woman"
-    ]
+    "keywords": ["accessibility", "facing", "manual", "right", "wheelchair", "woman"]
   },
   {
     "char": "🏃",
@@ -5460,44 +4720,17 @@
   {
     "char": "🧗",
     "label": "person climbing",
-    "keywords": [
-      "climb",
-      "climber",
-      "climbing",
-      "mountain",
-      "person",
-      "rock",
-      "scale",
-      "up"
-    ]
+    "keywords": ["climb", "climber", "climbing", "mountain", "person", "rock", "scale", "up"]
   },
   {
     "char": "🧗‍♂️",
     "label": "man climbing",
-    "keywords": [
-      "climb",
-      "climber",
-      "climbing",
-      "man",
-      "mountain",
-      "rock",
-      "scale",
-      "up"
-    ]
+    "keywords": ["climb", "climber", "climbing", "man", "mountain", "rock", "scale", "up"]
   },
   {
     "char": "🧗‍♀️",
     "label": "woman climbing",
-    "keywords": [
-      "climb",
-      "climber",
-      "climbing",
-      "mountain",
-      "rock",
-      "scale",
-      "up",
-      "woman"
-    ]
+    "keywords": ["climb", "climber", "climbing", "mountain", "rock", "scale", "up", "woman"]
   },
   {
     "char": "🤺",
@@ -5572,47 +4805,17 @@
   {
     "char": "🏄️",
     "label": "person surfing",
-    "keywords": [
-      "beach",
-      "ocean",
-      "person",
-      "sport",
-      "surf",
-      "surfer",
-      "surfing",
-      "swell",
-      "waves"
-    ]
+    "keywords": ["beach", "ocean", "person", "sport", "surf", "surfer", "surfing", "swell", "waves"]
   },
   {
     "char": "🏄‍♂️",
     "label": "man surfing",
-    "keywords": [
-      "beach",
-      "man",
-      "ocean",
-      "sport",
-      "surf",
-      "surfer",
-      "surfing",
-      "swell",
-      "waves"
-    ]
+    "keywords": ["beach", "man", "ocean", "sport", "surf", "surfer", "surfing", "swell", "waves"]
   },
   {
     "char": "🏄‍♀️",
     "label": "woman surfing",
-    "keywords": [
-      "beach",
-      "ocean",
-      "person",
-      "sport",
-      "surf",
-      "surfer",
-      "surfing",
-      "swell",
-      "waves"
-    ]
+    "keywords": ["beach", "ocean", "person", "sport", "surf", "surfer", "surfing", "swell", "waves"]
   },
   {
     "char": "🚣",
@@ -5674,41 +4877,17 @@
   {
     "char": "🏊️",
     "label": "person swimming",
-    "keywords": [
-      "freestyle",
-      "person",
-      "sport",
-      "swim",
-      "swimmer",
-      "swimming",
-      "triathlon"
-    ]
+    "keywords": ["freestyle", "person", "sport", "swim", "swimmer", "swimming", "triathlon"]
   },
   {
     "char": "🏊‍♂️",
     "label": "man swimming",
-    "keywords": [
-      "freestyle",
-      "man",
-      "sport",
-      "swim",
-      "swimmer",
-      "swimming",
-      "triathlon"
-    ]
+    "keywords": ["freestyle", "man", "sport", "swim", "swimmer", "swimming", "triathlon"]
   },
   {
     "char": "🏊‍♀️",
     "label": "woman swimming",
-    "keywords": [
-      "freestyle",
-      "man",
-      "sport",
-      "swim",
-      "swimmer",
-      "swimming",
-      "triathlon"
-    ]
+    "keywords": ["freestyle", "man", "sport", "swim", "swimmer", "swimming", "triathlon"]
   },
   {
     "char": "⛹️",
@@ -5964,69 +5143,27 @@
   {
     "char": "🤼‍♂️",
     "label": "men wrestling",
-    "keywords": [
-      "combat",
-      "duel",
-      "grapple",
-      "men",
-      "ring",
-      "tournament",
-      "wrestle",
-      "wrestling"
-    ]
+    "keywords": ["combat", "duel", "grapple", "men", "ring", "tournament", "wrestle", "wrestling"]
   },
   {
     "char": "🤼‍♀️",
     "label": "women wrestling",
-    "keywords": [
-      "combat",
-      "duel",
-      "grapple",
-      "ring",
-      "tournament",
-      "women",
-      "wrestle",
-      "wrestling"
-    ]
+    "keywords": ["combat", "duel", "grapple", "ring", "tournament", "women", "wrestle", "wrestling"]
   },
   {
     "char": "🤽",
     "label": "person playing water polo",
-    "keywords": [
-      "person",
-      "playing",
-      "polo",
-      "sport",
-      "swimming",
-      "water",
-      "waterpolo"
-    ]
+    "keywords": ["person", "playing", "polo", "sport", "swimming", "water", "waterpolo"]
   },
   {
     "char": "🤽‍♂️",
     "label": "man playing water polo",
-    "keywords": [
-      "man",
-      "playing",
-      "polo",
-      "sport",
-      "swimming",
-      "water",
-      "waterpolo"
-    ]
+    "keywords": ["man", "playing", "polo", "sport", "swimming", "water", "waterpolo"]
   },
   {
     "char": "🤽‍♀️",
     "label": "woman playing water polo",
-    "keywords": [
-      "playing",
-      "polo",
-      "sport",
-      "swimming",
-      "water",
-      "waterpolo",
-      "woman"
-    ]
+    "keywords": ["playing", "polo", "sport", "swimming", "water", "waterpolo", "woman"]
   },
   {
     "char": "🤾",
@@ -6586,16 +5723,7 @@
   {
     "char": "👥",
     "label": "busts in silhouette",
-    "keywords": [
-      "bff",
-      "bust",
-      "busts",
-      "everyone",
-      "friend",
-      "friends",
-      "people",
-      "silhouette"
-    ]
+    "keywords": ["bff", "bust", "busts", "everyone", "friend", "friends", "people", "silhouette"]
   },
   {
     "char": "🫂",
@@ -6753,15 +5881,7 @@
   {
     "char": "🐈‍⬛",
     "label": "black cat",
-    "keywords": [
-      "animal",
-      "black",
-      "cat",
-      "feline",
-      "halloween",
-      "meow",
-      "unlucky"
-    ]
+    "keywords": ["animal", "black", "cat", "feline", "halloween", "meow", "unlucky"]
   },
   {
     "char": "🦁",
@@ -6798,15 +5918,7 @@
   {
     "char": "🐴",
     "label": "horse face",
-    "keywords": [
-      "animal",
-      "dressage",
-      "equine",
-      "face",
-      "farm",
-      "horse",
-      "horses"
-    ]
+    "keywords": ["animal", "dressage", "equine", "face", "farm", "horse", "horses"]
   },
   {
     "char": "🫎",
@@ -6816,15 +5928,7 @@
   {
     "char": "🫏",
     "label": "donkey",
-    "keywords": [
-      "animal",
-      "ass",
-      "burro",
-      "hinny",
-      "mammal",
-      "mule",
-      "stubborn"
-    ]
+    "keywords": ["animal", "ass", "burro", "hinny", "mammal", "mule", "stubborn"]
   },
   {
     "char": "🐎",
@@ -6883,16 +5987,7 @@
   {
     "char": "🐑",
     "label": "ewe",
-    "keywords": [
-      "animal",
-      "baa",
-      "farm",
-      "female",
-      "fluffy",
-      "lamb",
-      "sheep",
-      "wool"
-    ]
+    "keywords": ["animal", "baa", "farm", "female", "fluffy", "lamb", "sheep", "wool"]
   },
   {
     "char": "🐐",
@@ -6907,15 +6002,7 @@
   {
     "char": "🐫",
     "label": "two-hump camel",
-    "keywords": [
-      "animal",
-      "bactrian",
-      "camel",
-      "desert",
-      "hump",
-      "two",
-      "two-hump"
-    ]
+    "keywords": ["animal", "bactrian", "camel", "desert", "hump", "two", "two-hump"]
   },
   {
     "char": "🦙",
@@ -6962,15 +6049,7 @@
   {
     "char": "🐨",
     "label": "koala",
-    "keywords": [
-      "animal",
-      "australia",
-      "bear",
-      "down",
-      "face",
-      "marsupial",
-      "under"
-    ]
+    "keywords": ["animal", "australia", "bear", "down", "face", "marsupial", "under"]
   },
   { "char": "🐼", "label": "panda", "keywords": ["animal", "bamboo", "face"] },
   { "char": "🦥", "label": "sloth", "keywords": ["lazy", "slow"] },
@@ -7023,15 +6102,7 @@
   {
     "char": "🐥",
     "label": "front-facing baby chick",
-    "keywords": [
-      "animal",
-      "baby",
-      "bird",
-      "chick",
-      "front-facing",
-      "newborn",
-      "ornithology"
-    ]
+    "keywords": ["animal", "baby", "bird", "chick", "front-facing", "newborn", "ornithology"]
   },
   { "char": "🐦️", "label": "bird", "keywords": ["animal", "ornithology"] },
   {
@@ -7288,30 +6359,13 @@
   {
     "char": "🐝",
     "label": "honeybee",
-    "keywords": [
-      "animal",
-      "bee",
-      "bumblebee",
-      "honey",
-      "insect",
-      "nature",
-      "spring"
-    ]
+    "keywords": ["animal", "bee", "bumblebee", "honey", "insect", "nature", "spring"]
   },
   { "char": "🪲", "label": "beetle", "keywords": ["animal", "bug", "insect"] },
   {
     "char": "🐞",
     "label": "lady beetle",
-    "keywords": [
-      "animal",
-      "beetle",
-      "garden",
-      "insect",
-      "lady",
-      "ladybird",
-      "ladybug",
-      "nature"
-    ]
+    "keywords": ["animal", "beetle", "garden", "insect", "lady", "ladybird", "ladybug", "nature"]
   },
   {
     "char": "🦗",
@@ -7333,15 +6387,7 @@
   {
     "char": "🦟",
     "label": "mosquito",
-    "keywords": [
-      "bite",
-      "disease",
-      "fever",
-      "insect",
-      "malaria",
-      "pest",
-      "virus"
-    ]
+    "keywords": ["bite", "disease", "fever", "insect", "malaria", "pest", "virus"]
   },
   {
     "char": "🪰",
@@ -7361,15 +6407,7 @@
   {
     "char": "💐",
     "label": "bouquet",
-    "keywords": [
-      "anniversary",
-      "birthday",
-      "date",
-      "flower",
-      "love",
-      "plant",
-      "romance"
-    ]
+    "keywords": ["anniversary", "birthday", "date", "flower", "love", "plant", "romance"]
   },
   {
     "char": "🌸",
@@ -7380,30 +6418,13 @@
   {
     "char": "🪷",
     "label": "lotus",
-    "keywords": [
-      "beauty",
-      "buddhism",
-      "calm",
-      "flower",
-      "hinduism",
-      "peace",
-      "purity",
-      "serenity"
-    ]
+    "keywords": ["beauty", "buddhism", "calm", "flower", "hinduism", "peace", "purity", "serenity"]
   },
   { "char": "🏵️", "label": "rosette", "keywords": ["plant"] },
   {
     "char": "🌹",
     "label": "rose",
-    "keywords": [
-      "beauty",
-      "elegant",
-      "flower",
-      "love",
-      "plant",
-      "red",
-      "valentine"
-    ]
+    "keywords": ["beauty", "elegant", "flower", "love", "plant", "red", "valentine"]
   },
   {
     "char": "🥀",
@@ -7453,15 +6474,7 @@
   {
     "char": "🪴",
     "label": "potted plant",
-    "keywords": [
-      "decor",
-      "grow",
-      "house",
-      "nurturing",
-      "plant",
-      "pot",
-      "potted"
-    ]
+    "keywords": ["decor", "grow", "house", "nurturing", "plant", "pot", "potted"]
   },
   {
     "char": "🌲",
@@ -7493,16 +6506,7 @@
   {
     "char": "🍀",
     "label": "four leaf clover",
-    "keywords": [
-      "4",
-      "clover",
-      "four",
-      "four-leaf",
-      "irish",
-      "leaf",
-      "lucky",
-      "plant"
-    ]
+    "keywords": ["4", "clover", "four", "four-leaf", "irish", "leaf", "lucky", "plant"]
   },
   {
     "char": "🍁",
@@ -7608,15 +6612,7 @@
   {
     "char": "🫐",
     "label": "blueberries",
-    "keywords": [
-      "berries",
-      "berry",
-      "bilberry",
-      "blue",
-      "blueberry",
-      "food",
-      "fruit"
-    ]
+    "keywords": ["berries", "berry", "bilberry", "blue", "blueberry", "food", "fruit"]
   },
   {
     "char": "🥝",
@@ -7653,17 +6649,7 @@
   {
     "char": "🥬",
     "label": "leafy green",
-    "keywords": [
-      "bok",
-      "burgers",
-      "cabbage",
-      "choy",
-      "green",
-      "kale",
-      "leafy",
-      "lettuce",
-      "salad"
-    ]
+    "keywords": ["bok", "burgers", "cabbage", "choy", "green", "kale", "leafy", "lettuce", "salad"]
   },
   { "char": "🥦", "label": "broccoli", "keywords": ["cabbage", "wild"] },
   { "char": "🧄", "label": "garlic", "keywords": ["flavoring"] },
@@ -7739,15 +6725,7 @@
   {
     "char": "🍞",
     "label": "bread",
-    "keywords": [
-      "carbs",
-      "food",
-      "grain",
-      "loaf",
-      "restaurant",
-      "toast",
-      "wheat"
-    ]
+    "keywords": ["carbs", "food", "grain", "loaf", "restaurant", "toast", "wheat"]
   },
   {
     "char": "🥐",
@@ -7785,15 +6763,7 @@
   {
     "char": "🍗",
     "label": "poultry leg",
-    "keywords": [
-      "bone",
-      "chicken",
-      "drumstick",
-      "hungry",
-      "leg",
-      "poultry",
-      "turkey"
-    ]
+    "keywords": ["bone", "chicken", "drumstick", "hungry", "leg", "poultry", "turkey"]
   },
   {
     "char": "🥩",
@@ -7871,15 +6841,7 @@
   {
     "char": "🥣",
     "label": "bowl with spoon",
-    "keywords": [
-      "bowl",
-      "breakfast",
-      "cereal",
-      "congee",
-      "oatmeal",
-      "porridge",
-      "spoon"
-    ]
+    "keywords": ["bowl", "breakfast", "cereal", "congee", "oatmeal", "porridge", "spoon"]
   },
   {
     "char": "🥗",
@@ -7891,15 +6853,7 @@
   {
     "char": "🧂",
     "label": "salt",
-    "keywords": [
-      "condiment",
-      "flavor",
-      "mad",
-      "salty",
-      "shaker",
-      "taste",
-      "upset"
-    ]
+    "keywords": ["condiment", "flavor", "mad", "salty", "shaker", "taste", "upset"]
   },
   {
     "char": "🥫",
@@ -7930,16 +6884,7 @@
   {
     "char": "🍜",
     "label": "steaming bowl",
-    "keywords": [
-      "bowl",
-      "chopsticks",
-      "food",
-      "noodle",
-      "pho",
-      "ramen",
-      "soup",
-      "steaming"
-    ]
+    "keywords": ["bowl", "chopsticks", "food", "noodle", "pho", "ramen", "soup", "steaming"]
   },
   {
     "char": "🍝",
@@ -7990,15 +6935,7 @@
   {
     "char": "🥡",
     "label": "takeout box",
-    "keywords": [
-      "box",
-      "chopsticks",
-      "delivery",
-      "food",
-      "oyster",
-      "pail",
-      "takeout"
-    ]
+    "keywords": ["box", "chopsticks", "delivery", "food", "oyster", "pail", "takeout"]
   },
   {
     "char": "🍦",
@@ -8038,16 +6975,7 @@
   {
     "char": "🎂",
     "label": "birthday cake",
-    "keywords": [
-      "bday",
-      "birthday",
-      "cake",
-      "celebration",
-      "dessert",
-      "happy",
-      "pastry",
-      "sweet"
-    ]
+    "keywords": ["bday", "birthday", "cake", "celebration", "dessert", "happy", "pastry", "sweet"]
   },
   {
     "char": "🍰",
@@ -8062,41 +6990,17 @@
   {
     "char": "🥧",
     "label": "pie",
-    "keywords": [
-      "apple",
-      "filling",
-      "fruit",
-      "meat",
-      "pastry",
-      "pumpkin",
-      "slice"
-    ]
+    "keywords": ["apple", "filling", "fruit", "meat", "pastry", "pumpkin", "slice"]
   },
   {
     "char": "🍫",
     "label": "chocolate bar",
-    "keywords": [
-      "bar",
-      "candy",
-      "chocolate",
-      "dessert",
-      "halloween",
-      "sweet",
-      "tooth"
-    ]
+    "keywords": ["bar", "candy", "chocolate", "dessert", "halloween", "sweet", "tooth"]
   },
   {
     "char": "🍬",
     "label": "candy",
-    "keywords": [
-      "cavities",
-      "dessert",
-      "halloween",
-      "restaurant",
-      "sweet",
-      "tooth",
-      "wrapper"
-    ]
+    "keywords": ["cavities", "dessert", "halloween", "restaurant", "sweet", "tooth", "wrapper"]
   },
   {
     "char": "🍭",
@@ -8111,31 +7015,12 @@
   {
     "char": "🍯",
     "label": "honey pot",
-    "keywords": [
-      "barrel",
-      "bear",
-      "food",
-      "honey",
-      "honeypot",
-      "jar",
-      "pot",
-      "sweet"
-    ]
+    "keywords": ["barrel", "bear", "food", "honey", "honeypot", "jar", "pot", "sweet"]
   },
   {
     "char": "🍼",
     "label": "baby bottle",
-    "keywords": [
-      "babies",
-      "baby",
-      "birth",
-      "born",
-      "bottle",
-      "drink",
-      "infant",
-      "milk",
-      "newborn"
-    ]
+    "keywords": ["babies", "baby", "birth", "born", "bottle", "drink", "infant", "milk", "newborn"]
   },
   {
     "char": "🥛",
@@ -8166,15 +7051,7 @@
   {
     "char": "🍵",
     "label": "teacup without handle",
-    "keywords": [
-      "beverage",
-      "cup",
-      "drink",
-      "handle",
-      "oolong",
-      "tea",
-      "teacup"
-    ]
+    "keywords": ["beverage", "cup", "drink", "handle", "oolong", "tea", "teacup"]
   },
   {
     "char": "🍶",
@@ -8286,15 +7163,7 @@
   {
     "char": "🥃",
     "label": "tumbler glass",
-    "keywords": [
-      "glass",
-      "liquor",
-      "scotch",
-      "shot",
-      "tumbler",
-      "whiskey",
-      "whisky"
-    ]
+    "keywords": ["glass", "liquor", "scotch", "shot", "tumbler", "whiskey", "whisky"]
   },
   {
     "char": "🫗",
@@ -8315,16 +7184,7 @@
   {
     "char": "🥤",
     "label": "cup with straw",
-    "keywords": [
-      "cup",
-      "drink",
-      "juice",
-      "malt",
-      "soda",
-      "soft",
-      "straw",
-      "water"
-    ]
+    "keywords": ["cup", "drink", "juice", "malt", "soda", "soft", "straw", "water"]
   },
   {
     "char": "🧋",
@@ -8374,15 +7234,7 @@
   {
     "char": "🔪",
     "label": "kitchen knife",
-    "keywords": [
-      "chef",
-      "cooking",
-      "hocho",
-      "kitchen",
-      "knife",
-      "tool",
-      "weapon"
-    ]
+    "keywords": ["chef", "cooking", "hocho", "kitchen", "knife", "tool", "weapon"]
   },
   {
     "char": "🫙",
@@ -8392,28 +7244,12 @@
   {
     "char": "🏺",
     "label": "amphora",
-    "keywords": [
-      "aquarius",
-      "cooking",
-      "drink",
-      "jug",
-      "tool",
-      "weapon",
-      "zodiac"
-    ]
+    "keywords": ["aquarius", "cooking", "drink", "jug", "tool", "weapon", "zodiac"]
   },
   {
     "char": "🌍️",
     "label": "globe showing Europe-Africa",
-    "keywords": [
-      "africa",
-      "earth",
-      "europe",
-      "europe-africa",
-      "globe",
-      "showing",
-      "world"
-    ]
+    "keywords": ["africa", "earth", "europe", "europe-africa", "globe", "showing", "world"]
   },
   {
     "char": "🌎️",
@@ -8423,28 +7259,12 @@
   {
     "char": "🌏️",
     "label": "globe showing Asia-Australia",
-    "keywords": [
-      "asia",
-      "asia-australia",
-      "australia",
-      "earth",
-      "globe",
-      "showing",
-      "world"
-    ]
+    "keywords": ["asia", "asia-australia", "australia", "earth", "globe", "showing", "world"]
   },
   {
     "char": "🌐",
     "label": "globe with meridians",
-    "keywords": [
-      "earth",
-      "globe",
-      "internet",
-      "meridians",
-      "web",
-      "world",
-      "worldwide"
-    ]
+    "keywords": ["earth", "globe", "internet", "meridians", "web", "world", "worldwide"]
   },
   { "char": "🗺️", "label": "world map", "keywords": ["map", "world"] },
   { "char": "🗾", "label": "map of Japan", "keywords": ["japan", "map"] },
@@ -8462,15 +7282,7 @@
   {
     "char": "🛘",
     "label": "landslide",
-    "keywords": [
-      "avalanche",
-      "danger",
-      "disaster",
-      "earthquake",
-      "mountain",
-      "mudslide",
-      "rocks"
-    ]
+    "keywords": ["avalanche", "danger", "disaster", "earthquake", "mountain", "mudslide", "rocks"]
   },
   {
     "char": "🌋",
@@ -8693,16 +7505,7 @@
   {
     "char": "🛝",
     "label": "playground slide",
-    "keywords": [
-      "amusement",
-      "park",
-      "play",
-      "playground",
-      "playing",
-      "slide",
-      "sliding",
-      "theme"
-    ]
+    "keywords": ["amusement", "park", "play", "playground", "playing", "slide", "sliding", "theme"]
   },
   {
     "char": "🎡",
@@ -8723,28 +7526,12 @@
   {
     "char": "🚂",
     "label": "locomotive",
-    "keywords": [
-      "caboose",
-      "engine",
-      "railway",
-      "steam",
-      "train",
-      "trains",
-      "travel"
-    ]
+    "keywords": ["caboose", "engine", "railway", "steam", "train", "trains", "travel"]
   },
   {
     "char": "🚃",
     "label": "railway car",
-    "keywords": [
-      "car",
-      "electric",
-      "railway",
-      "train",
-      "tram",
-      "travel",
-      "trolleybus"
-    ]
+    "keywords": ["car", "electric", "railway", "train", "tram", "travel", "trolleybus"]
   },
   {
     "char": "🚄",
@@ -8829,16 +7616,7 @@
   {
     "char": "🚖",
     "label": "oncoming taxi",
-    "keywords": [
-      "cab",
-      "cabbie",
-      "cars",
-      "drove",
-      "hail",
-      "oncoming",
-      "taxi",
-      "yellow"
-    ]
+    "keywords": ["cab", "cabbie", "cars", "drove", "hail", "oncoming", "taxi", "yellow"]
   },
   {
     "char": "🚗",
@@ -8853,28 +7631,12 @@
   {
     "char": "🚙",
     "label": "sport utility vehicle",
-    "keywords": [
-      "car",
-      "drive",
-      "recreational",
-      "sport",
-      "sportutility",
-      "utility",
-      "vehicle"
-    ]
+    "keywords": ["car", "drive", "recreational", "sport", "sportutility", "utility", "vehicle"]
   },
   {
     "char": "🛻",
     "label": "pickup truck",
-    "keywords": [
-      "automobile",
-      "car",
-      "flatbed",
-      "pick-up",
-      "pickup",
-      "transportation",
-      "truck"
-    ]
+    "keywords": ["automobile", "car", "flatbed", "pick-up", "pickup", "transportation", "truck"]
   },
   {
     "char": "🚚",
@@ -8884,16 +7646,7 @@
   {
     "char": "🚛",
     "label": "articulated lorry",
-    "keywords": [
-      "articulated",
-      "car",
-      "drive",
-      "lorry",
-      "move",
-      "semi",
-      "truck",
-      "vehicle"
-    ]
+    "keywords": ["articulated", "car", "drive", "lorry", "move", "semi", "truck", "vehicle"]
   },
   { "char": "🚜", "label": "tractor", "keywords": ["vehicle"] },
   { "char": "🏎️", "label": "racing car", "keywords": ["car", "racing", "zoom"] },
@@ -8917,17 +7670,7 @@
   {
     "char": "🚲️",
     "label": "bicycle",
-    "keywords": [
-      "bike",
-      "class",
-      "cycle",
-      "cycling",
-      "cyclist",
-      "gang",
-      "ride",
-      "spin",
-      "spinning"
-    ]
+    "keywords": ["bike", "class", "cycle", "cycling", "cyclist", "gang", "ride", "spin", "spinning"]
   },
   { "char": "🛴", "label": "kick scooter", "keywords": ["kick", "scooter"] },
   {
@@ -8951,15 +7694,7 @@
   {
     "char": "⛽️",
     "label": "fuel pump",
-    "keywords": [
-      "diesel",
-      "fuel",
-      "fuelpump",
-      "gas",
-      "gasoline",
-      "pump",
-      "station"
-    ]
+    "keywords": ["diesel", "fuel", "fuelpump", "gas", "gasoline", "pump", "station"]
   },
   {
     "char": "🛞",
@@ -8984,15 +7719,7 @@
   {
     "char": "🚥",
     "label": "horizontal traffic light",
-    "keywords": [
-      "horizontal",
-      "intersection",
-      "light",
-      "signal",
-      "stop",
-      "stoplight",
-      "traffic"
-    ]
+    "keywords": ["horizontal", "intersection", "light", "signal", "stop", "stoplight", "traffic"]
   },
   {
     "char": "🚦",
@@ -9041,15 +7768,7 @@
   {
     "char": "🚤",
     "label": "speedboat",
-    "keywords": [
-      "billionaire",
-      "boat",
-      "lake",
-      "luxury",
-      "millionaire",
-      "summer",
-      "travel"
-    ]
+    "keywords": ["billionaire", "boat", "lake", "luxury", "millionaire", "summer", "travel"]
   },
   { "char": "🛳️", "label": "passenger ship", "keywords": ["passenger", "ship"] },
   { "char": "⛴️", "label": "ferry", "keywords": ["boat", "passenger"] },
@@ -9076,27 +7795,12 @@
   {
     "char": "🛫",
     "label": "airplane departure",
-    "keywords": [
-      "aeroplane",
-      "airplane",
-      "check-in",
-      "departure",
-      "departures",
-      "plane"
-    ]
+    "keywords": ["aeroplane", "airplane", "check-in", "departure", "departures", "plane"]
   },
   {
     "char": "🛬",
     "label": "airplane arrival",
-    "keywords": [
-      "aeroplane",
-      "airplane",
-      "arrival",
-      "arrivals",
-      "arriving",
-      "landing",
-      "plane"
-    ]
+    "keywords": ["aeroplane", "airplane", "arrival", "arrivals", "arriving", "landing", "plane"]
   },
   {
     "char": "🪂",
@@ -9153,17 +7857,7 @@
   {
     "char": "⏳️",
     "label": "hourglass not done",
-    "keywords": [
-      "done",
-      "flowing",
-      "hourglass",
-      "hours",
-      "not",
-      "sand",
-      "timer",
-      "waiting",
-      "yolo"
-    ]
+    "keywords": ["done", "flowing", "hourglass", "hours", "not", "sand", "timer", "waiting", "yolo"]
   },
   { "char": "⌚️", "label": "watch", "keywords": ["clock", "time"] },
   {
@@ -9394,16 +8088,7 @@
   {
     "char": "🌟",
     "label": "glowing star",
-    "keywords": [
-      "glittery",
-      "glow",
-      "glowing",
-      "night",
-      "shining",
-      "sparkle",
-      "star",
-      "win"
-    ]
+    "keywords": ["glittery", "glow", "glowing", "night", "shining", "sparkle", "star", "win"]
   },
   {
     "char": "🌠",
@@ -9541,30 +8226,12 @@
   {
     "char": "💧",
     "label": "droplet",
-    "keywords": [
-      "cold",
-      "comic",
-      "drop",
-      "nature",
-      "sad",
-      "sweat",
-      "tear",
-      "water",
-      "weather"
-    ]
+    "keywords": ["cold", "comic", "drop", "nature", "sad", "sweat", "tear", "water", "weather"]
   },
   {
     "char": "🌊",
     "label": "water wave",
-    "keywords": [
-      "nature",
-      "ocean",
-      "surf",
-      "surfer",
-      "surfing",
-      "water",
-      "wave"
-    ]
+    "keywords": ["nature", "ocean", "surf", "surfer", "surfing", "water", "wave"]
   },
   {
     "char": "🎃",
@@ -9589,16 +8256,7 @@
   {
     "char": "🧨",
     "label": "firecracker",
-    "keywords": [
-      "dynamite",
-      "explosive",
-      "fire",
-      "fireworks",
-      "light",
-      "pop",
-      "popping",
-      "spark"
-    ]
+    "keywords": ["dynamite", "explosive", "fire", "fireworks", "light", "pop", "popping", "spark"]
   },
   {
     "char": "✨️",
@@ -9629,14 +8287,7 @@
   {
     "char": "🎊",
     "label": "confetti ball",
-    "keywords": [
-      "ball",
-      "celebrate",
-      "celebration",
-      "confetti",
-      "party",
-      "woohoo"
-    ]
+    "keywords": ["ball", "celebrate", "celebration", "confetti", "party", "woohoo"]
   },
   {
     "char": "🎋",
@@ -9646,14 +8297,7 @@
   {
     "char": "🎍",
     "label": "pine decoration",
-    "keywords": [
-      "bamboo",
-      "celebration",
-      "decoration",
-      "japanese",
-      "pine",
-      "plant"
-    ]
+    "keywords": ["bamboo", "celebration", "decoration", "japanese", "pine", "plant"]
   },
   {
     "char": "🎎",
@@ -9678,17 +8322,7 @@
   {
     "char": "🧧",
     "label": "red envelope",
-    "keywords": [
-      "envelope",
-      "gift",
-      "good",
-      "hóngbāo",
-      "lai",
-      "luck",
-      "money",
-      "red",
-      "see"
-    ]
+    "keywords": ["envelope", "gift", "good", "hóngbāo", "lai", "luck", "money", "red", "see"]
   },
   { "char": "🎀", "label": "ribbon", "keywords": ["celebration"] },
   {
@@ -9725,16 +8359,7 @@
   {
     "char": "🏆️",
     "label": "trophy",
-    "keywords": [
-      "champion",
-      "champs",
-      "prize",
-      "slay",
-      "sport",
-      "victory",
-      "win",
-      "winning"
-    ]
+    "keywords": ["champion", "champs", "prize", "slay", "sport", "victory", "win", "winning"]
   },
   {
     "char": "🏅",
@@ -9817,17 +8442,7 @@
   {
     "char": "🏓",
     "label": "ping pong",
-    "keywords": [
-      "ball",
-      "bat",
-      "game",
-      "paddle",
-      "ping",
-      "pingpong",
-      "pong",
-      "table",
-      "tennis"
-    ]
+    "keywords": ["ball", "bat", "game", "paddle", "ping", "pingpong", "pong", "table", "tennis"]
   },
   {
     "char": "🏸",
@@ -9880,30 +8495,14 @@
   {
     "char": "🎯",
     "label": "bullseye",
-    "keywords": [
-      "bull",
-      "dart",
-      "direct",
-      "entertainment",
-      "game",
-      "hit",
-      "target"
-    ]
+    "keywords": ["bull", "dart", "direct", "entertainment", "game", "hit", "target"]
   },
   { "char": "🪀", "label": "yo-yo", "keywords": ["fluctuate", "toy"] },
   { "char": "🪁", "label": "kite", "keywords": ["fly", "soar"] },
   {
     "char": "🔫",
     "label": "water pistol",
-    "keywords": [
-      "gun",
-      "handgun",
-      "pistol",
-      "revolver",
-      "tool",
-      "water",
-      "weapon"
-    ]
+    "keywords": ["gun", "handgun", "pistol", "revolver", "tool", "water", "weapon"]
   },
   {
     "char": "🎱",
@@ -9944,15 +8543,7 @@
   {
     "char": "🎰",
     "label": "slot machine",
-    "keywords": [
-      "casino",
-      "gamble",
-      "gambling",
-      "game",
-      "machine",
-      "slot",
-      "slots"
-    ]
+    "keywords": ["casino", "gamble", "gambling", "game", "machine", "slot", "slots"]
   },
   {
     "char": "🎲",
@@ -10252,42 +8843,17 @@
   {
     "char": "👛",
     "label": "purse",
-    "keywords": [
-      "clothes",
-      "clothing",
-      "coin",
-      "dress",
-      "fancy",
-      "handbag",
-      "shopping"
-    ]
+    "keywords": ["clothes", "clothing", "coin", "dress", "fancy", "handbag", "shopping"]
   },
   {
     "char": "👜",
     "label": "handbag",
-    "keywords": [
-      "bag",
-      "clothes",
-      "clothing",
-      "dress",
-      "lady",
-      "purse",
-      "shopping"
-    ]
+    "keywords": ["bag", "clothes", "clothing", "dress", "lady", "purse", "shopping"]
   },
   {
     "char": "👝",
     "label": "clutch bag",
-    "keywords": [
-      "bag",
-      "clothes",
-      "clothing",
-      "clutch",
-      "dress",
-      "handbag",
-      "pouch",
-      "purse"
-    ]
+    "keywords": ["bag", "clothes", "clothing", "clutch", "dress", "handbag", "pouch", "purse"]
   },
   {
     "char": "🛍️",
@@ -10297,30 +8863,12 @@
   {
     "char": "🎒",
     "label": "backpack",
-    "keywords": [
-      "backpacking",
-      "bag",
-      "bookbag",
-      "education",
-      "rucksack",
-      "satchel",
-      "school"
-    ]
+    "keywords": ["backpacking", "bag", "bookbag", "education", "rucksack", "satchel", "school"]
   },
   {
     "char": "🩴",
     "label": "thong sandal",
-    "keywords": [
-      "beach",
-      "flip",
-      "flop",
-      "sandal",
-      "sandals",
-      "shoe",
-      "thong",
-      "thongs",
-      "zōri"
-    ]
+    "keywords": ["beach", "flip", "flop", "sandal", "sandals", "shoe", "thong", "thongs", "zōri"]
   },
   {
     "char": "👞",
@@ -10359,28 +8907,12 @@
   {
     "char": "🥾",
     "label": "hiking boot",
-    "keywords": [
-      "backpacking",
-      "boot",
-      "brown",
-      "camping",
-      "hiking",
-      "outdoors",
-      "shoe"
-    ]
+    "keywords": ["backpacking", "boot", "brown", "camping", "hiking", "outdoors", "shoe"]
   },
   {
     "char": "🥿",
     "label": "flat shoe",
-    "keywords": [
-      "ballet",
-      "comfy",
-      "flat",
-      "flats",
-      "shoe",
-      "slip-on",
-      "slipper"
-    ]
+    "keywords": ["ballet", "comfy", "flat", "flats", "shoe", "slip-on", "slipper"]
   },
   {
     "char": "👠",
@@ -10433,57 +8965,22 @@
   {
     "char": "👑",
     "label": "crown",
-    "keywords": [
-      "clothing",
-      "family",
-      "king",
-      "medieval",
-      "queen",
-      "royal",
-      "royalty",
-      "win"
-    ]
+    "keywords": ["clothing", "family", "king", "medieval", "queen", "royal", "royalty", "win"]
   },
   {
     "char": "👒",
     "label": "woman’s hat",
-    "keywords": [
-      "clothes",
-      "clothing",
-      "garden",
-      "hat",
-      "hats",
-      "party",
-      "woman",
-      "woman’s"
-    ]
+    "keywords": ["clothes", "clothing", "garden", "hat", "hats", "party", "woman", "woman’s"]
   },
   {
     "char": "🎩",
     "label": "top hat",
-    "keywords": [
-      "clothes",
-      "clothing",
-      "fancy",
-      "formal",
-      "hat",
-      "magic",
-      "top",
-      "tophat"
-    ]
+    "keywords": ["clothes", "clothing", "fancy", "formal", "hat", "magic", "top", "tophat"]
   },
   {
     "char": "🎓️",
     "label": "graduation cap",
-    "keywords": [
-      "cap",
-      "celebration",
-      "clothing",
-      "education",
-      "graduation",
-      "hat",
-      "scholar"
-    ]
+    "keywords": ["cap", "celebration", "clothing", "education", "graduation", "hat", "scholar"]
   },
   {
     "char": "🧢",
@@ -10527,16 +9024,7 @@
   {
     "char": "💎",
     "label": "gem stone",
-    "keywords": [
-      "diamond",
-      "engagement",
-      "gem",
-      "jewel",
-      "money",
-      "romance",
-      "stone",
-      "wedding"
-    ]
+    "keywords": ["diamond", "engagement", "gem", "jewel", "money", "romance", "stone", "wedding"]
   },
   {
     "char": "🔇",
@@ -10641,14 +9129,7 @@
   {
     "char": "🪗",
     "label": "accordion",
-    "keywords": [
-      "box",
-      "concertina",
-      "instrument",
-      "music",
-      "squeeze",
-      "squeezebox"
-    ]
+    "keywords": ["box", "concertina", "instrument", "music", "squeeze", "squeezebox"]
   },
   {
     "char": "🎸",
@@ -10790,15 +9271,7 @@
   {
     "char": "🎥",
     "label": "movie camera",
-    "keywords": [
-      "bollywood",
-      "camera",
-      "cinema",
-      "film",
-      "hollywood",
-      "movie",
-      "record"
-    ]
+    "keywords": ["bollywood", "camera", "cinema", "film", "hollywood", "movie", "record"]
   },
   {
     "char": "🎞️",
@@ -10984,16 +9457,7 @@
   {
     "char": "🪙",
     "label": "coin",
-    "keywords": [
-      "dollar",
-      "euro",
-      "gold",
-      "metal",
-      "money",
-      "rich",
-      "silver",
-      "treasure"
-    ]
+    "keywords": ["dollar", "euro", "gold", "metal", "money", "rich", "silver", "treasure"]
   },
   {
     "char": "💰️",
@@ -11020,17 +9484,7 @@
   {
     "char": "🪎",
     "label": "treasure chest",
-    "keywords": [
-      "gem",
-      "gold",
-      "jewels",
-      "loot",
-      "money",
-      "prize",
-      "silver",
-      "valuables",
-      "wealth"
-    ]
+    "keywords": ["gem", "gold", "jewels", "loot", "money", "prize", "silver", "valuables", "wealth"]
   },
   {
     "char": "💴",
@@ -11040,30 +9494,12 @@
   {
     "char": "💵",
     "label": "dollar banknote",
-    "keywords": [
-      "bank",
-      "banknote",
-      "bill",
-      "currency",
-      "dollar",
-      "money",
-      "note"
-    ]
+    "keywords": ["bank", "banknote", "bill", "currency", "dollar", "money", "note"]
   },
   {
     "char": "💶",
     "label": "euro banknote",
-    "keywords": [
-      "100",
-      "bank",
-      "banknote",
-      "bill",
-      "currency",
-      "euro",
-      "money",
-      "note",
-      "rich"
-    ]
+    "keywords": ["100", "bank", "banknote", "bill", "currency", "euro", "money", "note", "rich"]
   },
   {
     "char": "💷",
@@ -11173,16 +9609,7 @@
   {
     "char": "📥️",
     "label": "inbox tray",
-    "keywords": [
-      "box",
-      "email",
-      "inbox",
-      "letter",
-      "mail",
-      "receive",
-      "tray",
-      "zero"
-    ]
+    "keywords": ["box", "email", "inbox", "letter", "mail", "receive", "tray", "zero"]
   },
   {
     "char": "📦️",
@@ -11192,15 +9619,7 @@
   {
     "char": "📫️",
     "label": "closed mailbox with raised flag",
-    "keywords": [
-      "closed",
-      "communication",
-      "flag",
-      "mail",
-      "mailbox",
-      "postbox",
-      "raised"
-    ]
+    "keywords": ["closed", "communication", "flag", "mail", "mailbox", "postbox", "raised"]
   },
   {
     "char": "📪️",
@@ -11270,31 +9689,12 @@
   {
     "char": "📈",
     "label": "chart increasing",
-    "keywords": [
-      "chart",
-      "data",
-      "graph",
-      "growth",
-      "increasing",
-      "right",
-      "trend",
-      "up",
-      "upward"
-    ]
+    "keywords": ["chart", "data", "graph", "growth", "increasing", "right", "trend", "up", "upward"]
   },
   {
     "char": "📉",
     "label": "chart decreasing",
-    "keywords": [
-      "chart",
-      "data",
-      "decreasing",
-      "down",
-      "downward",
-      "graph",
-      "negative",
-      "trend"
-    ]
+    "keywords": ["chart", "data", "decreasing", "down", "downward", "graph", "negative", "trend"]
   },
   {
     "char": "📊",
@@ -11322,16 +9722,7 @@
   {
     "char": "📐",
     "label": "triangular ruler",
-    "keywords": [
-      "angle",
-      "math",
-      "rule",
-      "ruler",
-      "set",
-      "slide",
-      "triangle",
-      "triangular"
-    ]
+    "keywords": ["angle", "math", "rule", "ruler", "set", "slide", "triangle", "triangular"]
   },
   {
     "char": "✂️",
@@ -11423,30 +9814,13 @@
   {
     "char": "🏹",
     "label": "bow and arrow",
-    "keywords": [
-      "archer",
-      "archery",
-      "arrow",
-      "bow",
-      "sagittarius",
-      "tool",
-      "weapon",
-      "zodiac"
-    ]
+    "keywords": ["archer", "archery", "arrow", "bow", "sagittarius", "tool", "weapon", "zodiac"]
   },
   { "char": "🛡️", "label": "shield", "keywords": ["weapon"] },
   {
     "char": "🪚",
     "label": "carpentry saw",
-    "keywords": [
-      "carpenter",
-      "carpentry",
-      "cut",
-      "lumber",
-      "saw",
-      "tool",
-      "trim"
-    ]
+    "keywords": ["carpenter", "carpentry", "cut", "lumber", "saw", "tool", "trim"]
   },
   {
     "char": "🔧",
@@ -11468,16 +9842,7 @@
   {
     "char": "⚖️",
     "label": "balance scale",
-    "keywords": [
-      "balance",
-      "justice",
-      "libra",
-      "scale",
-      "scales",
-      "tool",
-      "weight",
-      "zodiac"
-    ]
+    "keywords": ["balance", "justice", "libra", "scale", "scales", "tool", "weight", "zodiac"]
   },
   {
     "char": "🦯",
@@ -11504,57 +9869,24 @@
   {
     "char": "🧲",
     "label": "magnet",
-    "keywords": [
-      "attraction",
-      "horseshoe",
-      "magnetic",
-      "negative",
-      "positive",
-      "shape",
-      "u"
-    ]
+    "keywords": ["attraction", "horseshoe", "magnetic", "negative", "positive", "shape", "u"]
   },
   { "char": "🪜", "label": "ladder", "keywords": ["climb", "rung", "step"] },
   {
     "char": "🪏",
     "label": "shovel",
-    "keywords": [
-      "bury",
-      "dig",
-      "garden",
-      "hole",
-      "plant",
-      "scoop",
-      "snow",
-      "spade"
-    ]
+    "keywords": ["bury", "dig", "garden", "hole", "plant", "scoop", "snow", "spade"]
   },
   { "char": "⚗️", "label": "alembic", "keywords": ["chemistry", "tool"] },
   {
     "char": "🧪",
     "label": "test tube",
-    "keywords": [
-      "chemist",
-      "chemistry",
-      "experiment",
-      "lab",
-      "science",
-      "test",
-      "tube"
-    ]
+    "keywords": ["chemist", "chemistry", "experiment", "lab", "science", "test", "tube"]
   },
   {
     "char": "🧫",
     "label": "petri dish",
-    "keywords": [
-      "bacteria",
-      "biologist",
-      "biology",
-      "culture",
-      "dish",
-      "lab",
-      "petri"
-    ]
+    "keywords": ["bacteria", "biologist", "biology", "culture", "dish", "lab", "petri"]
   },
   {
     "char": "🧬",
@@ -11579,42 +9911,17 @@
   {
     "char": "💉",
     "label": "syringe",
-    "keywords": [
-      "doctor",
-      "flu",
-      "medicine",
-      "needle",
-      "shot",
-      "sick",
-      "tool",
-      "vaccination"
-    ]
+    "keywords": ["doctor", "flu", "medicine", "needle", "shot", "sick", "tool", "vaccination"]
   },
   {
     "char": "🩸",
     "label": "drop of blood",
-    "keywords": [
-      "bleed",
-      "blood",
-      "donation",
-      "drop",
-      "injury",
-      "medicine",
-      "menstruation"
-    ]
+    "keywords": ["bleed", "blood", "donation", "drop", "injury", "medicine", "menstruation"]
   },
   {
     "char": "💊",
     "label": "pill",
-    "keywords": [
-      "doctor",
-      "drugs",
-      "medicated",
-      "medicine",
-      "pills",
-      "sick",
-      "vitamin"
-    ]
+    "keywords": ["doctor", "drugs", "medicated", "medicine", "pills", "sick", "vitamin"]
   },
   {
     "char": "🩹",
@@ -11624,16 +9931,7 @@
   {
     "char": "🩼",
     "label": "crutch",
-    "keywords": [
-      "aid",
-      "cane",
-      "disability",
-      "help",
-      "hurt",
-      "injured",
-      "mobility",
-      "stick"
-    ]
+    "keywords": ["aid", "cane", "disability", "help", "hurt", "injured", "mobility", "stick"]
   },
   {
     "char": "🩺",
@@ -11679,15 +9977,7 @@
   {
     "char": "🪤",
     "label": "mouse trap",
-    "keywords": [
-      "bait",
-      "cheese",
-      "lure",
-      "mouse",
-      "mousetrap",
-      "snare",
-      "trap"
-    ]
+    "keywords": ["bait", "cheese", "lure", "mouse", "mousetrap", "snare", "trap"]
   },
   { "char": "🪒", "label": "razor", "keywords": ["sharp", "shave"] },
   {
@@ -11724,28 +10014,12 @@
   {
     "char": "🫧",
     "label": "bubbles",
-    "keywords": [
-      "bubble",
-      "burp",
-      "clean",
-      "floating",
-      "pearl",
-      "soap",
-      "underwater"
-    ]
+    "keywords": ["bubble", "burp", "clean", "floating", "pearl", "soap", "underwater"]
   },
   {
     "char": "🪥",
     "label": "toothbrush",
-    "keywords": [
-      "bathroom",
-      "brush",
-      "clean",
-      "dental",
-      "hygiene",
-      "teeth",
-      "toiletry"
-    ]
+    "keywords": ["bathroom", "brush", "clean", "dental", "hygiene", "teeth", "toiletry"]
   },
   {
     "char": "🧽",
@@ -11767,16 +10041,7 @@
   {
     "char": "🪦",
     "label": "headstone",
-    "keywords": [
-      "cemetery",
-      "dead",
-      "grave",
-      "graveyard",
-      "memorial",
-      "rip",
-      "tomb",
-      "tombstone"
-    ]
+    "keywords": ["cemetery", "dead", "grave", "graveyard", "memorial", "rip", "tomb", "tombstone"]
   },
   {
     "char": "⚱️",
@@ -11786,15 +10051,7 @@
   {
     "char": "🧿",
     "label": "nazar amulet",
-    "keywords": [
-      "amulet",
-      "bead",
-      "blue",
-      "charm",
-      "evil-eye",
-      "nazar",
-      "talisman"
-    ]
+    "keywords": ["amulet", "bead", "blue", "charm", "evil-eye", "nazar", "talisman"]
   },
   {
     "char": "🪬",
@@ -11820,28 +10077,12 @@
   {
     "char": "🪧",
     "label": "placard",
-    "keywords": [
-      "card",
-      "demonstration",
-      "notice",
-      "picket",
-      "plaque",
-      "protest",
-      "sign"
-    ]
+    "keywords": ["card", "demonstration", "notice", "picket", "plaque", "protest", "sign"]
   },
   {
     "char": "🪪",
     "label": "identification card",
-    "keywords": [
-      "card",
-      "credentials",
-      "document",
-      "id",
-      "identification",
-      "license",
-      "security"
-    ]
+    "keywords": ["card", "credentials", "document", "id", "identification", "license", "security"]
   },
   {
     "char": "🏧",
@@ -11866,30 +10107,12 @@
   {
     "char": "🚹️",
     "label": "men’s room",
-    "keywords": [
-      "bathroom",
-      "lavatory",
-      "man",
-      "men’s",
-      "restroom",
-      "room",
-      "toilet",
-      "wc"
-    ]
+    "keywords": ["bathroom", "lavatory", "man", "men’s", "restroom", "room", "toilet", "wc"]
   },
   {
     "char": "🚺️",
     "label": "women’s room",
-    "keywords": [
-      "bathroom",
-      "lavatory",
-      "restroom",
-      "room",
-      "toilet",
-      "wc",
-      "woman",
-      "women’s"
-    ]
+    "keywords": ["bathroom", "lavatory", "restroom", "room", "toilet", "wc", "woman", "women’s"]
   },
   {
     "char": "🚻",
@@ -11904,15 +10127,7 @@
   {
     "char": "🚾",
     "label": "water closet",
-    "keywords": [
-      "bathroom",
-      "closet",
-      "lavatory",
-      "restroom",
-      "toilet",
-      "water",
-      "wc"
-    ]
+    "keywords": ["bathroom", "closet", "lavatory", "restroom", "toilet", "water", "wc"]
   },
   {
     "char": "🛂",
@@ -11952,17 +10167,7 @@
   {
     "char": "⛔️",
     "label": "no entry",
-    "keywords": [
-      "do",
-      "entry",
-      "fail",
-      "forbidden",
-      "no",
-      "not",
-      "pass",
-      "prohibited",
-      "traffic"
-    ]
+    "keywords": ["do", "entry", "fail", "forbidden", "no", "not", "pass", "prohibited", "traffic"]
   },
   {
     "char": "🚫",
@@ -11972,15 +10177,7 @@
   {
     "char": "🚳",
     "label": "no bicycles",
-    "keywords": [
-      "bicycle",
-      "bicycles",
-      "bike",
-      "forbidden",
-      "no",
-      "not",
-      "prohibited"
-    ]
+    "keywords": ["bicycle", "bicycles", "bike", "forbidden", "no", "not", "prohibited"]
   },
   {
     "char": "🚭️",
@@ -12000,14 +10197,7 @@
   {
     "char": "🚷",
     "label": "no pedestrians",
-    "keywords": [
-      "forbidden",
-      "no",
-      "not",
-      "pedestrian",
-      "pedestrians",
-      "prohibited"
-    ]
+    "keywords": ["forbidden", "no", "not", "pedestrian", "pedestrians", "prohibited"]
   },
   {
     "char": "📵",
@@ -12060,13 +10250,7 @@
   {
     "char": "↘️",
     "label": "down-right arrow",
-    "keywords": [
-      "arrow",
-      "direction",
-      "down-right",
-      "intercardinal",
-      "southeast"
-    ]
+    "keywords": ["arrow", "direction", "down-right", "intercardinal", "southeast"]
   },
   {
     "char": "⬇️",
@@ -12076,13 +10260,7 @@
   {
     "char": "↙️",
     "label": "down-left arrow",
-    "keywords": [
-      "arrow",
-      "direction",
-      "down-left",
-      "intercardinal",
-      "southwest"
-    ]
+    "keywords": ["arrow", "direction", "down-left", "intercardinal", "southwest"]
   },
   {
     "char": "⬅️",
@@ -12123,14 +10301,7 @@
   {
     "char": "🔃",
     "label": "clockwise vertical arrows",
-    "keywords": [
-      "arrow",
-      "arrows",
-      "clockwise",
-      "refresh",
-      "reload",
-      "vertical"
-    ]
+    "keywords": ["arrow", "arrows", "clockwise", "refresh", "reload", "vertical"]
   },
   {
     "char": "🔄",
@@ -12220,39 +10391,17 @@
   {
     "char": "🕎",
     "label": "menorah",
-    "keywords": [
-      "candelabrum",
-      "candlestick",
-      "hanukkah",
-      "jewish",
-      "judaism",
-      "religion"
-    ]
+    "keywords": ["candelabrum", "candlestick", "hanukkah", "jewish", "judaism", "religion"]
   },
   {
     "char": "🔯",
     "label": "dotted six-pointed star",
-    "keywords": [
-      "dotted",
-      "fortune",
-      "jewish",
-      "judaism",
-      "six-pointed",
-      "star"
-    ]
+    "keywords": ["dotted", "fortune", "jewish", "judaism", "six-pointed", "star"]
   },
   {
     "char": "🪯",
     "label": "khanda",
-    "keywords": [
-      "deg",
-      "fateh",
-      "khalsa",
-      "religion",
-      "sikh",
-      "sikhism",
-      "tegh"
-    ]
+    "keywords": ["deg", "fateh", "khalsa", "religion", "sikh", "sikhism", "tegh"]
   },
   {
     "char": "♈️",
@@ -12367,15 +10516,7 @@
   {
     "char": "⏮️",
     "label": "last track button",
-    "keywords": [
-      "arrow",
-      "button",
-      "last",
-      "previous",
-      "scene",
-      "track",
-      "triangle"
-    ]
+    "keywords": ["arrow", "button", "last", "previous", "scene", "track", "triangle"]
   },
   {
     "char": "🔼",
@@ -12459,15 +10600,7 @@
   {
     "char": "📳",
     "label": "vibration mode",
-    "keywords": [
-      "cell",
-      "communication",
-      "mobile",
-      "mode",
-      "phone",
-      "telephone",
-      "vibration"
-    ]
+    "keywords": ["cell", "communication", "mobile", "mode", "phone", "telephone", "vibration"]
   },
   {
     "char": "📴",
@@ -12504,15 +10637,7 @@
   {
     "char": "🟰",
     "label": "heavy equals sign",
-    "keywords": [
-      "answer",
-      "equal",
-      "equality",
-      "equals",
-      "heavy",
-      "math",
-      "sign"
-    ]
+    "keywords": ["answer", "equal", "equality", "equals", "heavy", "math", "sign"]
   },
   {
     "char": "♾️",
@@ -12522,29 +10647,12 @@
   {
     "char": "‼️",
     "label": "double exclamation mark",
-    "keywords": [
-      "!",
-      "!!",
-      "bangbang",
-      "double",
-      "exclamation",
-      "mark",
-      "punctuation"
-    ]
+    "keywords": ["!", "!!", "bangbang", "double", "exclamation", "mark", "punctuation"]
   },
   {
     "char": "⁉️",
     "label": "exclamation question mark",
-    "keywords": [
-      "!",
-      "!?",
-      "?",
-      "exclamation",
-      "interrobang",
-      "mark",
-      "punctuation",
-      "question"
-    ]
+    "keywords": ["!", "!?", "?", "exclamation", "interrobang", "mark", "punctuation", "question"]
   },
   {
     "char": "❓️",
@@ -12612,16 +10720,7 @@
   {
     "char": "🔰",
     "label": "Japanese symbol for beginner",
-    "keywords": [
-      "beginner",
-      "chevron",
-      "green",
-      "japanese",
-      "leaf",
-      "symbol",
-      "tool",
-      "yellow"
-    ]
+    "keywords": ["beginner", "chevron", "green", "japanese", "leaf", "symbol", "tool", "yellow"]
   },
   {
     "char": "⭕️",
@@ -12648,57 +10747,22 @@
   {
     "char": "☑️",
     "label": "check box with check",
-    "keywords": [
-      "ballot",
-      "box",
-      "check",
-      "checked",
-      "done",
-      "off",
-      "tick",
-      "✓"
-    ]
+    "keywords": ["ballot", "box", "check", "checked", "done", "off", "tick", "✓"]
   },
   {
     "char": "✔️",
     "label": "check mark",
-    "keywords": [
-      "check",
-      "checked",
-      "checkmark",
-      "done",
-      "heavy",
-      "mark",
-      "tick",
-      "✓"
-    ]
+    "keywords": ["check", "checked", "checkmark", "done", "heavy", "mark", "tick", "✓"]
   },
   {
     "char": "❌️",
     "label": "cross mark",
-    "keywords": [
-      "cancel",
-      "cross",
-      "mark",
-      "multiplication",
-      "multiply",
-      "x",
-      "×"
-    ]
+    "keywords": ["cancel", "cross", "mark", "multiplication", "multiply", "x", "×"]
   },
   {
     "char": "❎️",
     "label": "cross mark button",
-    "keywords": [
-      "button",
-      "cross",
-      "mark",
-      "multiplication",
-      "multiply",
-      "square",
-      "x",
-      "×"
-    ]
+    "keywords": ["button", "cross", "mark", "multiplication", "multiply", "square", "x", "×"]
   },
   {
     "char": "➰️",
@@ -12736,16 +10800,7 @@
   {
     "char": "🫟",
     "label": "splatter",
-    "keywords": [
-      "drip",
-      "holi",
-      "ink",
-      "liquid",
-      "mess",
-      "paint",
-      "spill",
-      "stain"
-    ]
+    "keywords": ["drip", "holi", "ink", "liquid", "mess", "paint", "spill", "stain"]
   },
   { "char": "#️⃣", "label": "keycap: #", "keywords": ["keycap"] },
   { "char": "*️⃣", "label": "keycap: *", "keywords": ["keycap"] },

@@ -17,19 +17,19 @@ test.describe("Displays and time windows", () => {
     });
 
     await page.goto("/?room=e2e-office");
-    await expect(
-      page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`),
-    ).toHaveCount(1);
+    await expect(page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`)).toHaveCount(
+      1,
+    );
 
     await page.goto("/");
-    await expect(
-      page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`),
-    ).toHaveCount(0);
+    await expect(page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`)).toHaveCount(
+      0,
+    );
 
     await page.goto("/?room=kitchen");
-    await expect(
-      page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`),
-    ).toHaveCount(0);
+    await expect(page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${tab.id}"]`)).toHaveCount(
+      0,
+    );
 
     await deleteTab(request, tab.id);
     await deleteDisplay(request, display.id);
@@ -53,9 +53,7 @@ test.describe("Displays and time windows", () => {
     // Create a tab scoped to that window
     await page.getByTestId("add-tab-btn").click();
     await page.getByTestId("tab-title-input").fill("E2E Windowed Tab");
-    await page
-      .getByTestId("tab-url-input")
-      .fill("https://example.com/e2e-windowed");
+    await page.getByTestId("tab-url-input").fill("https://example.com/e2e-windowed");
     await page.getByTestId("when-windows-radio").check();
     await page.getByTestId("tab-window-add-btn").click();
     await page
@@ -63,28 +61,22 @@ test.describe("Displays and time windows", () => {
       .selectOption({ label: "E2E Business Hours (09:00–17:00)" });
     await page.getByTestId("tab-save-btn").click();
 
-    const row = page
-      .getByTestId("tab-row")
-      .filter({ hasText: "E2E Windowed Tab" });
+    const row = page.getByTestId("tab-row").filter({ hasText: "E2E Windowed Tab" });
     await expect(row).toContainText("1 window");
 
     // Verify it survives a reload (i.e. it's actually persisted, not just local state)
     await page.reload();
-    const reloadedRow = page
-      .getByTestId("tab-row")
-      .filter({ hasText: "E2E Windowed Tab" });
+    const reloadedRow = page.getByTestId("tab-row").filter({ hasText: "E2E Windowed Tab" });
     await expect(reloadedRow).toContainText("1 window");
 
     // Cleanup
     await reloadedRow.getByTestId("delete-tab-btn").click();
     await page.getByTestId("confirm-delete-tab-btn").click();
-    await expect(
-      page.getByTestId("tab-row").filter({ hasText: "E2E Windowed Tab" }),
-    ).toHaveCount(0);
+    await expect(page.getByTestId("tab-row").filter({ hasText: "E2E Windowed Tab" })).toHaveCount(
+      0,
+    );
 
-    const windowRow = page
-      .getByTestId("window-row")
-      .filter({ hasText: "E2E Business Hours" });
+    const windowRow = page.getByTestId("window-row").filter({ hasText: "E2E Business Hours" });
     await windowRow.getByTestId("delete-window-btn").click();
     await page.getByTestId("confirm-delete-window-btn").click();
     await expect(windowRow).toHaveCount(0);

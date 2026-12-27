@@ -9,13 +9,7 @@ const replaceAllEntitiesMock = mock();
 const mergeEntitiesMock = mock();
 const getMock = mock();
 const updateMock = mock();
-const allMocks = [
-  getSnapshotMock,
-  replaceAllEntitiesMock,
-  mergeEntitiesMock,
-  getMock,
-  updateMock,
-];
+const allMocks = [getSnapshotMock, replaceAllEntitiesMock, mergeEntitiesMock, getMock, updateMock];
 
 const fakeBackupRepo = {
   getSnapshot: getSnapshotMock,
@@ -61,9 +55,7 @@ const sampleSnapshot = {
       inject: [],
     },
   ],
-  windows: [
-    { id: "weekdays", name: "Weekdays", startTime: "00:00", endTime: "23:59" },
-  ],
+  windows: [{ id: "weekdays", name: "Weekdays", startTime: "00:00", endTime: "23:59" }],
   displays: [
     {
       id: "office",
@@ -110,9 +102,7 @@ describe("import — replace", () => {
     const fileWithoutConfig = "tabs: {}\nwindows: {}\ndisplays: {}\n";
 
     // Act & Assert
-    await expect(service.import(fileWithoutConfig, "replace")).rejects.toThrow(
-      BadRequestError,
-    );
+    await expect(service.import(fileWithoutConfig, "replace")).rejects.toThrow(BadRequestError);
   });
 
   test("replaces entities and config, returning counts", async () => {
@@ -214,9 +204,9 @@ describe("import — merge", () => {
 describe("import — validation", () => {
   test("rejects malformed YAML", async () => {
     // Act & Assert
-    await expect(
-      service.import("tabs: [this is not: valid", "merge"),
-    ).rejects.toThrow(BadRequestError);
+    await expect(service.import("tabs: [this is not: valid", "merge")).rejects.toThrow(
+      BadRequestError,
+    );
   });
 
   test("rejects the whole import when one entry fails schema validation", async () => {
@@ -224,9 +214,7 @@ describe("import — validation", () => {
     const file = ["tabs:", "  bad-tab:", "    title: Missing URL"].join("\n");
 
     // Act & Assert
-    await expect(service.import(file, "merge")).rejects.toThrow(
-      BadRequestError,
-    );
+    await expect(service.import(file, "merge")).rejects.toThrow(BadRequestError);
     expect(mergeEntitiesMock).not.toHaveBeenCalled();
   });
 });

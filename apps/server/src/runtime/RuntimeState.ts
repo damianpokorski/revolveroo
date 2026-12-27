@@ -43,9 +43,7 @@ export class RuntimeState {
   private probeTimer: ReturnType<typeof setInterval> | undefined;
   private changeProbeTimer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(
-    private readonly heartbeatDebounceMs = DEFAULT_HEARTBEAT_DEBOUNCE_MS,
-  ) {}
+  constructor(private readonly heartbeatDebounceMs = DEFAULT_HEARTBEAT_DEBOUNCE_MS) {}
 
   getTabHealthMap(): Record<string, TabHealth> {
     return Object.fromEntries(this.tabHealth);

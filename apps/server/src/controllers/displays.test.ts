@@ -5,13 +5,7 @@ const getByIdMock = mock();
 const createMock = mock();
 const updateMock = mock();
 const deleteMock = mock();
-const allServiceMocks = [
-  getAllMock,
-  getByIdMock,
-  createMock,
-  updateMock,
-  deleteMock,
-];
+const allServiceMocks = [getAllMock, getByIdMock, createMock, updateMock, deleteMock];
 
 const recordHeartbeatMock = mock();
 
@@ -55,9 +49,7 @@ describe("GET /displays", () => {
     getAllMock.mockResolvedValue([sampleDisplay]);
 
     // Act
-    const response = await displaysController.handle(
-      new Request("http://localhost/displays"),
-    );
+    const response = await displaysController.handle(new Request("http://localhost/displays"));
     const body = await response.json();
 
     // Assert

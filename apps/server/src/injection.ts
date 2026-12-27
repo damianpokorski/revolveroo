@@ -28,10 +28,7 @@ export interface Injection {
 
 // Kinds that need the seed page — a tab with any of these gets its frame URL
 // routed through SEED_PATH first.
-export const SEED_INJECTION_KINDS: readonly InjectionKind[] = [
-  "cookie",
-  "localStorage",
-];
+export const SEED_INJECTION_KINDS: readonly InjectionKind[] = ["cookie", "localStorage"];
 
 // Reserved on every proxied host: Caddy hands this path to the app instead of the
 // upstream, so it shadows any real route the upstream has there — hence the
@@ -51,8 +48,7 @@ export interface InjectionIssue {
 // generated Caddyfile and inside HTTP headers, so a line break would let a row
 // smuggle in extra config lines or headers.
 export function injectionError(injection: Injection): InjectionIssue | null {
-  if (injection.key.length === 0)
-    return { field: "key", message: "must not be empty" };
+  if (injection.key.length === 0) return { field: "key", message: "must not be empty" };
   if (LINE_BREAK_PATTERN.test(injection.key)) {
     return { field: "key", message: "must not contain line breaks" };
   }
@@ -68,10 +64,7 @@ export function injectionError(injection: Injection): InjectionIssue | null {
   }
   // Caddy rewrites Host to the upstream's own host:port to avoid proxy loops;
   // letting a row override it would bring those loops back.
-  if (
-    injection.kind === "requestHeader" &&
-    injection.key.toLowerCase() === "host"
-  ) {
+  if (injection.kind === "requestHeader" && injection.key.toLowerCase() === "host") {
     return {
       field: "key",
       message: "Host is managed by the proxy and can't be overridden",
@@ -81,7 +74,5 @@ export function injectionError(injection: Injection): InjectionIssue | null {
 }
 
 export function needsSeedPage(injections: readonly Injection[]): boolean {
-  return injections.some((injection) =>
-    SEED_INJECTION_KINDS.includes(injection.kind),
-  );
+  return injections.some((injection) => SEED_INJECTION_KINDS.includes(injection.kind));
 }

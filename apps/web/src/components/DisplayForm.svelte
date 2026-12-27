@@ -13,18 +13,10 @@ interface Props {
 const { display, onsave, oncancel, ondelete }: Props = $props();
 
 let name = $state(display?.name ?? "");
-let matchKind = $state<"queryParam" | "hostname">(
-  display?.match.kind ?? "queryParam",
-);
-let queryKey = $state(
-  display?.match.kind === "queryParam" ? display.match.key : "room",
-);
-let queryValue = $state(
-  display?.match.kind === "queryParam" ? display.match.value : "",
-);
-let hostnameValue = $state(
-  display?.match.kind === "hostname" ? display.match.value : "",
-);
+let matchKind = $state<"queryParam" | "hostname">(display?.match.kind ?? "queryParam");
+let queryKey = $state(display?.match.kind === "queryParam" ? display.match.key : "room");
+let queryValue = $state(display?.match.kind === "queryParam" ? display.match.value : "");
+let hostnameValue = $state(display?.match.kind === "hostname" ? display.match.value : "");
 
 let copied = $state(false);
 

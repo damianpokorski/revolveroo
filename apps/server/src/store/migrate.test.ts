@@ -120,20 +120,11 @@ describe("migrateRawData", () => {
     for (const id of ["trello", "fitbit", "lights"]) {
       expect(data.tabs[id]?.inLoop).toBe(false);
     }
-    for (const id of [
-      "dashboard",
-      "heating",
-      "front-door-camera",
-      "whats-on",
-      "office-lights",
-    ]) {
+    for (const id of ["dashboard", "heating", "front-door-camera", "whats-on", "office-lights"]) {
       expect(data.tabs[id]?.inLoop).toBe(true);
     }
 
-    for (const window of Object.values(data.windows) as Record<
-      string,
-      unknown
-    >[]) {
+    for (const window of Object.values(data.windows) as Record<string, unknown>[]) {
       expect(window).not.toHaveProperty("daysOfWeek");
     }
   });

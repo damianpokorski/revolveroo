@@ -5,13 +5,7 @@ const getByIdMock = mock();
 const createMock = mock();
 const updateMock = mock();
 const deleteMock = mock();
-const allServiceMocks = [
-  getAllMock,
-  getByIdMock,
-  createMock,
-  updateMock,
-  deleteMock,
-];
+const allServiceMocks = [getAllMock, getByIdMock, createMock, updateMock, deleteMock];
 
 // Must run before the controller is imported: it builds `new
 // WindowsService(new WindowsRepository(), new TabsRepository())` at module
@@ -48,9 +42,7 @@ describe("GET /windows", () => {
     getAllMock.mockResolvedValue([sampleWindow]);
 
     // Act
-    const response = await windowsController.handle(
-      new Request("http://localhost/windows"),
-    );
+    const response = await windowsController.handle(new Request("http://localhost/windows"));
     const body = await response.json();
 
     // Assert
@@ -65,9 +57,7 @@ describe("GET /windows/:id", () => {
     getByIdMock.mockResolvedValue(sampleWindow);
 
     // Act
-    const response = await windowsController.handle(
-      new Request("http://localhost/windows/1"),
-    );
+    const response = await windowsController.handle(new Request("http://localhost/windows/1"));
     const body = await response.json();
 
     // Assert
@@ -116,9 +106,7 @@ describe("POST /windows", () => {
     expect(response.status).toBe(200);
     expect(body).toEqual(sampleWindow);
     expect(body).not.toHaveProperty("daysOfWeek");
-    expect(createMock).toHaveBeenCalledWith(
-      expect.objectContaining(requestBody),
-    );
+    expect(createMock).toHaveBeenCalledWith(expect.objectContaining(requestBody));
   });
 });
 

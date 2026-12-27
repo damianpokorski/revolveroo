@@ -27,12 +27,8 @@ describe("visible", () => {
     const tab = { displays: null, windows: null };
 
     // Act & Assert
-    expect(
-      visible(tab, "office", new Date("2026-01-05T12:00:00"), windowsById),
-    ).toBe(true);
-    expect(
-      visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById),
-    ).toBe(true);
+    expect(visible(tab, "office", new Date("2026-01-05T12:00:00"), windowsById)).toBe(true);
+    expect(visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById)).toBe(true);
   });
 
   test("is not visible on a display it doesn't target", () => {
@@ -52,9 +48,7 @@ describe("visible", () => {
     };
 
     // Act & Assert
-    expect(
-      visible(tab, null, new Date("2026-01-05T20:00:00"), windowsById),
-    ).toBe(false);
+    expect(visible(tab, null, new Date("2026-01-05T20:00:00"), windowsById)).toBe(false);
   });
 
   test("is visible inside its time window", () => {
@@ -65,9 +59,7 @@ describe("visible", () => {
     };
 
     // Act & Assert
-    expect(
-      visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById),
-    ).toBe(true);
+    expect(visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById)).toBe(true);
   });
 
   test("respects a day-of-week restriction on the TabWindow", () => {
@@ -78,12 +70,8 @@ describe("visible", () => {
     };
 
     // Act & Assert
-    expect(
-      visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById),
-    ).toBe(false);
-    expect(
-      visible(tab, null, new Date("2026-01-06T12:00:00"), windowsById),
-    ).toBe(true);
+    expect(visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById)).toBe(false);
+    expect(visible(tab, null, new Date("2026-01-06T12:00:00"), windowsById)).toBe(true);
   });
 
   test("handles a window that wraps past midnight", () => {
@@ -94,14 +82,8 @@ describe("visible", () => {
     };
 
     // Act & Assert
-    expect(
-      visible(tab, null, new Date("2026-01-05T23:00:00"), windowsById),
-    ).toBe(true);
-    expect(
-      visible(tab, null, new Date("2026-01-06T02:00:00"), windowsById),
-    ).toBe(true);
-    expect(
-      visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById),
-    ).toBe(false);
+    expect(visible(tab, null, new Date("2026-01-05T23:00:00"), windowsById)).toBe(true);
+    expect(visible(tab, null, new Date("2026-01-06T02:00:00"), windowsById)).toBe(true);
+    expect(visible(tab, null, new Date("2026-01-05T12:00:00"), windowsById)).toBe(false);
   });
 });

@@ -1691,13 +1691,7 @@
               "properties": {
                 "kind": {
                   "type": "string",
-                  "enum": [
-                    "requestHeader",
-                    "responseHeader",
-                    "cookie",
-                    "query",
-                    "localStorage"
-                  ]
+                  "enum": ["requestHeader", "responseHeader", "cookie", "query", "localStorage"]
                 },
                 "key": {
                   "minLength": 1,
@@ -1823,13 +1817,7 @@
               "properties": {
                 "kind": {
                   "type": "string",
-                  "enum": [
-                    "requestHeader",
-                    "responseHeader",
-                    "cookie",
-                    "query",
-                    "localStorage"
-                  ]
+                  "enum": ["requestHeader", "responseHeader", "cookie", "query", "localStorage"]
                 },
                 "key": {
                   "minLength": 1,
@@ -1971,13 +1959,7 @@
                 "properties": {
                   "kind": {
                     "type": "string",
-                    "enum": [
-                      "requestHeader",
-                      "responseHeader",
-                      "cookie",
-                      "query",
-                      "localStorage"
-                    ]
+                    "enum": ["requestHeader", "responseHeader", "cookie", "query", "localStorage"]
                   },
                   "key": {
                     "minLength": 1,
@@ -1999,13 +1981,7 @@
         "patternProperties": {
           "^(.*)$": {
             "type": "object",
-            "required": [
-              "status",
-              "latencyMs",
-              "httpStatus",
-              "lastGoodAt",
-              "lastCheckedAt"
-            ],
+            "required": ["status", "latencyMs", "httpStatus", "lastGoodAt", "lastCheckedAt"],
             "properties": {
               "status": {
                 "anyOf": [

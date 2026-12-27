@@ -26,9 +26,7 @@ const OverviewModel = t.Object({
       online: t.Boolean(),
       currentTabId: t.Nullable(t.String()),
       currentTabTitle: t.Nullable(t.String()),
-      frameState: t.Nullable(
-        t.Union([t.Literal("ok"), t.Literal("error"), t.Literal("timeout")]),
-      ),
+      frameState: t.Nullable(t.Union([t.Literal("ok"), t.Literal("error"), t.Literal("timeout")])),
       uptimeSeconds: t.Nullable(t.Number()),
       progressPercent: t.Nullable(t.Number()),
     }),

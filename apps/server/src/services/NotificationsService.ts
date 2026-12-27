@@ -17,8 +17,7 @@ export class NotificationsService {
   // Fire-and-forget, same as CommandsService — nothing is tracked
   // server-side, so a disconnected kiosk simply never sees this one.
   notify(body: NotifyBody): { id: string } {
-    if (!body.message.trim())
-      throw new BadRequestError("message must not be empty");
+    if (!body.message.trim()) throw new BadRequestError("message must not be empty");
 
     const id = crypto.randomUUID();
     const title = body.title?.trim() || undefined;

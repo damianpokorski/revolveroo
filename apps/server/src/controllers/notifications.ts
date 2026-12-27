@@ -4,10 +4,7 @@ import { NotificationsService } from "../services/NotificationsService";
 
 const TargetsModel = t.Union([t.Literal("all"), t.Array(t.String())]);
 
-const DismissModel = t.Union([
-  t.Literal("manual"),
-  t.Object({ timeoutMs: t.Number() }),
-]);
+const DismissModel = t.Union([t.Literal("manual"), t.Object({ timeoutMs: t.Number() })]);
 
 const NotifyBodyModel = t.Object({
   title: t.Optional(t.String()),

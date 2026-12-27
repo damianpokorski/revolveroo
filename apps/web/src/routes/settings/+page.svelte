@@ -17,12 +17,7 @@ import { markSaved, markSaving } from "$lib/autosaveStatus.svelte";
 import Icon from "$lib/icons/Icon.svelte";
 import { POPUP_CORNER_LABELS, POPUP_CORNERS } from "$lib/popupCorner";
 import { TAB_TRANSITION_LABELS, TAB_TRANSITIONS } from "$lib/tabTransition";
-import {
-  applyTheme,
-  THEME_LABELS,
-  THEME_SHORT_LABELS,
-  THEMES,
-} from "$lib/theme";
+import { applyTheme, THEME_LABELS, THEME_SHORT_LABELS, THEMES } from "$lib/theme";
 import DisplayForm from "../../components/DisplayForm.svelte";
 import TabForm from "../../components/TabForm.svelte";
 import TimeWindowForm from "../../components/TimeWindowForm.svelte";
@@ -76,21 +71,18 @@ const anyFormOpen = $derived(
 );
 
 async function loadAll() {
-  const [tabsRes, displaysRes, windowsRes, configRes, healthRes] =
-    await Promise.all([
-      api.api.tabs.get(),
-      api.api.displays.get(),
-      api.api.windows.get(),
-      api.api.config.get(),
-      api.api.health.get(),
-    ]);
+  const [tabsRes, displaysRes, windowsRes, configRes, healthRes] = await Promise.all([
+    api.api.tabs.get(),
+    api.api.displays.get(),
+    api.api.windows.get(),
+    api.api.config.get(),
+    api.api.health.get(),
+  ]);
   if (tabsRes.error) console.error("Failed to load tabs", tabsRes.error);
   else tabs = tabsRes.data;
-  if (displaysRes.error)
-    console.error("Failed to load displays", displaysRes.error);
+  if (displaysRes.error) console.error("Failed to load displays", displaysRes.error);
   else displays = displaysRes.data;
-  if (windowsRes.error)
-    console.error("Failed to load windows", windowsRes.error);
+  if (windowsRes.error) console.error("Failed to load windows", windowsRes.error);
   else windows = windowsRes.data;
   if (configRes.error) console.error("Failed to load config", configRes.error);
   else {
@@ -175,9 +167,7 @@ function showsOnSummary(tab: TabData): { text: string; warn: boolean } {
 
 function windowsSummary(tab: TabData): string {
   if (!tab.windows || tab.windows.length === 0) return "any time";
-  return tab.windows.length === 1
-    ? "1 window"
-    : `${tab.windows.length} windows`;
+  return tab.windows.length === 1 ? "1 window" : `${tab.windows.length} windows`;
 }
 
 // --- Displays ---

@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  createTab,
-  deleteTab,
-  fetchTabByTitle,
-  fetchTabsRaw,
-  putConfig,
-} from "./api";
+import { createTab, deleteTab, fetchTabByTitle, fetchTabsRaw, putConfig } from "./api";
 
 test.describe("Visual — kiosk root", () => {
   test.beforeEach(async ({ page }) => {
@@ -26,9 +20,7 @@ test.describe("Visual — kiosk root", () => {
   test("default state", async ({ page, request }) => {
     await putConfig(request, { playbackInterval: 5000, autoplayEnabled: true });
     await page.goto("/");
-    await expect(
-      page.locator('[data-testid="hud-cell"].active-cell'),
-    ).toBeVisible();
+    await expect(page.locator('[data-testid="hud-cell"].active-cell')).toBeVisible();
     // Waits on the fixture's own content, not just the outer kiosk chrome —
     // otherwise the screenshot can race the cross-origin iframe's load and
     // compare against a still-blank frame instead of the real render.
@@ -49,9 +41,7 @@ test.describe("Visual — kiosk root", () => {
   }) => {
     const trello = await fetchTabByTitle(request, "Trello");
     await page.goto("/");
-    await page
-      .locator(`[data-testid="hud-cell"][data-tab-id="${trello.id}"]`)
-      .click();
+    await page.locator(`[data-testid="hud-cell"][data-tab-id="${trello.id}"]`).click();
     await expect(
       page.locator(`[data-testid="kiosk-iframe"][data-tab-id="${trello.id}"]`),
     ).toHaveClass(/active/);

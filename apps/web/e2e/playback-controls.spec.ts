@@ -64,14 +64,11 @@ test.describe("Kiosk root — playback controls", () => {
       .locator('[data-testid="hud-cell"].active-cell')
       .getAttribute("data-tab-id");
     const target = tabs.find((t) => t.id !== activeBefore && t.inLoop);
-    if (!target)
-      throw new Error("Expected another in-loop seeded tab to switch to");
+    if (!target) throw new Error("Expected another in-loop seeded tab to switch to");
 
     // Let progress build up close to the interval, then switch tabs manually.
     await page.waitForTimeout(800);
-    await page
-      .locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`)
-      .click();
+    await page.locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`).click();
 
     // The regression this guards: without a progress reset, the very next autoplay tick
     // (well under 1000ms later) would immediately trip and switch away again.
@@ -96,16 +93,12 @@ test.describe("Kiosk root — playback controls", () => {
     const target = tabs.find((t) => t.id !== activeBefore);
     if (!target) throw new Error("Expected another seeded tab to switch to");
 
-    await page
-      .locator(`[data-testid="hud-cell"][data-tab-id="${activeBefore}"]`)
-      .dblclick();
+    await page.locator(`[data-testid="hud-cell"][data-tab-id="${activeBefore}"]`).dblclick();
 
     await expect(page.getByTestId("progress-bar")).toHaveClass(/paused/);
     await expect(page.getByTestId("toast")).toHaveText("Autoplay paused");
 
-    await page
-      .locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`)
-      .click();
+    await page.locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`).click();
 
     await expect(page.getByTestId("progress-bar")).not.toHaveClass(/paused/);
     await expect(page.getByTestId("toast")).toHaveText("Autoplay resumed");
@@ -130,9 +123,7 @@ test.describe("Kiosk root — playback controls", () => {
     await page.getByTestId("hud-menu-toggle").click();
     await expect(page.getByTestId("progress-bar")).toHaveClass(/paused/);
 
-    await page
-      .locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`)
-      .click();
+    await page.locator(`[data-testid="hud-cell"][data-tab-id="${target.id}"]`).click();
 
     await page.waitForTimeout(300);
     await expect(page.getByTestId("progress-bar")).toHaveClass(/paused/);

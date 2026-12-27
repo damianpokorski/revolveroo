@@ -21,9 +21,7 @@ test.describe("Settings — tab CRUD", () => {
     await page.getByTestId("tab-save-btn").click();
 
     await page.reload();
-    const editedRow = page
-      .getByTestId("tab-row")
-      .filter({ hasText: "E2E Test Tab (edited)" });
+    const editedRow = page.getByTestId("tab-row").filter({ hasText: "E2E Test Tab (edited)" });
     await expect(editedRow).toBeVisible();
     await expect(editedRow).toContainText("HUD only");
 
@@ -31,9 +29,7 @@ test.describe("Settings — tab CRUD", () => {
     await editedRow.getByTestId("delete-tab-btn").click();
     await expect(page.getByTestId("confirm-delete-tab-btn")).toBeVisible();
     await page.getByTestId("confirm-delete-tab-btn").click();
-    await expect(
-      page.getByTestId("tab-row").filter({ hasText: "E2E Test Tab" }),
-    ).toHaveCount(0);
+    await expect(page.getByTestId("tab-row").filter({ hasText: "E2E Test Tab" })).toHaveCount(0);
   });
 
   test("an invalid URL shows an inline error with an 'Add http:// for me' fix", async ({
@@ -48,15 +44,11 @@ test.describe("Settings — tab CRUD", () => {
 
     await expect(page.getByTestId("tab-url-error")).toBeVisible();
     await page.getByTestId("tab-url-fix-scheme-btn").click();
-    await expect(page.getByTestId("tab-url-input")).toHaveValue(
-      "http://example.com/no-scheme",
-    );
+    await expect(page.getByTestId("tab-url-input")).toHaveValue("http://example.com/no-scheme");
     await expect(page.getByTestId("tab-url-error")).toHaveCount(0);
 
     await page.getByTestId("tab-save-btn").click();
-    const row = page
-      .getByTestId("tab-row")
-      .filter({ hasText: "E2E URL Validation" });
+    const row = page.getByTestId("tab-row").filter({ hasText: "E2E URL Validation" });
     await expect(row).toBeVisible();
 
     await row.getByTestId("delete-tab-btn").click();

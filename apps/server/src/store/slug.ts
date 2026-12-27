@@ -13,10 +13,7 @@ export function slugify(input: string): string {
   return base || "item";
 }
 
-export function uniqueSlug(
-  base: string,
-  existingKeys: Iterable<string>,
-): string {
+export function uniqueSlug(base: string, existingKeys: Iterable<string>): string {
   const existing = new Set(existingKeys);
   if (!existing.has(base)) return base;
   let suffix = 2;

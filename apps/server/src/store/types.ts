@@ -25,12 +25,7 @@ export type KioskControls = (typeof KIOSK_CONTROLS)[number];
 export const KIOSK_CONTROLS_SIZES = ["s", "m", "l"] as const;
 export type KioskControlsSize = (typeof KIOSK_CONTROLS_SIZES)[number];
 
-export const POPUP_CORNERS = [
-  "top-left",
-  "top-right",
-  "bottom-left",
-  "bottom-right",
-] as const;
+export const POPUP_CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"] as const;
 export type PopupCorner = (typeof POPUP_CORNERS)[number];
 
 export type DisplayMatch =

@@ -17,9 +17,7 @@ test.describe("Kiosk root — autoplay rotation", () => {
 
     const tabs = await fetchTabs(request);
     const hudOnlyIds = new Set(
-      tabs
-        .filter((t) => HUD_ONLY_TAB_TITLES.includes(t.title))
-        .map((t) => t.id),
+      tabs.filter((t) => HUD_ONLY_TAB_TITLES.includes(t.title)).map((t) => t.id),
     );
 
     await page.goto("/");
@@ -42,9 +40,7 @@ test.describe("Kiosk root — autoplay rotation", () => {
       expect(hudOnlyIds.has(currentId as string)).toBe(false);
       if (currentId !== initialTabId) sawChange = true;
     }
-    expect(sawChange, "active tab should have advanced at least once").toBe(
-      true,
-    );
+    expect(sawChange, "active tab should have advanced at least once").toBe(true);
   });
 
   test("a HUD-only tab is still reachable by clicking its cell directly", async ({
@@ -56,9 +52,7 @@ test.describe("Kiosk root — autoplay rotation", () => {
     if (!trello) throw new Error("Seeded 'Trello' tab not found");
 
     await page.goto("/");
-    const trelloCell = page.locator(
-      `[data-testid="hud-cell"][data-tab-id="${trello.id}"]`,
-    );
+    const trelloCell = page.locator(`[data-testid="hud-cell"][data-tab-id="${trello.id}"]`);
     await trelloCell.click();
     await expect(trelloCell).toHaveClass(/active-cell/);
     await expect(

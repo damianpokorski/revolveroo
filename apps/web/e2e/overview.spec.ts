@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  createDisplay,
-  createTab,
-  deleteDisplay,
-  deleteTab,
-  putConfig,
-} from "./api";
+import { createDisplay, createTab, deleteDisplay, deleteTab, putConfig } from "./api";
 
 test.describe("Overview", () => {
   test("shows 'on screen' for the display's current tab and '—' for a display a tab doesn't target", async ({
@@ -30,13 +24,9 @@ test.describe("Overview", () => {
     // its current tab — the grid's "on screen" cell requires a live heartbeat.
     const kioskPage = await page.context().newPage();
     await kioskPage.goto("/?room=e2e-overview");
-    await kioskPage
-      .locator(`[data-testid="hud-cell"][data-tab-id="${scopedTab.id}"]`)
-      .click();
+    await kioskPage.locator(`[data-testid="hud-cell"][data-tab-id="${scopedTab.id}"]`).click();
     await expect(
-      kioskPage.locator(
-        `[data-testid="kiosk-iframe"][data-tab-id="${scopedTab.id}"]`,
-      ),
+      kioskPage.locator(`[data-testid="kiosk-iframe"][data-tab-id="${scopedTab.id}"]`),
     ).toHaveClass(/active/);
     await kioskPage.waitForTimeout(500); // let the heartbeat POST land
 

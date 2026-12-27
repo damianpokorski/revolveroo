@@ -70,10 +70,7 @@ describe("TabEntrySchema inject", () => {
     };
 
     // Act
-    const results = [
-      TabEntrySchema.safeParse(hostOverride),
-      TabEntrySchema.safeParse(unknownKind),
-    ];
+    const results = [TabEntrySchema.safeParse(hostOverride), TabEntrySchema.safeParse(unknownKind)];
 
     // Assert
     expect(results.map((result) => result.success)).toEqual([false, false]);
@@ -103,9 +100,7 @@ describe("ConfigSchema URL fields", () => {
     ];
 
     // Act
-    const results = urls.map(
-      (sendspinUrl) => ConfigSchema.safeParse({ sendspinUrl }).success,
-    );
+    const results = urls.map((sendspinUrl) => ConfigSchema.safeParse({ sendspinUrl }).success);
 
     // Assert
     expect(results).toEqual([true, true, true, true, true]);
@@ -127,9 +122,7 @@ describe("ConfigSchema URL fields", () => {
     const urls = ["", "http://ma.local:8095", "ws://ma.local:8095"];
 
     // Act
-    const results = urls.map(
-      (maApiBaseUrl) => ConfigSchema.safeParse({ maApiBaseUrl }).success,
-    );
+    const results = urls.map((maApiBaseUrl) => ConfigSchema.safeParse({ maApiBaseUrl }).success);
 
     // Assert
     expect(results).toEqual([true, true, false]);

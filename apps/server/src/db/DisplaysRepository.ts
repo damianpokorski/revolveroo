@@ -17,10 +17,7 @@ export class DisplaysRepository {
     return store.createDisplay(data);
   }
 
-  async update(
-    id: string,
-    data: Partial<NewDisplay>,
-  ): Promise<Display | undefined> {
+  async update(id: string, data: Partial<NewDisplay>): Promise<Display | undefined> {
     return store.updateDisplay(id, data);
   }
 

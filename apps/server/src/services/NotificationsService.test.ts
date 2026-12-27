@@ -8,9 +8,7 @@ const service = new NotificationsService();
 describe("notify", () => {
   test("throws BadRequestError for an empty (or whitespace-only) message", () => {
     // Arrange & Act & Assert
-    expect(() => service.notify({ message: "   ", targets: "all" })).toThrow(
-      BadRequestError,
-    );
+    expect(() => service.notify({ message: "   ", targets: "all" })).toThrow(BadRequestError);
   });
 
   test("emits a notification event with a generated id and default timeout dismiss", () => {

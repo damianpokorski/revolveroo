@@ -47,9 +47,7 @@ describe("GET /config", () => {
     getMock.mockResolvedValue(sampleConfig);
 
     // Act
-    const response = await configController.handle(
-      new Request("http://localhost/config"),
-    );
+    const response = await configController.handle(new Request("http://localhost/config"));
     const body = (await response.json()) as Record<string, unknown>;
 
     // Assert
@@ -65,9 +63,7 @@ describe("GET /config", () => {
     getMock.mockResolvedValue(sampleConfig);
 
     // Act
-    const response = await configController.handle(
-      new Request("http://localhost/config"),
-    );
+    const response = await configController.handle(new Request("http://localhost/config"));
     const body = (await response.json()) as Record<string, unknown>;
 
     // Assert
@@ -128,8 +124,7 @@ describe("PUT /config", () => {
       maApiBaseUrl: "http://ma.local:8095",
       maApiToken: "super-secret-token",
     };
-    const { maApiToken: _disabledToken, ...disabledConfigResponse } =
-      disabledConfig;
+    const { maApiToken: _disabledToken, ...disabledConfigResponse } = disabledConfig;
     updateMock.mockResolvedValue(disabledConfig);
     const requestBody = {
       playbackInterval: 15,

@@ -85,9 +85,7 @@ async function refreshData() {
   }
   registerFetchSuccess();
 
-  windowsById = new Map(
-    (windowsResult.error ? [] : windowsResult.data).map((w) => [w.id, w]),
-  );
+  windowsById = new Map((windowsResult.error ? [] : windowsResult.data).map((w) => [w.id, w]));
   displays = displaysResult.error ? [] : displaysResult.data;
   resolvedDisplay = resolveDisplay(displays, window.location);
   displayId = resolvedDisplay?.id ?? null;
@@ -100,9 +98,7 @@ async function refreshData() {
 
   allTabsCount = tabsResult.data.length;
   const now = new Date();
-  tabs = tabsResult.data.filter((tab) =>
-    visible(tab, displayId, now, windowsById),
-  );
+  tabs = tabsResult.data.filter((tab) => visible(tab, displayId, now, windowsById));
 
   if (!configResult.error) {
     playbackInterval = configResult.data.playbackInterval;
@@ -126,11 +122,7 @@ onMount(refreshData);
 // rotating — initSendspin() is idempotent (runs once per session) so this
 // effect re-firing on every refreshData() poll is harmless.
 $effect(() => {
-  if (sendspinUrl)
-    initSendspin(
-      sendspinUrl,
-      resolvedDisplay?.name ?? window.location.hostname,
-    );
+  if (sendspinUrl) initSendspin(sendspinUrl, resolvedDisplay?.name ?? window.location.hostname);
 });
 
 // Fallback poll: the SSE "change" listener below only re-fetches when data
@@ -255,22 +247,17 @@ let dimmed = $state(false);
 // --- Home Assistant commands (forced tab + toasts, see CommandsService /
 // NotificationsService) ---
 function targetsMatch(targets: "all" | string[]): boolean {
-  return (
-    targets === "all" || (displayId !== null && targets.includes(displayId))
-  );
+  return targets === "all" || (displayId !== null && targets.includes(displayId));
 }
 
 let forcedTab = $state<{ tabId: string; until: number | null } | null>(null);
-const forcedIndex = $derived(
-  forcedTab ? tabs.findIndex((t) => t.id === forcedTab?.tabId) : -1,
-);
+const forcedIndex = $derived(forcedTab ? tabs.findIndex((t) => t.id === forcedTab?.tabId) : -1);
 // Jump to the forced tab as soon as it (or the visible tab list) resolves to a
 // match; a tabId outside `tabs` (hidden by its own display/window rules) is
 // silently ignored rather than fought with — those rules still win.
 $effect(() => {
   if (!forcedTab || forcedIndex === -1) return;
-  if (activeTabIndex !== forcedIndex)
-    switchTab(forcedIndex, { graceActive: false });
+  if (activeTabIndex !== forcedIndex) switchTab(forcedIndex, { graceActive: false });
 });
 
 interface HaNotification {
@@ -310,9 +297,7 @@ const baseHudMode = $derived(
 let slimlineExpandedOverride = $state(false);
 let slimlineCollapseTimer: ReturnType<typeof setTimeout> | undefined;
 const hudMode = $derived(
-  baseHudMode === "slimline" && slimlineExpandedOverride
-    ? "expanded"
-    : baseHudMode,
+  baseHudMode === "slimline" && slimlineExpandedOverride ? "expanded" : baseHudMode,
 );
 
 function tapSlimline() {
@@ -329,10 +314,7 @@ const emptyVariant = $derived.by(
   (): "nothing-configured" | "none-scheduled" | "all-failing" | null => {
     if (allTabsCount === 0) return "nothing-configured";
     if (tabs.length === 0) return "none-scheduled";
-    if (
-      tabs.length > 0 &&
-      tabs.every((t) => tabHealth[t.id]?.status === "fail")
-    ) {
+    if (tabs.length > 0 && tabs.every((t) => tabHealth[t.id]?.status === "fail")) {
       return "all-failing";
     }
     return null;
@@ -403,10 +385,7 @@ const TAB_TRANSITION_MS = 500;
 let previousTabIndex: number | null = $state(null);
 let transitionTimeoutHandle: ReturnType<typeof setTimeout> | undefined;
 
-function switchTab(
-  nextIndex: number,
-  { graceActive: nextGrace }: { graceActive: boolean },
-) {
+function switchTab(nextIndex: number, { graceActive: nextGrace }: { graceActive: boolean }) {
   if (nextIndex !== activeTabIndex && tabTransition !== "none") {
     previousTabIndex = activeTabIndex;
     clearTimeout(transitionTimeoutHandle);
@@ -489,9 +468,7 @@ $effect(() => {
   // Reconcile what each tab should show with what is mounted. Only these reads
   // are tracked; the slot bookkeeping below is untracked so writing `frameSlots`
   // can't retrigger this effect.
-  const wanted = tabs.map(
-    (tab) => [tab.id, iframeSrc(tab, proxyFrames)] as const,
-  );
+  const wanted = tabs.map((tab) => [tab.id, iframeSrc(tab, proxyFrames)] as const);
   const failed = failedSrc;
   untrack(() => {
     const next: Record<string, FrameSlot[]> = {};
@@ -518,10 +495,7 @@ $effect(() => {
         if (kept.length !== slots.length) changed = true;
         continue;
       }
-      if (
-        slots.some((s) => s.role === "pending" && s.src === src) ||
-        failed[id] === src
-      ) {
+      if (slots.some((s) => s.role === "pending" && s.src === src) || failed[id] === src) {
         next[id] = slots;
         continue;
       }
@@ -531,8 +505,7 @@ $effect(() => {
       ];
       changed = true;
     }
-    if (Object.keys(next).length !== Object.keys(frameSlots).length)
-      changed = true;
+    if (Object.keys(next).length !== Object.keys(frameSlots).length) changed = true;
     if (changed) frameSlots = next;
   });
 });
@@ -544,10 +517,7 @@ function promoteFrame(tabId: string, gen: number) {
   const retiring = slots
     .filter((s) => s.role === "live")
     .map((s) => ({ ...s, role: "retiring" as const }));
-  frameSlots[tabId] = [
-    ...retiring,
-    { ...pending, role: "live", swappedIn: true },
-  ];
+  frameSlots[tabId] = [...retiring, { ...pending, role: "live", swappedIn: true }];
   frameStateByTab[tabId] = "ok";
   refreshedAt.set(tabId, Date.now());
   clearTimeout(retireTimers.get(tabId));
@@ -571,9 +541,7 @@ function failPending(tabId: string, src: string, gen: number) {
   if (!slots.some((s) => s.role === "live" && s.src === src)) {
     failedSrc[tabId] = src;
   }
-  frameSlots[tabId] = slots.filter(
-    (s) => !(s.role === "pending" && s.gen === gen),
-  );
+  frameSlots[tabId] = slots.filter((s) => !(s.role === "pending" && s.gen === gen));
 }
 
 onDestroy(() => {
@@ -588,8 +556,7 @@ function trackFrame(
   // A preloading frame must never touch its tab's health state: the tab is still
   // showing (and being judged by) its live frame.
   const isPending = () =>
-    frameSlots[tabId]?.some((s) => s.gen === gen && s.role === "pending") ??
-    false;
+    frameSlots[tabId]?.some((s) => s.gen === gen && s.role === "pending") ?? false;
   if (!isPending()) refreshedAt.set(tabId, Date.now());
   const timeout = setTimeout(() => {
     if (settled) return;
@@ -671,10 +638,7 @@ onMount(() => {
   dailyReloadTimer = setInterval(() => {
     if (nextDailyReloadAt === null || Date.now() < nextDailyReloadAt) return;
     if (!dailyReloadTime) return;
-    nextDailyReloadAt = nextDailyOccurrence(
-      dailyReloadTime,
-      new Date(),
-    ).getTime();
+    nextDailyReloadAt = nextDailyOccurrence(dailyReloadTime, new Date()).getTime();
     void safeReload();
   }, DAILY_RELOAD_CHECK_MS);
 });
@@ -684,9 +648,7 @@ onDestroy(() => clearInterval(dailyReloadTimer));
 let heartbeatTimer: ReturnType<typeof setInterval>;
 function sendHeartbeat() {
   if (!displayId) return;
-  const frameState = activeTab
-    ? (frameStateByTab[activeTab.id] ?? "timeout")
-    : "timeout";
+  const frameState = activeTab ? (frameStateByTab[activeTab.id] ?? "timeout") : "timeout";
   api.api.displays({ id: displayId }).heartbeat.post({
     currentTabId: activeTab?.id ?? null,
     frameState,
@@ -738,20 +700,15 @@ onMount(() => {
     bannerTick = Date.now();
   }, 3000);
 });
-const bannerState = $derived.by(
-  (): "live-updates-dropped" | "server-unreachable" | null => {
-    if (
-      consecutiveFetchFailures >= 3 ||
-      bannerTick - lastSuccessfulRefreshAt > 60_000
-    ) {
-      return "server-unreachable";
-    }
-    if (sseDisconnectedAt !== null && bannerTick - sseDisconnectedAt > 15_000) {
-      return "live-updates-dropped";
-    }
-    return null;
-  },
-);
+const bannerState = $derived.by((): "live-updates-dropped" | "server-unreachable" | null => {
+  if (consecutiveFetchFailures >= 3 || bannerTick - lastSuccessfulRefreshAt > 60_000) {
+    return "server-unreachable";
+  }
+  if (sseDisconnectedAt !== null && bannerTick - sseDisconnectedAt > 15_000) {
+    return "live-updates-dropped";
+  }
+  return null;
+});
 const BANNER_COPY: Record<string, string> = {
   "live-updates-dropped": "Live updates dropped — trying to reconnect",
   "server-unreachable": "Server unreachable — showing the last known state",

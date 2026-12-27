@@ -45,9 +45,7 @@ describe("GET /overview", () => {
     getMock.mockResolvedValue(sample);
 
     // Act
-    const response = await overviewController.handle(
-      new Request("http://localhost/overview"),
-    );
+    const response = await overviewController.handle(new Request("http://localhost/overview"));
     const body = await response.json();
 
     // Assert

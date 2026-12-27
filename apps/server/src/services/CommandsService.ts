@@ -27,9 +27,7 @@ export class CommandsService {
     const until =
       mode === "lock"
         ? null
-        : new Date(
-            Date.now() + (body.durationMs ?? DEFAULT_DURATION_MS),
-          ).toISOString();
+        : new Date(Date.now() + (body.durationMs ?? DEFAULT_DURATION_MS)).toISOString();
 
     dataEvents.emit("show-tab", {
       tabId: body.tabId,

@@ -61,10 +61,7 @@ export function resolveDisplay(
     }
   }
   for (const display of displays) {
-    if (
-      display.match.kind === "hostname" &&
-      display.match.value === location.hostname
-    ) {
+    if (display.match.kind === "hostname" && display.match.value === location.hostname) {
       return display;
     }
   }

@@ -33,9 +33,9 @@ describe("showTab", () => {
     findByIdMock.mockResolvedValue(undefined);
 
     // Act & Assert
-    await expect(
-      service.showTab({ tabId: "missing", targets: "all" }),
-    ).rejects.toThrow(NotFoundError);
+    await expect(service.showTab({ tabId: "missing", targets: "all" })).rejects.toThrow(
+      NotFoundError,
+    );
   });
 
   test("emits a show-tab event with a duration-derived `until` by default", async () => {
@@ -73,9 +73,7 @@ describe("showTab", () => {
     // Assert
     const payload = listener.mock.calls[0]?.[0];
     expect(payload.targets).toEqual(["office"]);
-    expect(new Date(payload.until).getTime() - Date.now()).toBeLessThanOrEqual(
-      5000,
-    );
+    expect(new Date(payload.until).getTime() - Date.now()).toBeLessThanOrEqual(5000);
   });
 
   test("mode: lock emits a null until", async () => {

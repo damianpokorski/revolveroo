@@ -25,10 +25,7 @@ const models = {
   WindowList: t.Array(WindowModel),
 };
 
-const service = new WindowsService(
-  new WindowsRepository(),
-  new TabsRepository(),
-);
+const service = new WindowsService(new WindowsRepository(), new TabsRepository());
 
 export const windowsController = new Elysia({ prefix: "/windows" })
   .use(errorPlugin)

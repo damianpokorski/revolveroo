@@ -9,13 +9,7 @@ const findByIdMock = mock();
 const createMock = mock();
 const updateMock = mock();
 const deleteMock = mock();
-const allRepoMocks = [
-  findAllMock,
-  findByIdMock,
-  createMock,
-  updateMock,
-  deleteMock,
-];
+const allRepoMocks = [findAllMock, findByIdMock, createMock, updateMock, deleteMock];
 
 const fakeRepo = {
   findAll: findAllMock,

@@ -34,9 +34,7 @@ describe("GET /backup/export", () => {
     exportMock.mockResolvedValue("tabs: {}\n");
 
     // Act
-    const response = await backupController.handle(
-      new Request("http://localhost/backup/export"),
-    );
+    const response = await backupController.handle(new Request("http://localhost/backup/export"));
     const body = await response.text();
 
     // Assert

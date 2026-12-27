@@ -1,12 +1,7 @@
 <script lang="ts">
 import Icon from "$lib/icons/Icon.svelte";
 import type { PopupCorner } from "$lib/popupCorner";
-import {
-  getSendspinState,
-  sendNext,
-  sendPause,
-  sendPlay,
-} from "$lib/sendspinPlayer.svelte";
+import { getSendspinState, sendNext, sendPause, sendPlay } from "$lib/sendspinPlayer.svelte";
 
 interface Props {
   corner: PopupCorner;

@@ -45,9 +45,7 @@ describe("recordHeartbeat", () => {
 
     // Assert
     expect(emitMock).toHaveBeenCalledWith("heartbeat", { displayId: "office" });
-    expect(runtime.getDisplayRuntimeMap().office?.currentTabId).toBe(
-      "dashboard",
-    );
+    expect(runtime.getDisplayRuntimeMap().office?.currentTabId).toBe("dashboard");
   });
 
   test("does not re-emit when the reported state hasn't changed", () => {

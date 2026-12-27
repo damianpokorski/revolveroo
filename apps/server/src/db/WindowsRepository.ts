@@ -17,10 +17,7 @@ export class WindowsRepository {
     return store.createWindow(data);
   }
 
-  async update(
-    id: string,
-    data: Partial<NewWindow>,
-  ): Promise<TimeWindow | undefined> {
+  async update(id: string, data: Partial<NewWindow>): Promise<TimeWindow | undefined> {
     return store.updateWindow(id, data);
   }
 
