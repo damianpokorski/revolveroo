@@ -1,4 +1,13 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "damianpokorski": {
+      "source": {
+        "source": "directory",
+        "path": "/home/d/projects/skills"
+      }
+    }
+  },
   "permissions": {
     "allow": [
       "WebFetch(domain:elysiajs.com)",
