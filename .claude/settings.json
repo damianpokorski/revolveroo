@@ -15,6 +15,10 @@
     "sdlc-board@damianpokorski": true,
     "sdlc-design@damianpokorski": true
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Bash(bun test *)",
