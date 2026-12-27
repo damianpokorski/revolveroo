@@ -10,22 +10,27 @@ The practices themselves are the `sdlc-*` plugins: how a card gets scoped and bu
 
 ### Where this repo deviates
 
-Each line is a deliberate exception to a shared practice. Anything not listed here follows the shared default.
+Each line is a deliberate, recorded exception to a shared practice. Anything not
+listed here follows the shared default.
 
-- **Commit authority is `read-only`, not `ask-per-item`** — the shared default permits per-item commits; the section directly below bans git writes outright, and `.claude/settings.json` denies them. _No entry yet._
-- **No decision log, and no `docs/` directory at all** — the shared practice is `docs/decisions.md` with cited IDs. Settled positions are stated inline in the topical sections of this file instead, which is why no line here can cite one. _No entry yet._
-- **Most Biome formatter values are left implicit** — `biome.json` sets `indentStyle: space`, `indentWidth: 2` and `quoteStyle: double`, matching the recommendation, but leaves `lineWidth` unset (the recommendation is `100`; Biome's default is `80`) along with every other formatter option. A default that changes on a Biome upgrade reformats the whole repo in one commit. _No entry yet._
-- **Tailwind utility classes coexist with hand-rolled `--rv-*` tokens** — the shared recommendation is tokens only. Tailwind is kept for layout; `app.css` and `lib/styles/controls.css` own colour, border, radius and sizing. Acknowledged as debt here before the shared practices existed. _No entry yet._
-- **No coverage gate** — the shared default is 80% line coverage per workspace with tests, enforced in CI. This repo reports only, deliberately. (`apps/server` in fact measures ~97% of lines, so the gate would pass today; `apps/web` has no test suite to measure.) _No entry yet._
-- **The release and Pages deploys live in `ci.yml`, not separate workflows** — one file, six jobs, each gated on the one before. _No entry yet._
-- **The gate typechecks `apps/server` only** — `apps/web`'s `svelte-check` (`vp run --filter web check`) is in neither `bun run check-types` nor CI. _No entry yet._
-- **Accessibility AA is asserted, not enforced** — no axe in the e2e suite, no contrast tests over the `--rv-*` ramps. Three `[Accessibility]` cards on the board name concrete gaps. _No entry yet._
-- **One captured viewport** — the visual suite covers 1280x720 Chromium only, for a product aimed at tablets, TVs and wall monitors. No tier model. _No entry yet._
-- **No PR template.** _No entry yet._
+- **Claude Code never writes to git** — the shared default permits per-item
+  commit authority; this repo permits none. **D-1**
+- **The release and Pages deploys live in `ci.yml`, not separate workflows** —
+  one file, six jobs, each gated on the one before. **D-3**
+- **Tailwind coexists with the `--rv-*` token layer** — Tailwind for layout,
+  tokens for colour, border, radius and sizing. **D-4**
+- **Coverage is reported, not gated** — ~97% aggregate, but two services sit
+  below the per-file bar. Has a concrete unblock condition. **D-5**
+- **The gate typechecks `apps/server` only** — `apps/web`'s `svelte-check` is in
+  neither the gate nor CI. **D-6**
+- **Accessibility AA is asserted, not enforced** — no axe, no contrast tests.
+  **D-7**
+- **One captured viewport** — 1280x720 Chromium, for a tablet/TV product. **D-8**
 
 Nothing else. A deviation that is not on this list is drift, not a choice.
 
-**Every line above is marked _no entry yet_, and that is the finding** — this repo has no decision log, so none of these choices was ever written down as a decision with a reason. Each needs either a recorded basis or a reversal; until then this list is the only record that they were choices at all.
+**Every line above cites a decision**, in `docs/decisions.md`, created
+2026-12-27. As of then there are no unrecorded deviations in this repo.
 
 ## Claude Code: no git/GitHub write actions, ever
 

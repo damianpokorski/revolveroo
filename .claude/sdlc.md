@@ -80,9 +80,9 @@ Verified 2026-12-27.
   `git commit`, `git push` and every state-changing `gh` subcommand.
 - **Attribution in commit messages:** none — no `Co-Authored-By`, no "Generated
   with Claude Code", nothing equivalent, in a commit message or a PR body.
-  Stated in CLAUDE.md only; unlike el-perro, `.claude/settings.json` does
-  **not** set `attribution.commit` / `attribution.pr` to the empty string, so
-  nothing enforces it mechanically.
+  Enforced by `.claude/settings.json`'s `attribution` block — both `commit` and
+  `pr` set to the empty string, added 2026-12-27 — as well as stated in
+  CLAUDE.md, so the rule binds rather than relying on the prose being read.
 - **Hooks:** `.vite-hooks/` — `pre-commit` runs `bun run docs:openapi` (staging
   the regenerated spec), then `bun run staged` (Biome over staged files,
   re-staging its fixes), then the Playwright visual gate when `apps/web/` or
@@ -142,7 +142,7 @@ Verified 2026-12-27.
   reverse proxy (`CaddyProxyService`), injects headers/cookies/`localStorage`
   into framed third-party pages, and proxies Music Assistant calls with a
   stored API token.
-- **PR template:** none
+- **PR template:** `.github/pull_request_template.md`
 - **Deploys on:** two, both from `ci.yml` on a push to `main`. The `docker` job
   pushes the GHCR image once `release` publishes a version; `docs-deploy`
   publishes the Starlight site to GitHub Pages (a Pages Actions deploy, nothing
@@ -205,16 +205,13 @@ Verified 2026-12-27.
 
 ## Decision log
 
-- **Path:** none — there is no `docs/` directory in this repo at all.
-- **ID format:** none — there are no decision IDs to cite.
-- **Amendments:** n/a
-- **Also settled in:** CLAUDE.md, inline in its topical sections (the
-  git-write ban, Biome-only linting and the retired oxlint/oxfmt, `bun:test`
-  over Vitest, no docker-compose, no `CHANGELOG.md`, no `version` field, no
-  coverage thresholds). **There is no "Known, deliberate gaps" section** —
-  `docs/MIGRATION.md` says there is, and that is wrong. The settled positions
-  are real but scattered, and none carries an ID, so CLAUDE.md's deviation list
-  has nothing to cite.
+- **Path:** `docs/decisions.md`
+- **ID format:** `D-N`
+- **Amendments:** keep the ID, rewrite the text, add a dated line to the
+  `Amendments` section at the bottom
+- **Also settled in:** CLAUDE.md states the rules; the log holds why and what
+  they cost. Created 2026-12-27 — before that, positions lived inline in
+  CLAUDE.md with no IDs to cite.
 
 ## Board
 
