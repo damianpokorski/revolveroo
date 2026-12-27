@@ -19,9 +19,16 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
-    "indentWidth": 2
+    "indentWidth": 2,
+    "lineWidth": 80
   },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -51,7 +58,9 @@
   },
   "javascript": {
     "formatter": {
-      "quoteStyle": "double"
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all"
     }
   },
   "css": {
@@ -76,5 +85,8 @@
       }
     }
   ],
-  "tailwind": { "mergeFunctions": ["clsx", "cn"], "variantFunctions": ["cva"] }
+  "tailwind": {
+    "mergeFunctions": ["clsx", "cn"],
+    "variantFunctions": ["cva"]
+  }
 }
