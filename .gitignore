@@ -79,3 +79,7 @@ local.db
 # lives next to whichever data file is in play (local.yaml, apps/web/e2e/.e2e.yaml, ...).
 .proxy-secret
 .claude/settings.local.json
+
+# Prototype working notes and drafts — see the `prototype` skill. Tracked, this
+# becomes the ticket directory the practice bans; ignored, it is session state.
+.scratch/

@@ -10,10 +10,7 @@
     }
   },
   "enabledPlugins": {
-    "sdlc-core@damianpokorski": true,
-    "sdlc-delivery@damianpokorski": true,
-    "sdlc-board@damianpokorski": true,
-    "sdlc-design@damianpokorski": true
+    "sdlc@damianpokorski": true
   },
   "attribution": {
     "commit": "",
