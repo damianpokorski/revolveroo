@@ -25,7 +25,7 @@ Verified 2026-12-27.
 
 ## Commands
 
-- **Check (the gate):** `bun run check-types && bun run lint && bun run test`
+- **Check (full):** `bun run check-types && bun run lint && bun run test`
   — **verified 2026-12-27, all three exit 0**: tsc clean, Biome checked 193
   files with no fixes applied, 267 tests pass / 0 fail across 35 files (528
   `expect()` calls, ~2.9s). Note `bun run check` is **not** the gate here — it
@@ -69,6 +69,9 @@ Verified 2026-12-27.
   as loading every plugin and confirming push access, then stops before
   classifying any commits. Treat it as a CI-only command unless a token is
   exported.
+- **Check (fast):** same
+- **Gate covers:** every workspace via `vp run -r check-types` and `vp run -r test`, and Biome over the whole repo via `biome ci .`
+- **Mutating look-alikes:** `bun run check` = `biome check --write .` (writes); the gate uses `bun run lint` = `biome ci .`
 
 ## Version control
 
@@ -108,6 +111,8 @@ Verified 2026-12-27.
 - **Commit scopes in use:** no enum — omit rather than invent. Scopes seen in
   recent history are bare-type commits plus occasional feature scopes; nothing
   is enforced.
+- **Hooks installed in THIS clone:** yes; `core.hooksPath` is `.vite-hooks/_`
+- **Format on write:** PostToolUse hook in `.claude/settings.json`
 
 ## CI/CD
 
@@ -149,6 +154,7 @@ Verified 2026-12-27.
   pushed to `main`), gated by the `changes` job on `.articles/` or
   `apps/docs/`. There is no self-hosted deploy target. The agent never fires
   either.
+- **CI observed failing:** no (not yet observed on purpose)
 
 ## Data
 
@@ -236,13 +242,9 @@ Verified 2026-12-27.
   the untruncated detail in the card body. A prefix cannot be grouped or
   filtered on in the board UI; an "Area" single-select would do that properly
   and has to be added by hand in project settings.
-- **Create/retitle path:** MCP + GraphQL. Reads go through the
-  `github-projects` MCP server; creating a draft card
-  (`addProjectV2DraftIssue`) and editing a body (`updateProjectV2DraftIssue`)
-  need GraphQL — see the shared `project-board` skill's
-  `references/api-recipes.md`. **Reads `GH_PROJECTS_TOKEN`** from the
-  environment (a PAT with the `project` scope); `gh` is not installed on this
-  machine and is not needed.
+- **Create/retitle path:** `sdlc board` (create, set-status, body get/put); the MCP route is no longer used
+- **Ready columns:** Backlog, Backlog - Features, Backlog - Improvements
+- **Parked columns:** none
 
 ## Visual surface
 
